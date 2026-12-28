@@ -1,0 +1,111 @@
+# sky130-current-dac
+
+A current-output digital-to-analog converter on the [sky130](https://github.com/google/skywater-pdk) open PDK,
+designed by AI agents driving
+[klayout-tools](https://github.com/2AMLogic/klayout-tools) and the open-source
+flow — cocotb + Icarus and Yosys/OpenROAD on the digital side, xschem + ngspice
+on the analog side.
+
+It is meant to turn a 10-bit number into a proportional output current by
+switching an array of small, equal current sources to one of two outputs. It is
+the sky130 version of
+[`gf180-current-dac`](https://github.com/2AMLogic/gf180-current-dac).
+
+## Status
+
+```
+Area (measured, post-layout): not yet measured
+Design stage: spec
+```
+
+<!-- The two fields above are correct as they stand for a repo where nothing is
+     built yet, so there is nothing to fill in here — only to keep current. They
+     are a fixed-location summary a chip-level integrator reads without parsing
+     the prose below, so the keys, their spelling, and their order do not change.
+
+     Area (measured, post-layout): the as-built area of a DRC-clean,
+     LVS-matched layout, as a number with units (e.g. 1.059 mm²), taken from
+     this repo's own committed measurement. Never a target, a plan, or an
+     estimate — the ratified bound is the AREA row of the target-specification
+     table below. Until a layout exists, the literal "not yet measured".
+
+     Design stage: exactly one token, from this ladder, in order —
+     spec | schematic-sim | layout-DRC-LVS-clean | extracted-verified | silicon
+     — describing what this repo has produced and recorded evidence for, never
+     what it is aiming at. One token; not a range, not a hedge, not prose. -->
+
+**Just opened, specification phase.** Nothing is designed yet, nothing has been
+taped out, and nothing has been measured.
+
+**What does not exist yet:** no schematic, no RTL, no testbench, no simulation,
+no layout. `sim/harness/` is generic code that has not run this PDK's models yet
+(issue #2). `flow/request-par.json` is a starter request; the netlist it names
+does not exist.
+
+**Not being built yet, and what it waits on:**
+
+- **The reference voltage and the bias amplifier.** They come from
+  [`sky130-bandgap`](https://github.com/2AMLogic/sky130-bandgap) and [`sky130-opamp`](https://github.com/2AMLogic/sky130-opamp),
+  if their published limits fit (issue #5). This repo does not design a second
+  one of either.
+- **The full array.** It waits for a unit cell sized on sky130 data (issue #3).
+- **Any linearity or spectrum claim.** The sibling has none from simulation
+  yet; its numbers come from a sizing model.
+- **An output filter or an output buffer.** Not this block.
+
+## Built agent-native
+
+Every specification, decision record, testbench, and line of documentation in
+this repo is produced by AI agents working from a ratified spec and an
+append-only evidence trail — not human-authored work that agents merely
+assisted with. Verification is the product: every claim traces to a recorded
+result. Where the agents hit friction with the open-source tooling — most often
+[klayout-tools](https://github.com/2AMLogic/klayout-tools) — that friction gets
+filed as a public issue against the tool itself, so the fix benefits everyone
+using sky130, not just this repo.
+
+## Target specification (DRAFT — engineering to ratify, see issue #1)
+
+| Parameter | Target | Stretch | Source |
+|---|---|---|---|
+| Resolution | 10 bits | 12 bits | [`gf180-current-dac` proposed spec](https://github.com/2AMLogic/gf180-current-dac/blob/3a59d8d4296b3a35c6d0385a7bd5208b2ed54f0f/spec/target-spec.md) (fallback 8 bits) |
+| Update rate | 100 MS/s | 200 MS/s | same (fallback 50 MS/s) |
+| Segmentation | 6 bits unary + 4 bits binary | — | same; architecture choice, does not depend on the process |
+| INL and DNL, simulated with mismatch | ≤ 0.5 LSB in ≥ 99.7 % of samples | ≤ 0.25 LSB | same (fallback ≤ 1 LSB) |
+| SFDR near 0.45 × update rate, simulated | ≥ 60 dBc | ≥ 70 dBc | same (fallback ≥ 50 dBc) |
+| Full-scale current | 2 mA ± 10 % per output, into 50 Ω | — | same |
+| Supply | 1.8 V ± 10 % (1.62–1.98 V), −40 °C to 125 °C | — | Same as `sky130-opamp`. The sibling runs at 3.3 V; issue #1 must confirm 1.8 V or choose 3.3 V devices |
+| Output compliance | OPEN. Sibling value: within 0.15 V of the load rail | — | same spec; re-derive with the stack at 1.62 V |
+| Output impedance of one LSB cell (DC) | ≥ 12.8 MΩ | — | same spec §5; follows from 60 dBc, 50 Ω and 1023 cells, not from the process |
+| Current mismatch of one cell | ≤ 0.50 % (1 σ), source device alone, worst corner | — | same spec §4 |
+| Gate area of one cell | OPEN. Sibling value 53.6 µm² | — | same spec; re-derive from sky130 mismatch data (issue #3) |
+| Power at full scale, 100 MS/s | OPEN. Sibling budget 30 mW maximum at 3.3 V | OPEN | same spec |
+| Area | OPEN | OPEN | no sibling target exists |
+
+`OPEN` means no value is proposed yet. A sibling value is quoted to show what
+has to be re-derived; it is not a target of this repo. The sibling's spec is
+itself proposed, not ratified.
+
+Issue #1 takes this target spec through review. A separate EE reviewer and a
+separate market reviewer, neither the author of the PR or of the design, read centrally pinned
+instructions and record their reviews against the PR's current head; the
+operator then ratifies, and the `2am/ratification` status turns green. The
+review instructions are not stored in this repo, and a new push to the PR
+starts the reviews over.
+
+## Repo layout
+
+```
+design/        schematics (xschem)
+flow/          synthesis + place-and-route (Yosys, OpenROAD)
+layout/        physical verification (DRC/LVS) + its tooling; artifact locations set by the adopted flow
+measurements/  silicon characterization (empty until tape-out)
+rtl/           Verilog sources
+sim/           analog testbenches + PVT corner results
+spec/          ratified spec + decision records
+verification/  cocotb testbenches
+```
+
+## License
+
+Apache License 2.0 — see [LICENSE](LICENSE).
