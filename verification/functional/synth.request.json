@@ -1,0 +1,15 @@
+{
+  "schema": "klt.functional_verification.request/1",
+  "engine": "icarus",
+  "hdl_toplevel": "dac_digital",
+  "testbench": {
+    "module": "test_dac_digital"
+  },
+  "sources": [
+    "../../flow/results/dac_digital_synth.v"
+  ],
+  "pdk": {
+    "variant": "sky130A",
+    "cell_library": "sky130_fd_sc_hd"
+  }
+}

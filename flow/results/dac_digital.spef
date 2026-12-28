@@ -1,0 +1,4929 @@
+*SPEF "IEEE 1481-1999"
+*DESIGN "dac_digital"
+*DATE "Thu Jan 01 00:00:00 1970"
+*VENDOR "2AM Logic"
+*PROGRAM "klt extract"
+*VERSION "0.10.15.dev615+ga14b44f11295"
+*DESIGN_FLOW "NAME_SCOPE LOCAL" "PIN_CAP NONE"
+*DIVIDER /
+*DELIMITER :
+*BUS_DELIMITER [ ]
+*T_UNIT 1 PS
+*C_UNIT 1 FF
+*R_UNIT 1 OHM
+*L_UNIT 1 HENRY
+
+*PORTS
+VDD B
+VSS B
+b_q\[0\] B
+b_q\[1\] B
+b_q\[2\] B
+b_q\[3\] B
+clk B
+din\[0\] B
+din\[1\] B
+din\[2\] B
+din\[3\] B
+din\[4\] B
+din\[5\] B
+din\[6\] B
+din\[7\] B
+din\[8\] B
+din\[9\] B
+t_q\[0\] B
+t_q\[10\] B
+t_q\[11\] B
+t_q\[12\] B
+t_q\[13\] B
+t_q\[14\] B
+t_q\[15\] B
+t_q\[16\] B
+t_q\[17\] B
+t_q\[18\] B
+t_q\[19\] B
+t_q\[1\] B
+t_q\[20\] B
+t_q\[21\] B
+t_q\[22\] B
+t_q\[23\] B
+t_q\[24\] B
+t_q\[25\] B
+t_q\[26\] B
+t_q\[27\] B
+t_q\[28\] B
+t_q\[29\] B
+t_q\[2\] B
+t_q\[30\] B
+t_q\[31\] B
+t_q\[32\] B
+t_q\[33\] B
+t_q\[34\] B
+t_q\[35\] B
+t_q\[36\] B
+t_q\[37\] B
+t_q\[38\] B
+t_q\[39\] B
+t_q\[3\] B
+t_q\[40\] B
+t_q\[41\] B
+t_q\[42\] B
+t_q\[43\] B
+t_q\[44\] B
+t_q\[45\] B
+t_q\[46\] B
+t_q\[47\] B
+t_q\[48\] B
+t_q\[49\] B
+t_q\[4\] B
+t_q\[50\] B
+t_q\[51\] B
+t_q\[52\] B
+t_q\[53\] B
+t_q\[54\] B
+t_q\[55\] B
+t_q\[56\] B
+t_q\[57\] B
+t_q\[58\] B
+t_q\[59\] B
+t_q\[5\] B
+t_q\[60\] B
+t_q\[61\] B
+t_q\[62\] B
+t_q\[6\] B
+t_q\[7\] B
+t_q\[8\] B
+t_q\[9\] B
+
+*D_NET VDD 224.419334
+*CONN
+*P VDD B
+*CAP
+1 VDD:2 216.501684
+2 VDD:2 VSS:2 1.399398
+3 VDD:2 b_q\[2\]:2 0.023562
+4 VDD:2 clk:2 0.044977
+5 VDD:2 clknet_0_clk:2 0.141977
+6 VDD:2 clknet_3_0__leaf_clk:2 0.095978
+7 VDD:2 clknet_3_1__leaf_clk:2 0.060959
+8 VDD:2 clknet_3_2__leaf_clk:2 0.094004
+9 VDD:2 clknet_3_3__leaf_clk:2 0.058191
+10 VDD:2 clknet_3_4__leaf_clk:2 0.068571
+11 VDD:2 clknet_3_5__leaf_clk:2 0.044977
+12 VDD:2 clknet_3_6__leaf_clk:2 0.042457
+13 VDD:2 clknet_3_7__leaf_clk:2 0.074925
+14 VDD:2 din\[0\]:2 0.008995
+15 VDD:2 din\[1\]:2 0.008995
+16 VDD:2 din\[3\]:2 0.008995
+17 VDD:2 din\[4\]:2 0.035982
+18 VDD:2 din\[5\]:2 0.079053
+19 VDD:2 din\[6\]:2 0.078438
+20 VDD:2 din\[7\]:2 0.026986
+21 VDD:2 din\[8\]:2 0.008995
+22 VDD:2 din\[9\]:2 0.017991
+23 VDD:2 t_d[0]:2 0.008995
+24 VDD:2 t_d[10]:2 0.033411
+25 VDD:2 t_d[11]:2 0.008995
+26 VDD:2 t_d[12]:2 0.017991
+27 VDD:2 t_d[13]:2 0.008995
+28 VDD:2 t_d[15]:2 0.008995
+29 VDD:2 t_d[16]:2 0.008995
+30 VDD:2 t_d[17]:2 0.008995
+31 VDD:2 t_d[19]:2 0.017991
+32 VDD:2 t_d[20]:2 0.008995
+33 VDD:2 t_d[23]:2 0.008995
+34 VDD:2 t_d[25]:2 0.008995
+35 VDD:2 t_d[27]:2 0.008995
+36 VDD:2 t_d[32]:2 0.017991
+37 VDD:2 t_d[33]:2 0.008995
+38 VDD:2 t_d[34]:2 0.008995
+39 VDD:2 t_d[35]:2 0.022148
+40 VDD:2 t_d[36]:2 0.008995
+41 VDD:2 t_d[38]:2 0.008995
+42 VDD:2 t_d[39]:2 0.008995
+43 VDD:2 t_d[3]:2 0.008995
+44 VDD:2 t_d[40]:2 0.008995
+45 VDD:2 t_d[41]:2 0.010888
+46 VDD:2 t_d[42]:2 0.008995
+47 VDD:2 t_d[43]:2 0.008995
+48 VDD:2 t_d[45]:2 0.021220
+49 VDD:2 t_d[46]:2 0.014271
+50 VDD:2 t_d[48]:2 0.024344
+51 VDD:2 t_d[49]:2 0.008995
+52 VDD:2 t_d[4]:2 0.008995
+53 VDD:2 t_d[50]:2 0.010888
+54 VDD:2 t_d[51]:2 0.005276
+55 VDD:2 t_d[52]:2 0.003777
+56 VDD:2 t_d[53]:2 0.008995
+57 VDD:2 t_d[54]:2 0.027590
+58 VDD:2 t_d[55]:2 0.017991
+59 VDD:2 t_d[56]:2 0.008995
+60 VDD:2 t_d[57]:2 0.008995
+61 VDD:2 t_d[59]:2 0.023267
+62 VDD:2 t_d[7]:2 0.019308
+63 VDD:2 t_d[8]:2 0.024549
+64 VDD:2 t_d[9]:2 0.013472
+65 VDD:2 t_q\[0\]:2 0.062968
+66 VDD:2 t_q\[10\]:2 0.064173
+67 VDD:2 t_q\[11\]:2 0.017991
+68 VDD:2 t_q\[13\]:2 0.062934
+69 VDD:2 t_q\[14\]:2 0.077011
+70 VDD:2 t_q\[15\]:2 0.010588
+71 VDD:2 t_q\[16\]:2 0.032798
+72 VDD:2 t_q\[17\]:2 0.044977
+73 VDD:2 t_q\[18\]:2 0.069741
+74 VDD:2 t_q\[19\]:2 0.087732
+75 VDD:2 t_q\[1\]:2 0.073440
+76 VDD:2 t_q\[20\]:2 0.044977
+77 VDD:2 t_q\[21\]:2 0.046454
+78 VDD:2 t_q\[22\]:2 0.049756
+79 VDD:2 t_q\[23\]:2 0.041794
+80 VDD:2 t_q\[24\]:2 0.071963
+81 VDD:2 t_q\[25\]:2 0.026986
+82 VDD:2 t_q\[26\]:2 0.053972
+83 VDD:2 t_q\[28\]:2 0.092672
+84 VDD:2 t_q\[29\]:2 0.016750
+85 VDD:2 t_q\[2\]:2 0.040274
+86 VDD:2 t_q\[30\]:2 0.017991
+87 VDD:2 t_q\[31\]:2 0.119831
+88 VDD:2 t_q\[32\]:2 0.074789
+89 VDD:2 t_q\[33\]:2 0.043736
+90 VDD:2 t_q\[34\]:2 0.053972
+91 VDD:2 t_q\[35\]:2 0.053972
+92 VDD:2 t_q\[36\]:2 0.073440
+93 VDD:2 t_q\[37\]:2 0.038396
+94 VDD:2 t_q\[38\]:2 0.062968
+95 VDD:2 t_q\[39\]:2 0.035982
+96 VDD:2 t_q\[3\]:2 0.018926
+97 VDD:2 t_q\[40\]:2 0.008995
+98 VDD:2 t_q\[41\]:2 0.026986
+99 VDD:2 t_q\[42\]:2 0.053972
+100 VDD:2 t_q\[43\]:2 0.014043
+101 VDD:2 t_q\[44\]:2 0.017991
+102 VDD:2 t_q\[46\]:2 0.053972
+103 VDD:2 t_q\[47\]:2 0.008995
+104 VDD:2 t_q\[48\]:2 0.041794
+105 VDD:2 t_q\[49\]:2 0.026986
+106 VDD:2 t_q\[50\]:2 0.026986
+107 VDD:2 t_q\[51\]:2 0.043845
+108 VDD:2 t_q\[52\]:2 0.044977
+109 VDD:2 t_q\[53\]:2 0.044977
+110 VDD:2 t_q\[54\]:2 0.053972
+111 VDD:2 t_q\[55\]:2 0.035982
+112 VDD:2 t_q\[56\]:2 0.008995
+113 VDD:2 t_q\[57\]:2 0.014271
+114 VDD:2 t_q\[58\]:2 0.035982
+115 VDD:2 t_q\[59\]:2 0.019468
+116 VDD:2 t_q\[5\]:2 0.035982
+117 VDD:2 t_q\[60\]:2 0.017991
+118 VDD:2 t_q\[62\]:2 0.025745
+119 VDD:2 t_q\[6\]:2 0.098108
+120 VDD:2 t_q\[7\]:2 0.108409
+121 VDD:2 t_q\[8\]:2 0.026986
+122 VDD:2 t_q\[9\]:2 0.010588
+123 VDD:2 u_dec/_000_:2 0.035982
+124 VDD:2 u_dec/_001_:2 0.112932
+125 VDD:2 u_dec/_002_:2 0.035982
+126 VDD:2 u_dec/_003_:2 0.050023
+127 VDD:2 u_dec/_004_:2 0.049756
+128 VDD:2 u_dec/_006_:2 0.039474
+129 VDD:2 u_dec/_009_:2 0.029462
+130 VDD:2 u_dec/_010_:2 0.062470
+131 VDD:2 u_dec/_012_:2 0.023567
+132 VDD:2 u_dec/_014_:2 0.095468
+133 VDD:2 u_dec/_015_:2 0.048858
+134 VDD:2 u_dec/_016_:2 0.005276
+135 VDD:2 u_dec/_019_:2 0.072130
+136 VDD:2 u_dec/_021_:2 0.033401
+137 VDD:2 u_dec/_022_:2 0.048608
+138 VDD:2 u_dec/_023_:2 0.013472
+139 VDD:2 u_dec/_025_:2 0.045563
+140 VDD:2 u_dec/_026_:2 0.088489
+141 VDD:2 u_dec/_027_:2 0.076154
+142 VDD:2 u_dec/_028_:2 0.056323
+143 VDD:2 u_dec/_029_:2 0.102881
+144 VDD:2 u_dec/_030_:2 0.069925
+145 VDD:2 u_dec/_031_:2 0.067045
+146 VDD:2 u_dec/_033_:2 0.099975
+147 VDD:2 u_dec/_034_:2 0.140985
+148 VDD:2 u_dec/_035_:2 0.054558
+149 VDD:2 u_dec/_036_:2 0.110385
+150 VDD:2 u_dec/_037_:2 0.075920
+151 VDD:2 u_dec/_038_:2 0.031623
+152 VDD:2 u_dec/_039_:2 0.152249
+153 VDD:2 u_dec/_040_:2 0.060258
+154 VDD:2 u_dec/net10:2 0.026986
+155 VDD:2 u_dec/net11:2 0.042996
+156 VDD:2 u_dec/net12:2 0.039339
+157 VDD:2 u_dec/net7:2 0.072613
+158 VDD:2 u_dec/net8:2 0.130403
+159 VDD:2 u_dec/net9:2 0.058508
+*RES
+1 VDD VDD:2 79719.373300
+*END
+
+*D_NET VSS 225.861611
+*CONN
+*P VSS B
+*CAP
+1 VSS:2 219.039716
+2 VSS:2 b_q\[0\]:2 0.015931
+3 VSS:2 b_q\[1\]:2 0.029344
+4 VSS:2 b_q\[3\]:2 0.024245
+5 VSS:2 clk:2 0.044977
+6 VSS:2 clknet_0_clk:2 0.153625
+7 VSS:2 clknet_3_0__leaf_clk:2 0.044977
+8 VSS:2 clknet_3_1__leaf_clk:2 0.053183
+9 VSS:2 clknet_3_2__leaf_clk:2 0.026986
+10 VSS:2 clknet_3_3__leaf_clk:2 0.087525
+11 VSS:2 clknet_3_4__leaf_clk:2 0.044977
+12 VSS:2 clknet_3_5__leaf_clk:2 0.053972
+13 VSS:2 clknet_3_6__leaf_clk:2 0.044977
+14 VSS:2 clknet_3_7__leaf_clk:2 0.064167
+15 VSS:2 din\[0\]:2 0.021274
+16 VSS:2 din\[1\]:2 0.018984
+17 VSS:2 din\[2\]:2 0.011976
+18 VSS:2 din\[3\]:2 0.008995
+19 VSS:2 din\[4\]:2 0.046442
+20 VSS:2 din\[5\]:2 0.072304
+21 VSS:2 din\[6\]:2 0.088373
+22 VSS:2 din\[7\]:2 0.035982
+23 VSS:2 din\[8\]:2 0.017991
+24 VSS:2 din\[9\]:2 0.017991
+25 VSS:2 t_d[0]:2 0.017423
+26 VSS:2 t_d[11]:2 0.025203
+27 VSS:2 t_d[12]:2 0.017991
+28 VSS:2 t_d[13]:2 0.008995
+29 VSS:2 t_d[14]:2 0.023938
+30 VSS:2 t_d[17]:2 0.009989
+31 VSS:2 t_d[19]:2 0.018984
+32 VSS:2 t_d[1]:2 0.032947
+33 VSS:2 t_d[20]:2 0.017991
+34 VSS:2 t_d[21]:2 0.009184
+35 VSS:2 t_d[22]:2 0.008995
+36 VSS:2 t_d[25]:2 0.013820
+37 VSS:2 t_d[26]:2 0.008995
+38 VSS:2 t_d[27]:2 0.012673
+39 VSS:2 t_d[28]:2 0.012833
+40 VSS:2 t_d[29]:2 0.008995
+41 VSS:2 t_d[2]:2 0.008995
+42 VSS:2 t_d[30]:2 0.008995
+43 VSS:2 t_d[32]:2 0.017991
+44 VSS:2 t_d[34]:2 0.017991
+45 VSS:2 t_d[35]:2 0.008995
+46 VSS:2 t_d[36]:2 0.017991
+47 VSS:2 t_d[37]:2 0.013774
+48 VSS:2 t_d[38]:2 0.011052
+49 VSS:2 t_d[39]:2 0.007126
+50 VSS:2 t_d[3]:2 0.008995
+51 VSS:2 t_d[41]:2 0.008995
+52 VSS:2 t_d[42]:2 0.008995
+53 VSS:2 t_d[43]:2 0.017991
+54 VSS:2 t_d[44]:2 0.008995
+55 VSS:2 t_d[45]:2 0.008995
+56 VSS:2 t_d[50]:2 0.008995
+57 VSS:2 t_d[53]:2 0.009989
+58 VSS:2 t_d[54]:2 0.008995
+59 VSS:2 t_d[55]:2 0.008995
+60 VSS:2 t_d[57]:2 0.008995
+61 VSS:2 t_d[58]:2 0.008011
+62 VSS:2 t_d[59]:2 0.017991
+63 VSS:2 t_d[5]:2 0.003717
+64 VSS:2 t_d[60]:2 0.016087
+65 VSS:2 t_d[61]:2 0.003546
+66 VSS:2 t_d[6]:2 0.017624
+67 VSS:2 t_d[7]:2 0.017991
+68 VSS:2 t_d[8]:2 0.017991
+69 VSS:2 t_d[9]:2 0.008995
+70 VSS:2 t_q\[0\]:2 0.071963
+71 VSS:2 t_q\[10\]:2 0.078899
+72 VSS:2 t_q\[11\]:2 0.026986
+73 VSS:2 t_q\[12\]:2 0.015539
+74 VSS:2 t_q\[13\]:2 0.017991
+75 VSS:2 t_q\[14\]:2 0.080959
+76 VSS:2 t_q\[15\]:2 0.024066
+77 VSS:2 t_q\[16\]:2 0.043387
+78 VSS:2 t_q\[17\]:2 0.062192
+79 VSS:2 t_q\[18\]:2 0.082556
+80 VSS:2 t_q\[19\]:2 0.094590
+81 VSS:2 t_q\[1\]:2 0.062968
+82 VSS:2 t_q\[20\]:2 0.044977
+83 VSS:2 t_q\[21\]:2 0.076429
+84 VSS:2 t_q\[22\]:2 0.069903
+85 VSS:2 t_q\[23\]:2 0.065597
+86 VSS:2 t_q\[24\]:2 0.071963
+87 VSS:2 t_q\[25\]:2 0.042057
+88 VSS:2 t_q\[26\]:2 0.067522
+89 VSS:2 t_q\[27\]:2 0.015071
+90 VSS:2 t_q\[28\]:2 0.098949
+91 VSS:2 t_q\[29\]:2 0.008995
+92 VSS:2 t_q\[30\]:2 0.035206
+93 VSS:2 t_q\[31\]:2 0.098949
+94 VSS:2 t_q\[32\]:2 0.062968
+95 VSS:2 t_q\[33\]:2 0.035982
+96 VSS:2 t_q\[34\]:2 0.062968
+97 VSS:2 t_q\[35\]:2 0.062968
+98 VSS:2 t_q\[36\]:2 0.062968
+99 VSS:2 t_q\[37\]:2 0.026986
+100 VSS:2 t_q\[38\]:2 0.078039
+101 VSS:2 t_q\[39\]:2 0.044977
+102 VSS:2 t_q\[40\]:2 0.023038
+103 VSS:2 t_q\[41\]:2 0.041029
+104 VSS:2 t_q\[42\]:2 0.069903
+105 VSS:2 t_q\[43\]:2 0.008995
+106 VSS:2 t_q\[44\]:2 0.032034
+107 VSS:2 t_q\[45\]:2 0.014043
+108 VSS:2 t_q\[46\]:2 0.069043
+109 VSS:2 t_q\[47\]:2 0.038592
+110 VSS:2 t_q\[48\]:2 0.105931
+111 VSS:2 t_q\[49\]:2 0.053397
+112 VSS:2 t_q\[4\]:2 0.015931
+113 VSS:2 t_q\[50\]:2 0.035140
+114 VSS:2 t_q\[51\]:2 0.035982
+115 VSS:2 t_q\[52\]:2 0.058561
+116 VSS:2 t_q\[53\]:2 0.065963
+117 VSS:2 t_q\[54\]:2 0.065963
+118 VSS:2 t_q\[55\]:2 0.054028
+119 VSS:2 t_q\[56\]:2 0.023038
+120 VSS:2 t_q\[57\]:2 0.008995
+121 VSS:2 t_q\[58\]:2 0.053197
+122 VSS:2 t_q\[59\]:2 0.008995
+123 VSS:2 t_q\[5\]:2 0.060908
+124 VSS:2 t_q\[60\]:2 0.033062
+125 VSS:2 t_q\[61\]:2 0.015539
+126 VSS:2 t_q\[62\]:2 0.017991
+127 VSS:2 t_q\[6\]:2 0.098949
+128 VSS:2 t_q\[7\]:2 0.102687
+129 VSS:2 t_q\[8\]:2 0.047973
+130 VSS:2 t_q\[9\]:2 0.015071
+131 VSS:2 u_dec/_000_:2 0.036975
+132 VSS:2 u_dec/_001_:2 0.053972
+133 VSS:2 u_dec/_002_:2 0.044977
+134 VSS:2 u_dec/_003_:2 0.033796
+135 VSS:2 u_dec/_004_:2 0.066812
+136 VSS:2 u_dec/_006_:2 0.066743
+137 VSS:2 u_dec/_009_:2 0.067321
+138 VSS:2 u_dec/_010_:2 0.035982
+139 VSS:2 u_dec/_011_:2 0.008995
+140 VSS:2 u_dec/_012_:2 0.035982
+141 VSS:2 u_dec/_014_:2 0.073162
+142 VSS:2 u_dec/_015_:2 0.022188
+143 VSS:2 u_dec/_017_:2 0.035313
+144 VSS:2 u_dec/_018_:2 0.000819
+145 VSS:2 u_dec/_019_:2 0.017991
+146 VSS:2 u_dec/_020_:2 0.012833
+147 VSS:2 u_dec/_021_:2 0.041213
+148 VSS:2 u_dec/_022_:2 0.057650
+149 VSS:2 u_dec/_025_:2 0.057305
+150 VSS:2 u_dec/_026_:2 0.055952
+151 VSS:2 u_dec/_027_:2 0.048694
+152 VSS:2 u_dec/_028_:2 0.081426
+153 VSS:2 u_dec/_029_:2 0.068464
+154 VSS:2 u_dec/_030_:2 0.044977
+155 VSS:2 u_dec/_031_:2 0.088412
+156 VSS:2 u_dec/_033_:2 0.070996
+157 VSS:2 u_dec/_034_:2 0.116172
+158 VSS:2 u_dec/_035_:2 0.051938
+159 VSS:2 u_dec/_036_:2 0.065615
+160 VSS:2 u_dec/_037_:2 0.155639
+161 VSS:2 u_dec/_038_:2 0.047167
+162 VSS:2 u_dec/_039_:2 0.075393
+163 VSS:2 u_dec/_040_:2 0.035982
+164 VSS:2 u_dec/net10:2 0.067030
+165 VSS:2 u_dec/net11:2 0.070484
+166 VSS:2 u_dec/net12:2 0.057733
+167 VSS:2 u_dec/net7:2 0.047795
+168 VSS:2 u_dec/net8:2 0.063931
+169 VSS:2 u_dec/net9:2 0.056566
+*RES
+1 VSS VSS:2 77925.127900
+*END
+
+*D_NET b_q\[0\] 7.295735
+*CONN
+*P b_q\[0\] B
+*I _63_:Q B
+*CAP
+1 b_q\[0\]:2 7.281191
+2 b_q\[0\]:2 b_q\[1\]:2 0.004048
+3 b_q\[0\]:2 b_q\[2\]:2 0.002624
+4 b_q\[0\]:2 b_q\[3\]:2 0.002624
+5 b_q\[0\]:2 clknet_3_5__leaf_clk:2 0.002624
+6 b_q\[0\]:2 din\[0\]:2 0.002624
+*RES
+1 b_q[0] b_q\[0\]:2 207.921700
+2 b_q[0] _63_:Q 0.000000
+*END
+
+*D_NET b_q\[1\] 8.634074
+*CONN
+*P b_q\[1\] B
+*I _64_:Q B
+*CAP
+1 b_q\[1\]:2 8.601747
+2 b_q\[1\]:2 b_q\[2\]:2 0.002624
+3 b_q\[1\]:2 b_q\[3\]:2 0.002624
+4 b_q\[1\]:2 clk:2 0.002624
+5 b_q\[1\]:2 clknet_3_5__leaf_clk:2 0.013307
+6 b_q\[1\]:2 din\[0\]:2 0.007100
+7 b_q\[1\]:2 din\[1\]:2 0.004048
+*RES
+1 b_q[1] b_q\[1\]:2 221.886100
+2 b_q[1] _64_:Q 0.000000
+*END
+
+*D_NET b_q\[2\] 8.907913
+*CONN
+*P b_q\[2\] B
+*I _65_:Q B
+*CAP
+1 b_q\[2\]:2 8.895993
+2 b_q\[2\]:2 clk:2 0.002624
+3 b_q\[2\]:2 clknet_3_5__leaf_clk:2 0.002624
+4 b_q\[2\]:2 din\[0\]:2 0.002624
+5 b_q\[2\]:2 din\[2\]:2 0.004048
+*RES
+1 b_q[2] b_q\[2\]:2 225.225400
+2 b_q[2] _65_:Q 0.000000
+*END
+
+*D_NET b_q\[3\] 8.698871
+*CONN
+*P b_q\[3\] B
+*I _66_:Q B
+*CAP
+1 b_q\[3\]:2 8.681704
+2 b_q\[3\]:2 clk:2 0.002624
+3 b_q\[3\]:2 clknet_3_5__leaf_clk:2 0.007871
+4 b_q\[3\]:2 din\[0\]:2 0.002624
+5 b_q\[3\]:2 din\[3\]:2 0.004048
+*RES
+1 b_q[3] b_q\[3\]:2 222.796800
+2 b_q[3] _66_:Q 0.000000
+*END
+
+*D_NET clk 3.201178
+*CONN
+*P clk B
+*I clkbuf_0_clk:A B
+*CAP
+1 clk:2 3.092960
+2 clk:2 clknet_0_clk:2 0.002624
+3 clk:2 clknet_3_7__leaf_clk:2 0.002624
+4 clk:2 din\[0\]:2 0.002624
+5 clk:2 din\[1\]:2 0.002624
+6 clk:2 din\[2\]:2 0.002624
+7 clk:2 din\[3\]:2 0.002624
+8 clk:2 t_d[7]:2 0.002624
+9 clk:2 t_q\[16\]:2 0.002718
+10 clk:2 t_q\[31\]:2 0.002624
+11 clk:2 u_dec/_003_:2 0.003620
+12 clk:2 u_dec/_009_:2 0.008081
+13 clk:2 u_dec/_014_:2 0.002624
+14 clk:2 u_dec/_015_:2 0.002624
+15 clk:2 u_dec/_017_:2 0.002624
+16 clk:2 u_dec/_019_:2 0.002624
+17 clk:2 u_dec/_021_:2 0.019677
+18 clk:2 u_dec/_022_:2 0.006934
+19 clk:2 u_dec/_027_:2 0.022582
+20 clk:2 u_dec/_028_:2 0.005247
+21 clk:2 u_dec/_030_:2 0.002624
+22 clk:2 u_dec/_033_:2 0.005247
+*RES
+1 clk clk:2 54.637300
+2 clk clkbuf_0_clk:A 0.000000
+*END
+
+*D_NET clknet_0_clk 15.063068
+*CONN
+*I clkbuf_3_7__f_clk:A B
+*I clkbuf_3_6__f_clk:A B
+*I clkbuf_3_5__f_clk:A B
+*I clkbuf_3_4__f_clk:A B
+*I clkbuf_3_3__f_clk:A B
+*I clkbuf_3_2__f_clk:A B
+*I clkbuf_3_1__f_clk:A B
+*I clkbuf_3_0__f_clk:A B
+*I clkbuf_0_clk:X B
+*CAP
+1 clknet_0_clk:2 14.557433
+2 clknet_0_clk:2 clknet_3_0__leaf_clk:2 0.015154
+3 clknet_0_clk:2 clknet_3_1__leaf_clk:2 0.003620
+4 clknet_0_clk:2 clknet_3_2__leaf_clk:2 0.010538
+5 clknet_0_clk:2 clknet_3_3__leaf_clk:2 0.002624
+6 clknet_0_clk:2 clknet_3_4__leaf_clk:2 0.012114
+7 clknet_0_clk:2 clknet_3_5__leaf_clk:2 0.002624
+8 clknet_0_clk:2 clknet_3_6__leaf_clk:2 0.004217
+9 clknet_0_clk:2 clknet_3_7__leaf_clk:2 0.006244
+10 clknet_0_clk:2 din\[5\]:2 0.002624
+11 clknet_0_clk:2 din\[6\]:2 0.005247
+12 clknet_0_clk:2 t_d[0]:2 0.002624
+13 clknet_0_clk:2 t_d[10]:2 0.009792
+14 clknet_0_clk:2 t_d[11]:2 0.003620
+15 clknet_0_clk:2 t_d[14]:2 0.002624
+16 clknet_0_clk:2 t_d[18]:2 0.002624
+17 clknet_0_clk:2 t_d[19]:2 0.002624
+18 clknet_0_clk:2 t_d[1]:2 0.002624
+19 clknet_0_clk:2 t_d[41]:2 0.002624
+20 clknet_0_clk:2 t_d[6]:2 0.002624
+21 clknet_0_clk:2 t_d[7]:2 0.002624
+22 clknet_0_clk:2 t_d[8]:2 0.003620
+23 clknet_0_clk:2 t_q\[0\]:2 0.003620
+24 clknet_0_clk:2 t_q\[10\]:2 0.006244
+25 clknet_0_clk:2 t_q\[13\]:2 0.002624
+26 clknet_0_clk:2 t_q\[14\]:2 0.010292
+27 clknet_0_clk:2 t_q\[16\]:2 0.034266
+28 clknet_0_clk:2 t_q\[17\]:2 0.007930
+29 clknet_0_clk:2 t_q\[18\]:2 0.012487
+30 clknet_0_clk:2 t_q\[19\]:2 0.007240
+31 clknet_0_clk:2 t_q\[1\]:2 0.003620
+32 clknet_0_clk:2 t_q\[20\]:2 0.003620
+33 clknet_0_clk:2 t_q\[21\]:2 0.007837
+34 clknet_0_clk:2 t_q\[22\]:2 0.003620
+35 clknet_0_clk:2 t_q\[23\]:2 0.015125
+36 clknet_0_clk:2 t_q\[24\]:2 0.006244
+37 clknet_0_clk:2 t_q\[25\]:2 0.003620
+38 clknet_0_clk:2 t_q\[26\]:2 0.003620
+39 clknet_0_clk:2 t_q\[28\]:2 0.006244
+40 clknet_0_clk:2 t_q\[2\]:2 0.014353
+41 clknet_0_clk:2 t_q\[31\]:2 0.025359
+42 clknet_0_clk:2 t_q\[32\]:2 0.003620
+43 clknet_0_clk:2 t_q\[33\]:2 0.003620
+44 clknet_0_clk:2 t_q\[34\]:2 0.002624
+45 clknet_0_clk:2 t_q\[37\]:2 0.006803
+46 clknet_0_clk:2 t_q\[39\]:2 0.002624
+47 clknet_0_clk:2 t_q\[41\]:2 0.002624
+48 clknet_0_clk:2 t_q\[42\]:2 0.002624
+49 clknet_0_clk:2 t_q\[46\]:2 0.002624
+50 clknet_0_clk:2 t_q\[49\]:2 0.002624
+51 clknet_0_clk:2 t_q\[6\]:2 0.006244
+52 clknet_0_clk:2 t_q\[7\]:2 0.003620
+53 clknet_0_clk:2 t_q\[8\]:2 0.006244
+54 clknet_0_clk:2 u_dec/_000_:2 0.004397
+55 clknet_0_clk:2 u_dec/_001_:2 0.004310
+56 clknet_0_clk:2 u_dec/_002_:2 0.008074
+57 clknet_0_clk:2 u_dec/_004_:2 0.002624
+58 clknet_0_clk:2 u_dec/_006_:2 0.005276
+59 clknet_0_clk:2 u_dec/_009_:2 0.006244
+60 clknet_0_clk:2 u_dec/_010_:2 0.002624
+61 clknet_0_clk:2 u_dec/_012_:2 0.003620
+62 clknet_0_clk:2 u_dec/_014_:2 0.006244
+63 clknet_0_clk:2 u_dec/_015_:2 0.003620
+64 clknet_0_clk:2 u_dec/_022_:2 0.007402
+65 clknet_0_clk:2 u_dec/_025_:2 0.002624
+66 clknet_0_clk:2 u_dec/_026_:2 0.014843
+67 clknet_0_clk:2 u_dec/_027_:2 0.002624
+68 clknet_0_clk:2 u_dec/_028_:2 0.006381
+69 clknet_0_clk:2 u_dec/_029_:2 0.008867
+70 clknet_0_clk:2 u_dec/_030_:2 0.005247
+71 clknet_0_clk:2 u_dec/_031_:2 0.005247
+72 clknet_0_clk:2 u_dec/_033_:2 0.002624
+73 clknet_0_clk:2 u_dec/_034_:2 0.017735
+74 clknet_0_clk:2 u_dec/_035_:2 0.006244
+75 clknet_0_clk:2 u_dec/_036_:2 0.003620
+76 clknet_0_clk:2 u_dec/_037_:2 0.008867
+77 clknet_0_clk:2 u_dec/_038_:2 0.005247
+78 clknet_0_clk:2 u_dec/_039_:2 0.002758
+79 clknet_0_clk:2 u_dec/_040_:2 0.002624
+80 clknet_0_clk:2 u_dec/net10:2 0.007723
+81 clknet_0_clk:2 u_dec/net7:2 0.003620
+82 clknet_0_clk:2 u_dec/net8:2 0.014791
+83 clknet_0_clk:2 u_dec/net9:2 0.002624
+*RES
+1 clknet_0_clk:1 clknet_0_clk:2 542.565100
+2 clknet_0_clk:1 clkbuf_3_7__f_clk:A 0.000000
+3 clknet_0_clk:1 clkbuf_3_6__f_clk:A 0.000000
+4 clknet_0_clk:1 clkbuf_3_5__f_clk:A 0.000000
+5 clknet_0_clk:1 clkbuf_3_4__f_clk:A 0.000000
+6 clknet_0_clk:1 clkbuf_3_3__f_clk:A 0.000000
+7 clknet_0_clk:1 clkbuf_3_2__f_clk:A 0.000000
+8 clknet_0_clk:1 clkbuf_3_1__f_clk:A 0.000000
+9 clknet_0_clk:1 clkbuf_3_0__f_clk:A 0.000000
+10 clknet_0_clk:1 clkbuf_0_clk:X 0.000000
+*END
+
+*D_NET clknet_3_0__leaf_clk 7.380664
+*CONN
+*I _02_:CLK B
+*I _09_:CLK B
+*I _12_:CLK B
+*I _15_:CLK B
+*I _27_:CLK B
+*I _29_:CLK B
+*I _30_:CLK B
+*I _37_:CLK B
+*I _40_:CLK B
+*I clkbuf_3_0__f_clk:X B
+*CAP
+1 clknet_3_0__leaf_clk:2 7.198504
+2 clknet_3_0__leaf_clk:2 clknet_3_1__leaf_clk:2 0.014431
+3 clknet_3_0__leaf_clk:2 t_d[11]:2 0.002624
+4 clknet_3_0__leaf_clk:2 t_d[27]:2 0.002624
+5 clknet_3_0__leaf_clk:2 t_d[29]:2 0.004477
+6 clknet_3_0__leaf_clk:2 t_d[40]:2 0.004482
+7 clknet_3_0__leaf_clk:2 t_d[8]:2 0.016210
+8 clknet_3_0__leaf_clk:2 t_d[9]:2 0.002624
+9 clknet_3_0__leaf_clk:2 t_q\[0\]:2 0.002624
+10 clknet_3_0__leaf_clk:2 t_q\[10\]:2 0.002624
+11 clknet_3_0__leaf_clk:2 t_q\[14\]:2 0.002624
+12 clknet_3_0__leaf_clk:2 t_q\[17\]:2 0.002624
+13 clknet_3_0__leaf_clk:2 t_q\[18\]:2 0.008060
+14 clknet_3_0__leaf_clk:2 t_q\[19\]:2 0.005247
+15 clknet_3_0__leaf_clk:2 t_q\[1\]:2 0.005247
+16 clknet_3_0__leaf_clk:2 t_q\[20\]:2 0.007871
+17 clknet_3_0__leaf_clk:2 t_q\[21\]:2 0.007871
+18 clknet_3_0__leaf_clk:2 t_q\[22\]:2 0.009558
+19 clknet_3_0__leaf_clk:2 t_q\[24\]:2 0.002624
+20 clknet_3_0__leaf_clk:2 t_q\[25\]:2 0.005247
+21 clknet_3_0__leaf_clk:2 t_q\[26\]:2 0.005247
+22 clknet_3_0__leaf_clk:2 t_q\[28\]:2 0.002624
+23 clknet_3_0__leaf_clk:2 t_q\[2\]:2 0.007900
+24 clknet_3_0__leaf_clk:2 t_q\[30\]:2 0.002624
+25 clknet_3_0__leaf_clk:2 t_q\[31\]:2 0.002624
+26 clknet_3_0__leaf_clk:2 t_q\[32\]:2 0.002624
+27 clknet_3_0__leaf_clk:2 t_q\[33\]:2 0.002624
+28 clknet_3_0__leaf_clk:2 t_q\[6\]:2 0.002624
+29 clknet_3_0__leaf_clk:2 t_q\[7\]:2 0.007085
+30 clknet_3_0__leaf_clk:2 t_q\[8\]:2 0.004310
+31 clknet_3_0__leaf_clk:2 u_dec/_029_:2 0.002624
+32 clknet_3_0__leaf_clk:2 u_dec/_031_:2 0.010843
+33 clknet_3_0__leaf_clk:2 u_dec/_035_:2 0.008219
+34 clknet_3_0__leaf_clk:2 u_dec/_037_:2 0.002624
+35 clknet_3_0__leaf_clk:2 u_dec/_038_:2 0.002624
+36 clknet_3_0__leaf_clk:2 u_dec/net7:2 0.005247
+*RES
+1 clknet_3_0__leaf_clk:1 clknet_3_0__leaf_clk:2 556.731800
+2 clknet_3_0__leaf_clk:1 _02_:CLK 0.000000
+3 clknet_3_0__leaf_clk:1 _09_:CLK 0.000000
+4 clknet_3_0__leaf_clk:1 _12_:CLK 0.000000
+5 clknet_3_0__leaf_clk:1 _15_:CLK 0.000000
+6 clknet_3_0__leaf_clk:1 _27_:CLK 0.000000
+7 clknet_3_0__leaf_clk:1 _29_:CLK 0.000000
+8 clknet_3_0__leaf_clk:1 _30_:CLK 0.000000
+9 clknet_3_0__leaf_clk:1 _37_:CLK 0.000000
+10 clknet_3_0__leaf_clk:1 _40_:CLK 0.000000
+11 clknet_3_0__leaf_clk:1 clkbuf_3_0__f_clk:X 0.000000
+*END
+
+*D_NET clknet_3_1__leaf_clk 7.773494
+*CONN
+*I clkload0:A B
+*I _03_:CLK B
+*I _05_:CLK B
+*I _08_:CLK B
+*I _11_:CLK B
+*I _13_:CLK B
+*I _21_:CLK B
+*I _25_:CLK B
+*I _41_:CLK B
+*I clkbuf_3_1__f_clk:X B
+*CAP
+1 clknet_3_1__leaf_clk:2 7.539305
+2 clknet_3_1__leaf_clk:2 t_d[11]:2 0.002624
+3 clknet_3_1__leaf_clk:2 t_d[12]:2 0.005276
+4 clknet_3_1__leaf_clk:2 t_d[21]:2 0.004477
+5 clknet_3_1__leaf_clk:2 t_d[25]:2 0.007100
+6 clknet_3_1__leaf_clk:2 t_d[2]:2 0.002624
+7 clknet_3_1__leaf_clk:2 t_d[33]:2 0.005710
+8 clknet_3_1__leaf_clk:2 t_d[37]:2 0.004397
+9 clknet_3_1__leaf_clk:2 t_d[3]:2 0.007100
+10 clknet_3_1__leaf_clk:2 t_d[8]:2 0.002624
+11 clknet_3_1__leaf_clk:2 t_q\[0\]:2 0.005247
+12 clknet_3_1__leaf_clk:2 t_q\[10\]:2 0.007871
+13 clknet_3_1__leaf_clk:2 t_q\[11\]:2 0.017113
+14 clknet_3_1__leaf_clk:2 t_q\[14\]:2 0.005247
+15 clknet_3_1__leaf_clk:2 t_q\[17\]:2 0.002624
+16 clknet_3_1__leaf_clk:2 t_q\[18\]:2 0.002624
+17 clknet_3_1__leaf_clk:2 t_q\[19\]:2 0.002624
+18 clknet_3_1__leaf_clk:2 t_q\[1\]:2 0.005729
+19 clknet_3_1__leaf_clk:2 t_q\[20\]:2 0.002624
+20 clknet_3_1__leaf_clk:2 t_q\[21\]:2 0.002624
+21 clknet_3_1__leaf_clk:2 t_q\[22\]:2 0.002624
+22 clknet_3_1__leaf_clk:2 t_q\[24\]:2 0.021739
+23 clknet_3_1__leaf_clk:2 t_q\[25\]:2 0.002718
+24 clknet_3_1__leaf_clk:2 t_q\[26\]:2 0.002624
+25 clknet_3_1__leaf_clk:2 t_q\[28\]:2 0.002624
+26 clknet_3_1__leaf_clk:2 t_q\[2\]:2 0.005247
+27 clknet_3_1__leaf_clk:2 t_q\[31\]:2 0.002624
+28 clknet_3_1__leaf_clk:2 t_q\[32\]:2 0.002624
+29 clknet_3_1__leaf_clk:2 t_q\[33\]:2 0.002624
+30 clknet_3_1__leaf_clk:2 t_q\[3\]:2 0.006672
+31 clknet_3_1__leaf_clk:2 t_q\[5\]:2 0.006934
+32 clknet_3_1__leaf_clk:2 t_q\[6\]:2 0.012181
+33 clknet_3_1__leaf_clk:2 t_q\[7\]:2 0.005247
+34 clknet_3_1__leaf_clk:2 t_q\[8\]:2 0.004310
+35 clknet_3_1__leaf_clk:2 u_dec/_000_:2 0.005596
+36 clknet_3_1__leaf_clk:2 u_dec/_002_:2 0.002624
+37 clknet_3_1__leaf_clk:2 u_dec/_014_:2 0.002624
+38 clknet_3_1__leaf_clk:2 u_dec/_029_:2 0.002624
+39 clknet_3_1__leaf_clk:2 u_dec/_034_:2 0.009004
+40 clknet_3_1__leaf_clk:2 u_dec/_037_:2 0.005247
+41 clknet_3_1__leaf_clk:2 u_dec/_038_:2 0.002624
+42 clknet_3_1__leaf_clk:2 u_dec/_039_:2 0.009839
+43 clknet_3_1__leaf_clk:2 u_dec/net10:2 0.002624
+44 clknet_3_1__leaf_clk:2 u_dec/net7:2 0.007871
+45 clknet_3_1__leaf_clk:2 u_dec/net8:2 0.006461
+*RES
+1 clknet_3_1__leaf_clk:1 clknet_3_1__leaf_clk:2 554.195300
+2 clknet_3_1__leaf_clk:1 clkload0:A 0.000000
+3 clknet_3_1__leaf_clk:1 _03_:CLK 0.000000
+4 clknet_3_1__leaf_clk:1 _05_:CLK 0.000000
+5 clknet_3_1__leaf_clk:1 _08_:CLK 0.000000
+6 clknet_3_1__leaf_clk:1 _11_:CLK 0.000000
+7 clknet_3_1__leaf_clk:1 _13_:CLK 0.000000
+8 clknet_3_1__leaf_clk:1 _21_:CLK 0.000000
+9 clknet_3_1__leaf_clk:1 _25_:CLK 0.000000
+10 clknet_3_1__leaf_clk:1 _41_:CLK 0.000000
+11 clknet_3_1__leaf_clk:1 clkbuf_3_1__f_clk:X 0.000000
+*END
+
+*D_NET clknet_3_2__leaf_clk 7.686972
+*CONN
+*I _43_:CLK B
+*I _44_:CLK B
+*I _45_:CLK B
+*I _47_:CLK B
+*I _57_:CLK B
+*I _59_:CLK B
+*I _60_:CLK B
+*I _61_:CLK B
+*I _62_:CLK B
+*I clkbuf_3_2__f_clk:X B
+*CAP
+1 clknet_3_2__leaf_clk:2 7.427713
+2 clknet_3_2__leaf_clk:2 clknet_3_3__leaf_clk:2 0.029412
+3 clknet_3_2__leaf_clk:2 t_d[43]:2 0.004477
+4 clknet_3_2__leaf_clk:2 t_d[45]:2 0.002624
+5 clknet_3_2__leaf_clk:2 t_d[47]:2 0.004991
+6 clknet_3_2__leaf_clk:2 t_d[55]:2 0.005276
+7 clknet_3_2__leaf_clk:2 t_d[57]:2 0.007100
+8 clknet_3_2__leaf_clk:2 t_d[59]:2 0.005247
+9 clknet_3_2__leaf_clk:2 t_d[62]:2 0.010072
+10 clknet_3_2__leaf_clk:2 t_q\[34\]:2 0.009558
+11 clknet_3_2__leaf_clk:2 t_q\[35\]:2 0.002624
+12 clknet_3_2__leaf_clk:2 t_q\[36\]:2 0.012462
+13 clknet_3_2__leaf_clk:2 t_q\[37\]:2 0.007871
+14 clknet_3_2__leaf_clk:2 t_q\[38\]:2 0.012462
+15 clknet_3_2__leaf_clk:2 t_q\[39\]:2 0.005247
+16 clknet_3_2__leaf_clk:2 t_q\[40\]:2 0.002624
+17 clknet_3_2__leaf_clk:2 t_q\[41\]:2 0.005247
+18 clknet_3_2__leaf_clk:2 t_q\[42\]:2 0.005247
+19 clknet_3_2__leaf_clk:2 t_q\[43\]:2 0.005048
+20 clknet_3_2__leaf_clk:2 t_q\[44\]:2 0.007900
+21 clknet_3_2__leaf_clk:2 t_q\[46\]:2 0.005247
+22 clknet_3_2__leaf_clk:2 t_q\[47\]:2 0.005247
+23 clknet_3_2__leaf_clk:2 t_q\[49\]:2 0.005247
+24 clknet_3_2__leaf_clk:2 t_q\[50\]:2 0.005247
+25 clknet_3_2__leaf_clk:2 t_q\[51\]:2 0.002624
+26 clknet_3_2__leaf_clk:2 t_q\[52\]:2 0.002624
+27 clknet_3_2__leaf_clk:2 t_q\[53\]:2 0.005247
+28 clknet_3_2__leaf_clk:2 t_q\[54\]:2 0.005247
+29 clknet_3_2__leaf_clk:2 t_q\[55\]:2 0.002624
+30 clknet_3_2__leaf_clk:2 t_q\[56\]:2 0.005365
+31 clknet_3_2__leaf_clk:2 t_q\[57\]:2 0.006672
+32 clknet_3_2__leaf_clk:2 t_q\[58\]:2 0.004310
+33 clknet_3_2__leaf_clk:2 t_q\[60\]:2 0.002624
+34 clknet_3_2__leaf_clk:2 u_dec/_026_:2 0.002624
+35 clknet_3_2__leaf_clk:2 u_dec/_029_:2 0.013467
+36 clknet_3_2__leaf_clk:2 u_dec/_031_:2 0.007871
+37 clknet_3_2__leaf_clk:2 u_dec/_034_:2 0.002624
+38 clknet_3_2__leaf_clk:2 u_dec/_035_:2 0.005247
+39 clknet_3_2__leaf_clk:2 u_dec/_037_:2 0.005247
+40 clknet_3_2__leaf_clk:2 u_dec/_038_:2 0.005247
+41 clknet_3_2__leaf_clk:2 u_dec/net11:2 0.013118
+*RES
+1 clknet_3_2__leaf_clk:1 clknet_3_2__leaf_clk:2 558.859900
+2 clknet_3_2__leaf_clk:1 _43_:CLK 0.000000
+3 clknet_3_2__leaf_clk:1 _44_:CLK 0.000000
+4 clknet_3_2__leaf_clk:1 _45_:CLK 0.000000
+5 clknet_3_2__leaf_clk:1 _47_:CLK 0.000000
+6 clknet_3_2__leaf_clk:1 _57_:CLK 0.000000
+7 clknet_3_2__leaf_clk:1 _59_:CLK 0.000000
+8 clknet_3_2__leaf_clk:1 _60_:CLK 0.000000
+9 clknet_3_2__leaf_clk:1 _61_:CLK 0.000000
+10 clknet_3_2__leaf_clk:1 _62_:CLK 0.000000
+11 clknet_3_2__leaf_clk:1 clkbuf_3_2__f_clk:X 0.000000
+*END
+
+*D_NET clknet_3_3__leaf_clk 6.084326
+*CONN
+*I clkload1:A B
+*I _49_:CLK B
+*I _50_:CLK B
+*I _51_:CLK B
+*I _52_:CLK B
+*I _53_:CLK B
+*I _55_:CLK B
+*I _56_:CLK B
+*I _58_:CLK B
+*I clkbuf_3_3__f_clk:X B
+*CAP
+1 clknet_3_3__leaf_clk:2 5.907874
+2 clknet_3_3__leaf_clk:2 t_d[50]:2 0.002624
+3 clknet_3_3__leaf_clk:2 t_d[51]:2 0.010354
+4 clknet_3_3__leaf_clk:2 t_d[52]:2 0.009353
+5 clknet_3_3__leaf_clk:2 t_d[53]:2 0.002624
+6 clknet_3_3__leaf_clk:2 t_d[55]:2 0.008219
+7 clknet_3_3__leaf_clk:2 t_d[56]:2 0.005596
+8 clknet_3_3__leaf_clk:2 t_d[57]:2 0.002624
+9 clknet_3_3__leaf_clk:2 t_d[58]:2 0.002624
+10 clknet_3_3__leaf_clk:2 t_q\[36\]:2 0.009839
+11 clknet_3_3__leaf_clk:2 t_q\[42\]:2 0.016210
+12 clknet_3_3__leaf_clk:2 t_q\[46\]:2 0.002624
+13 clknet_3_3__leaf_clk:2 t_q\[49\]:2 0.021458
+14 clknet_3_3__leaf_clk:2 t_q\[52\]:2 0.010495
+15 clknet_3_3__leaf_clk:2 t_q\[53\]:2 0.005247
+16 clknet_3_3__leaf_clk:2 t_q\[54\]:2 0.002624
+17 clknet_3_3__leaf_clk:2 u_dec/_026_:2 0.005247
+18 clknet_3_3__leaf_clk:2 u_dec/_029_:2 0.005247
+19 clknet_3_3__leaf_clk:2 u_dec/_034_:2 0.006840
+20 clknet_3_3__leaf_clk:2 u_dec/_035_:2 0.009839
+21 clknet_3_3__leaf_clk:2 u_dec/_037_:2 0.002624
+22 clknet_3_3__leaf_clk:2 u_dec/net11:2 0.031516
+23 clknet_3_3__leaf_clk:2 u_dec/net12:2 0.002624
+*RES
+1 clknet_3_3__leaf_clk:1 clknet_3_3__leaf_clk:2 535.934300
+2 clknet_3_3__leaf_clk:1 clkload1:A 0.000000
+3 clknet_3_3__leaf_clk:1 _49_:CLK 0.000000
+4 clknet_3_3__leaf_clk:1 _50_:CLK 0.000000
+5 clknet_3_3__leaf_clk:1 _51_:CLK 0.000000
+6 clknet_3_3__leaf_clk:1 _52_:CLK 0.000000
+7 clknet_3_3__leaf_clk:1 _53_:CLK 0.000000
+8 clknet_3_3__leaf_clk:1 _55_:CLK 0.000000
+9 clknet_3_3__leaf_clk:1 _56_:CLK 0.000000
+10 clknet_3_3__leaf_clk:1 _58_:CLK 0.000000
+11 clknet_3_3__leaf_clk:1 clkbuf_3_3__f_clk:X 0.000000
+*END
+
+*D_NET clknet_3_4__leaf_clk 5.852725
+*CONN
+*I _00_:CLK B
+*I _01_:CLK B
+*I _04_:CLK B
+*I _10_:CLK B
+*I _14_:CLK B
+*I _17_:CLK B
+*I _19_:CLK B
+*I _20_:CLK B
+*I _24_:CLK B
+*I clkbuf_3_4__f_clk:X B
+*CAP
+1 clknet_3_4__leaf_clk:2 5.738091
+2 clknet_3_4__leaf_clk:2 t_d[0]:2 0.007100
+3 clknet_3_4__leaf_clk:2 t_d[10]:2 0.009724
+4 clknet_3_4__leaf_clk:2 t_d[14]:2 0.020142
+5 clknet_3_4__leaf_clk:2 t_d[1]:2 0.007100
+6 clknet_3_4__leaf_clk:2 t_d[4]:2 0.006934
+7 clknet_3_4__leaf_clk:2 t_q\[10\]:2 0.002624
+8 clknet_3_4__leaf_clk:2 t_q\[14\]:2 0.002624
+9 clknet_3_4__leaf_clk:2 t_q\[1\]:2 0.013118
+10 clknet_3_4__leaf_clk:2 t_q\[4\]:2 0.002624
+11 clknet_3_4__leaf_clk:2 t_q\[6\]:2 0.002624
+12 clknet_3_4__leaf_clk:2 t_q\[7\]:2 0.026705
+13 clknet_3_4__leaf_clk:2 u_dec/_001_:2 0.002624
+14 clknet_3_4__leaf_clk:2 u_dec/net7:2 0.010691
+*RES
+1 clknet_3_4__leaf_clk:1 clknet_3_4__leaf_clk:2 541.141400
+2 clknet_3_4__leaf_clk:1 _00_:CLK 0.000000
+3 clknet_3_4__leaf_clk:1 _01_:CLK 0.000000
+4 clknet_3_4__leaf_clk:1 _04_:CLK 0.000000
+5 clknet_3_4__leaf_clk:1 _10_:CLK 0.000000
+6 clknet_3_4__leaf_clk:1 _14_:CLK 0.000000
+7 clknet_3_4__leaf_clk:1 _17_:CLK 0.000000
+8 clknet_3_4__leaf_clk:1 _19_:CLK 0.000000
+9 clknet_3_4__leaf_clk:1 _20_:CLK 0.000000
+10 clknet_3_4__leaf_clk:1 _24_:CLK 0.000000
+11 clknet_3_4__leaf_clk:1 clkbuf_3_4__f_clk:X 0.000000
+*END
+
+*D_NET clknet_3_5__leaf_clk 6.003603
+*CONN
+*I clkload2:A B
+*I _06_:CLK B
+*I _07_:CLK B
+*I _23_:CLK B
+*I _28_:CLK B
+*I _63_:CLK B
+*I _64_:CLK B
+*I _65_:CLK B
+*I _66_:CLK B
+*I clkbuf_3_5__f_clk:X B
+*CAP
+1 clknet_3_5__leaf_clk:2 5.977787
+2 clknet_3_5__leaf_clk:2 din\[0\]:2 0.010843
+3 clknet_3_5__leaf_clk:2 t_d[19]:2 0.002624
+4 clknet_3_5__leaf_clk:2 t_d[1]:2 0.002624
+5 clknet_3_5__leaf_clk:2 t_d[23]:2 0.004477
+6 clknet_3_5__leaf_clk:2 t_d[6]:2 0.002624
+7 clknet_3_5__leaf_clk:2 t_d[7]:2 0.002624
+*RES
+1 clknet_3_5__leaf_clk:1 clknet_3_5__leaf_clk:2 537.693100
+2 clknet_3_5__leaf_clk:1 clkload2:A 0.000000
+3 clknet_3_5__leaf_clk:1 _06_:CLK 0.000000
+4 clknet_3_5__leaf_clk:1 _07_:CLK 0.000000
+5 clknet_3_5__leaf_clk:1 _23_:CLK 0.000000
+6 clknet_3_5__leaf_clk:1 _28_:CLK 0.000000
+7 clknet_3_5__leaf_clk:1 _63_:CLK 0.000000
+8 clknet_3_5__leaf_clk:1 _64_:CLK 0.000000
+9 clknet_3_5__leaf_clk:1 _65_:CLK 0.000000
+10 clknet_3_5__leaf_clk:1 _66_:CLK 0.000000
+11 clknet_3_5__leaf_clk:1 clkbuf_3_5__f_clk:X 0.000000
+*END
+
+*D_NET clknet_3_6__leaf_clk 6.350866
+*CONN
+*I clkload3:A B
+*I _34_:CLK B
+*I _35_:CLK B
+*I _36_:CLK B
+*I _38_:CLK B
+*I _42_:CLK B
+*I _46_:CLK B
+*I _48_:CLK B
+*I _54_:CLK B
+*I clkbuf_3_6__f_clk:X B
+*CAP
+1 clknet_3_6__leaf_clk:2 6.156319
+2 clknet_3_6__leaf_clk:2 din\[5\]:2 0.005247
+3 clknet_3_6__leaf_clk:2 din\[6\]:2 0.005247
+4 clknet_3_6__leaf_clk:2 t_d[34]:2 0.004477
+5 clknet_3_6__leaf_clk:2 t_d[38]:2 0.005247
+6 clknet_3_6__leaf_clk:2 t_d[42]:2 0.004477
+7 clknet_3_6__leaf_clk:2 t_d[46]:2 0.010843
+8 clknet_3_6__leaf_clk:2 t_d[48]:2 0.005596
+9 clknet_3_6__leaf_clk:2 t_d[54]:2 0.002624
+10 clknet_3_6__leaf_clk:2 t_q\[24\]:2 0.004310
+11 clknet_3_6__leaf_clk:2 t_q\[31\]:2 0.002624
+12 clknet_3_6__leaf_clk:2 t_q\[32\]:2 0.002624
+13 clknet_3_6__leaf_clk:2 t_q\[34\]:2 0.002718
+14 clknet_3_6__leaf_clk:2 t_q\[42\]:2 0.005342
+15 clknet_3_6__leaf_clk:2 t_q\[46\]:2 0.002624
+16 clknet_3_6__leaf_clk:2 u_dec/_000_:2 0.002624
+17 clknet_3_6__leaf_clk:2 u_dec/_001_:2 0.005247
+18 clknet_3_6__leaf_clk:2 u_dec/_002_:2 0.002624
+19 clknet_3_6__leaf_clk:2 u_dec/_004_:2 0.002624
+20 clknet_3_6__leaf_clk:2 u_dec/_006_:2 0.002624
+21 clknet_3_6__leaf_clk:2 u_dec/_010_:2 0.002624
+22 clknet_3_6__leaf_clk:2 u_dec/_011_:2 0.004310
+23 clknet_3_6__leaf_clk:2 u_dec/_014_:2 0.002624
+24 clknet_3_6__leaf_clk:2 u_dec/_022_:2 0.009839
+25 clknet_3_6__leaf_clk:2 u_dec/_025_:2 0.020205
+26 clknet_3_6__leaf_clk:2 u_dec/_026_:2 0.006244
+27 clknet_3_6__leaf_clk:2 u_dec/_027_:2 0.002624
+28 clknet_3_6__leaf_clk:2 u_dec/_028_:2 0.006244
+29 clknet_3_6__leaf_clk:2 u_dec/_029_:2 0.010067
+30 clknet_3_6__leaf_clk:2 u_dec/_030_:2 0.004999
+31 clknet_3_6__leaf_clk:2 u_dec/_031_:2 0.002624
+32 clknet_3_6__leaf_clk:2 u_dec/_033_:2 0.010124
+33 clknet_3_6__leaf_clk:2 u_dec/_035_:2 0.008842
+34 clknet_3_6__leaf_clk:2 u_dec/_036_:2 0.005068
+35 clknet_3_6__leaf_clk:2 u_dec/_037_:2 0.002624
+36 clknet_3_6__leaf_clk:2 u_dec/_039_:2 0.002624
+37 clknet_3_6__leaf_clk:2 u_dec/_040_:2 0.005247
+38 clknet_3_6__leaf_clk:2 u_dec/net12:2 0.007871
+*RES
+1 clknet_3_6__leaf_clk:1 clknet_3_6__leaf_clk:2 538.406000
+2 clknet_3_6__leaf_clk:1 clkload3:A 0.000000
+3 clknet_3_6__leaf_clk:1 _34_:CLK 0.000000
+4 clknet_3_6__leaf_clk:1 _35_:CLK 0.000000
+5 clknet_3_6__leaf_clk:1 _36_:CLK 0.000000
+6 clknet_3_6__leaf_clk:1 _38_:CLK 0.000000
+7 clknet_3_6__leaf_clk:1 _42_:CLK 0.000000
+8 clknet_3_6__leaf_clk:1 _46_:CLK 0.000000
+9 clknet_3_6__leaf_clk:1 _48_:CLK 0.000000
+10 clknet_3_6__leaf_clk:1 _54_:CLK 0.000000
+11 clknet_3_6__leaf_clk:1 clkbuf_3_6__f_clk:X 0.000000
+*END
+
+*D_NET clknet_3_7__leaf_clk 7.768435
+*CONN
+*I clkload4:A B
+*I _16_:CLK B
+*I _18_:CLK B
+*I _22_:CLK B
+*I _26_:CLK B
+*I _31_:CLK B
+*I _32_:CLK B
+*I _33_:CLK B
+*I _39_:CLK B
+*I clkbuf_3_7__f_clk:X B
+*CAP
+1 clknet_3_7__leaf_clk:2 7.473289
+2 clknet_3_7__leaf_clk:2 t_d[0]:2 0.002624
+3 clknet_3_7__leaf_clk:2 t_d[10]:2 0.005356
+4 clknet_3_7__leaf_clk:2 t_d[18]:2 0.008071
+5 clknet_3_7__leaf_clk:2 t_d[26]:2 0.007100
+6 clknet_3_7__leaf_clk:2 t_d[28]:2 0.002624
+7 clknet_3_7__leaf_clk:2 t_d[39]:2 0.004482
+8 clknet_3_7__leaf_clk:2 t_d[6]:2 0.006701
+9 clknet_3_7__leaf_clk:2 t_d[7]:2 0.005741
+10 clknet_3_7__leaf_clk:2 t_q\[0\]:2 0.002624
+11 clknet_3_7__leaf_clk:2 t_q\[14\]:2 0.002624
+12 clknet_3_7__leaf_clk:2 t_q\[18\]:2 0.013887
+13 clknet_3_7__leaf_clk:2 t_q\[19\]:2 0.017991
+14 clknet_3_7__leaf_clk:2 t_q\[22\]:2 0.002624
+15 clknet_3_7__leaf_clk:2 t_q\[24\]:2 0.007692
+16 clknet_3_7__leaf_clk:2 t_q\[26\]:2 0.002624
+17 clknet_3_7__leaf_clk:2 t_q\[28\]:2 0.007965
+18 clknet_3_7__leaf_clk:2 t_q\[31\]:2 0.005247
+19 clknet_3_7__leaf_clk:2 t_q\[32\]:2 0.002624
+20 clknet_3_7__leaf_clk:2 t_q\[6\]:2 0.002624
+21 clknet_3_7__leaf_clk:2 u_dec/_000_:2 0.008219
+22 clknet_3_7__leaf_clk:2 u_dec/_001_:2 0.002624
+23 clknet_3_7__leaf_clk:2 u_dec/_002_:2 0.002624
+24 clknet_3_7__leaf_clk:2 u_dec/_004_:2 0.007871
+25 clknet_3_7__leaf_clk:2 u_dec/_009_:2 0.003620
+26 clknet_3_7__leaf_clk:2 u_dec/_012_:2 0.025295
+27 clknet_3_7__leaf_clk:2 u_dec/_014_:2 0.002624
+28 clknet_3_7__leaf_clk:2 u_dec/_015_:2 0.013909
+29 clknet_3_7__leaf_clk:2 u_dec/_017_:2 0.004310
+30 clknet_3_7__leaf_clk:2 u_dec/_019_:2 0.007871
+31 clknet_3_7__leaf_clk:2 u_dec/_020_:2 0.004310
+32 clknet_3_7__leaf_clk:2 u_dec/_026_:2 0.006806
+33 clknet_3_7__leaf_clk:2 u_dec/_028_:2 0.002718
+34 clknet_3_7__leaf_clk:2 u_dec/_030_:2 0.005002
+35 clknet_3_7__leaf_clk:2 u_dec/_033_:2 0.005276
+36 clknet_3_7__leaf_clk:2 u_dec/_034_:2 0.015537
+37 clknet_3_7__leaf_clk:2 u_dec/_036_:2 0.012276
+38 clknet_3_7__leaf_clk:2 u_dec/_037_:2 0.002624
+39 clknet_3_7__leaf_clk:2 u_dec/_039_:2 0.002624
+40 clknet_3_7__leaf_clk:2 u_dec/_040_:2 0.010843
+41 clknet_3_7__leaf_clk:2 u_dec/net10:2 0.016148
+42 clknet_3_7__leaf_clk:2 u_dec/net8:2 0.020790
+*RES
+1 clknet_3_7__leaf_clk:1 clknet_3_7__leaf_clk:2 555.598800
+2 clknet_3_7__leaf_clk:1 clkload4:A 0.000000
+3 clknet_3_7__leaf_clk:1 _16_:CLK 0.000000
+4 clknet_3_7__leaf_clk:1 _18_:CLK 0.000000
+5 clknet_3_7__leaf_clk:1 _22_:CLK 0.000000
+6 clknet_3_7__leaf_clk:1 _26_:CLK 0.000000
+7 clknet_3_7__leaf_clk:1 _31_:CLK 0.000000
+8 clknet_3_7__leaf_clk:1 _32_:CLK 0.000000
+9 clknet_3_7__leaf_clk:1 _33_:CLK 0.000000
+10 clknet_3_7__leaf_clk:1 _39_:CLK 0.000000
+11 clknet_3_7__leaf_clk:1 clkbuf_3_7__f_clk:X 0.000000
+*END
+
+*D_NET din\[0\] 3.580960
+*CONN
+*P din\[0\] B
+*I _63_:D B
+*CAP
+1 din\[0\]:2 3.573859
+2 din\[0\]:2 din\[2\]:2 0.002624
+3 din\[0\]:2 din\[3\]:2 0.004477
+*RES
+1 din[0] din\[0\]:2 79.981800
+2 din[0] _63_:D 0.000000
+*END
+
+*D_NET din\[1\] 2.338951
+*CONN
+*P din\[1\] B
+*I _64_:D B
+*CAP
+1 din\[1\]:2 2.328244
+2 din\[1\]:2 din\[2\]:2 0.002624
+3 din\[1\]:2 din\[3\]:2 0.002624
+4 din\[1\]:2 u_dec/_021_:2 0.005459
+*RES
+1 din[1] din\[1\]:2 67.632100
+2 din[1] _64_:D 0.000000
+*END
+
+*D_NET din\[2\] 1.682787
+*CONN
+*P din\[2\] B
+*I _65_:D B
+*CAP
+1 din\[2\]:2 1.682787
+*RES
+1 din[2] din\[2\]:2 60.310000
+2 din[2] _65_:D 0.000000
+*END
+
+*D_NET din\[3\] 1.972505
+*CONN
+*P din\[3\] B
+*I _66_:D B
+*CAP
+1 din\[3\]:2 1.972505
+*RES
+1 din[3] din\[3\]:2 63.649600
+2 din[3] _66_:D 0.000000
+*END
+
+*D_NET din\[4\] 3.099628
+*CONN
+*P din\[4\] B
+*I u_dec/_079_:D B
+*I u_dec/_057_:A B
+*CAP
+1 din\[4\]:2 3.013824
+2 din\[4\]:2 din\[8\]:2 0.002624
+3 din\[4\]:2 din\[9\]:2 0.002624
+4 din\[4\]:2 t_d[48]:2 0.002624
+5 din\[4\]:2 t_d[7]:2 0.002624
+6 din\[4\]:2 t_q\[31\]:2 0.002624
+7 din\[4\]:2 u_dec/_003_:2 0.012468
+8 din\[4\]:2 u_dec/_010_:2 0.002624
+9 din\[4\]:2 u_dec/_021_:2 0.015086
+10 din\[4\]:2 u_dec/_022_:2 0.011619
+11 din\[4\]:2 u_dec/_023_:2 0.003620
+12 din\[4\]:2 u_dec/_027_:2 0.005247
+13 din\[4\]:2 u_dec/_028_:2 0.012462
+14 din\[4\]:2 u_dec/_030_:2 0.006934
+15 din\[4\]:2 u_dec/_033_:2 0.002624
+*RES
+1 din[4] din\[4\]:2 75.921000
+2 din[4] u_dec/_079_:D 0.000000
+3 din[4] u_dec/_057_:A 0.000000
+*END
+
+*D_NET din\[5\] 5.904801
+*CONN
+*P din\[5\] B
+*I u_dec/_079_:C B
+*I u_dec/_074_:B B
+*I u_dec/_066_:A2 B
+*I u_dec/_064_:A2 B
+*I u_dec/_062_:A1 B
+*I u_dec/_060_:A1 B
+*I u_dec/_053_:A B
+*CAP
+1 din\[5\]:2 5.708545
+2 din\[5\]:2 din\[6\]:2 0.020633
+3 din\[5\]:2 din\[7\]:2 0.005247
+4 din\[5\]:2 din\[8\]:2 0.002624
+5 din\[5\]:2 din\[9\]:2 0.002624
+6 din\[5\]:2 t_d[46]:2 0.002624
+7 din\[5\]:2 t_d[48]:2 0.002624
+8 din\[5\]:2 t_d[7]:2 0.002624
+9 din\[5\]:2 t_q\[31\]:2 0.002624
+10 din\[5\]:2 u_dec/_000_:2 0.002624
+11 din\[5\]:2 u_dec/_001_:2 0.013495
+12 din\[5\]:2 u_dec/_006_:2 0.008621
+13 din\[5\]:2 u_dec/_022_:2 0.012241
+14 din\[5\]:2 u_dec/_023_:2 0.005068
+15 din\[5\]:2 u_dec/_025_:2 0.019396
+16 din\[5\]:2 u_dec/_026_:2 0.003620
+17 din\[5\]:2 u_dec/_027_:2 0.016899
+18 din\[5\]:2 u_dec/_028_:2 0.013178
+19 din\[5\]:2 u_dec/_029_:2 0.002624
+20 din\[5\]:2 u_dec/_030_:2 0.014209
+21 din\[5\]:2 u_dec/_033_:2 0.014429
+22 din\[5\]:2 u_dec/_034_:2 0.005276
+23 din\[5\]:2 u_dec/_035_:2 0.004310
+24 din\[5\]:2 u_dec/_036_:2 0.007217
+25 din\[5\]:2 u_dec/_040_:2 0.011425
+*RES
+1 din[5] din\[5\]:2 371.935300
+2 din[5] u_dec/_079_:C 0.000000
+3 din[5] u_dec/_074_:B 0.000000
+4 din[5] u_dec/_066_:A2 0.000000
+5 din[5] u_dec/_064_:A2 0.000000
+6 din[5] u_dec/_062_:A1 0.000000
+7 din[5] u_dec/_060_:A1 0.000000
+8 din[5] u_dec/_053_:A 0.000000
+*END
+
+*D_NET din\[6\] 6.433489
+*CONN
+*P din\[6\] B
+*I u_dec/_096_:A2 B
+*I u_dec/_079_:B B
+*I u_dec/_068_:B B
+*I u_dec/_066_:A1 B
+*I u_dec/_064_:A1 B
+*I u_dec/_062_:B1 B
+*I u_dec/_050_:A B
+*CAP
+1 din\[6\]:2 6.251775
+2 din\[6\]:2 din\[7\]:2 0.009558
+3 din\[6\]:2 din\[8\]:2 0.002624
+4 din\[6\]:2 din\[9\]:2 0.006934
+5 din\[6\]:2 t_d[46]:2 0.002624
+6 din\[6\]:2 t_d[48]:2 0.002624
+7 din\[6\]:2 t_q\[31\]:2 0.002624
+8 din\[6\]:2 u_dec/_000_:2 0.004310
+9 din\[6\]:2 u_dec/_001_:2 0.006934
+10 din\[6\]:2 u_dec/_006_:2 0.013895
+11 din\[6\]:2 u_dec/_011_:2 0.002944
+12 din\[6\]:2 u_dec/_022_:2 0.003620
+13 din\[6\]:2 u_dec/_023_:2 0.003620
+14 din\[6\]:2 u_dec/_025_:2 0.019993
+15 din\[6\]:2 u_dec/_026_:2 0.003620
+16 din\[6\]:2 u_dec/_027_:2 0.016299
+17 din\[6\]:2 u_dec/_028_:2 0.014209
+18 din\[6\]:2 u_dec/_029_:2 0.002624
+19 din\[6\]:2 u_dec/_030_:2 0.018425
+20 din\[6\]:2 u_dec/_033_:2 0.015461
+21 din\[6\]:2 u_dec/_034_:2 0.004819
+22 din\[6\]:2 u_dec/_035_:2 0.002624
+23 din\[6\]:2 u_dec/_036_:2 0.009838
+24 din\[6\]:2 u_dec/_037_:2 0.004557
+25 din\[6\]:2 u_dec/_038_:2 0.004310
+26 din\[6\]:2 u_dec/_040_:2 0.002624
+*RES
+1 din[6] din\[6\]:2 309.258200
+2 din[6] u_dec/_096_:A2 0.000000
+3 din[6] u_dec/_079_:B 0.000000
+4 din[6] u_dec/_068_:B 0.000000
+5 din[6] u_dec/_066_:A1 0.000000
+6 din[6] u_dec/_064_:A1 0.000000
+7 din[6] u_dec/_062_:B1 0.000000
+8 din[6] u_dec/_050_:A 0.000000
+*END
+
+*D_NET din\[7\] 2.999696
+*CONN
+*P din\[7\] B
+*I u_dec/_129_:A B
+*I u_dec/_049_:A B
+*I u_dec/_046_:A B
+*CAP
+1 din\[7\]:2 2.955666
+2 din\[7\]:2 din\[8\]:2 0.002624
+3 din\[7\]:2 din\[9\]:2 0.002624
+4 din\[7\]:2 t_d[7]:2 0.002718
+5 din\[7\]:2 t_q\[31\]:2 0.002624
+6 din\[7\]:2 u_dec/_021_:2 0.004310
+7 din\[7\]:2 u_dec/_025_:2 0.002624
+8 din\[7\]:2 u_dec/_028_:2 0.002624
+9 din\[7\]:2 u_dec/_030_:2 0.023882
+*RES
+1 din[7] din\[7\]:2 110.427700
+2 din[7] u_dec/_129_:A 0.000000
+3 din[7] u_dec/_049_:A 0.000000
+4 din[7] u_dec/_046_:A 0.000000
+*END
+
+*D_NET din\[8\] 1.904015
+*CONN
+*P din\[8\] B
+*I u_dec/_041_:A B
+*CAP
+1 din\[8\]:2 1.886210
+2 din\[8\]:2 t_d[7]:2 0.002624
+3 din\[8\]:2 u_dec/_021_:2 0.002624
+4 din\[8\]:2 u_dec/_022_:2 0.012557
+*RES
+1 din[8] din\[8\]:2 34.326600
+2 din[8] u_dec/_041_:A 0.000000
+*END
+
+*D_NET din\[9\] 2.486505
+*CONN
+*P din\[9\] B
+*I u_dec/_042_:A B
+*I _31_:D B
+*CAP
+1 din\[9\]:2 2.469847
+2 din\[9\]:2 t_d[7]:2 0.007100
+3 din\[9\]:2 t_q\[31\]:2 0.002624
+4 din\[9\]:2 u_dec/_021_:2 0.002624
+5 din\[9\]:2 u_dec/_022_:2 0.004310
+*RES
+1 din[9] din\[9\]:2 82.173500
+2 din[9] u_dec/_042_:A 0.000000
+3 din[9] _31_:D 0.000000
+*END
+
+*D_NET t_d[0] 2.368208
+*CONN
+*I u_dec/_143_:Y B
+*I _00_:D B
+*CAP
+1 t_d[0]:2 2.285313
+2 t_d[0]:2 t_d[19]:2 0.002624
+3 t_d[0]:2 t_d[23]:2 0.009013
+4 t_d[0]:2 t_d[24]:2 0.004310
+5 t_d[0]:2 t_d[32]:2 0.004310
+6 t_d[0]:2 t_q\[0\]:2 0.004048
+7 t_d[0]:2 t_q\[14\]:2 0.002624
+8 t_d[0]:2 t_q\[19\]:2 0.002624
+9 t_d[0]:2 t_q\[1\]:2 0.002624
+10 t_d[0]:2 t_q\[23\]:2 0.003186
+11 t_d[0]:2 t_q\[6\]:2 0.002624
+12 t_d[0]:2 t_q\[7\]:2 0.004310
+13 t_d[0]:2 u_dec/_009_:2 0.003620
+14 t_d[0]:2 u_dec/_012_:2 0.007443
+15 t_d[0]:2 u_dec/_015_:2 0.002624
+16 t_d[0]:2 u_dec/_017_:2 0.011112
+17 t_d[0]:2 u_dec/_019_:2 0.005276
+18 t_d[0]:2 u_dec/net8:2 0.010523
+*RES
+1 t_d[0]:1 t_d[0]:2 175.179700
+2 t_d[0]:1 u_dec/_143_:Y 0.000000
+3 t_d[0]:1 _00_:D 0.000000
+*END
+
+*D_NET t_d[10] 2.026330
+*CONN
+*I u_dec/_133_:Y B
+*I _10_:D B
+*CAP
+1 t_d[10]:2 1.972991
+2 t_d[10]:2 t_d[18]:2 0.004397
+3 t_d[10]:2 t_q\[0\]:2 0.002624
+4 t_d[10]:2 t_q\[14\]:2 0.002624
+5 t_d[10]:2 t_q\[18\]:2 0.005276
+6 t_d[10]:2 t_q\[19\]:2 0.002624
+7 t_d[10]:2 t_q\[1\]:2 0.002624
+8 t_d[10]:2 t_q\[6\]:2 0.002624
+9 t_d[10]:2 t_q\[7\]:2 0.004310
+10 t_d[10]:2 u_dec/_012_:2 0.009498
+11 t_d[10]:2 u_dec/_015_:2 0.004310
+12 t_d[10]:2 u_dec/_034_:2 0.007180
+13 t_d[10]:2 u_dec/_036_:2 0.002624
+14 t_d[10]:2 u_dec/net8:2 0.002624
+*RES
+1 t_d[10]:1 t_d[10]:2 197.406300
+2 t_d[10]:1 u_dec/_133_:Y 0.000000
+3 t_d[10]:1 _10_:D 0.000000
+*END
+
+*D_NET t_d[11] 1.536843
+*CONN
+*I u_dec/_132_:Y B
+*I _11_:D B
+*CAP
+1 t_d[11]:2 1.456806
+2 t_d[11]:2 t_d[2]:2 0.008759
+3 t_d[11]:2 t_d[8]:2 0.002624
+4 t_d[11]:2 t_q\[0\]:2 0.002624
+5 t_d[11]:2 t_q\[11\]:2 0.005247
+6 t_d[11]:2 t_q\[14\]:2 0.002624
+7 t_d[11]:2 t_q\[1\]:2 0.009839
+8 t_d[11]:2 t_q\[2\]:2 0.002624
+9 t_d[11]:2 t_q\[6\]:2 0.013663
+10 t_d[11]:2 t_q\[7\]:2 0.002624
+11 t_d[11]:2 u_dec/_029_:2 0.008314
+12 t_d[11]:2 u_dec/_034_:2 0.013224
+13 t_d[11]:2 u_dec/_037_:2 0.002624
+14 t_d[11]:2 u_dec/net7:2 0.005247
+*RES
+1 t_d[11]:1 t_d[11]:2 166.467000
+2 t_d[11]:1 u_dec/_132_:Y 0.000000
+3 t_d[11]:1 _11_:D 0.000000
+*END
+
+*D_NET t_d[12] 1.912244
+*CONN
+*I u_dec/_131_:Y B
+*I _12_:D B
+*CAP
+1 t_d[12]:2 1.869749
+2 t_d[12]:2 t_q\[0\]:2 0.002624
+3 t_d[12]:2 t_q\[10\]:2 0.004310
+4 t_d[12]:2 t_q\[11\]:2 0.002624
+5 t_d[12]:2 t_q\[12\]:2 0.004048
+6 t_d[12]:2 t_q\[13\]:2 0.005247
+7 t_d[12]:2 t_q\[14\]:2 0.002624
+8 t_d[12]:2 t_q\[15\]:2 0.005247
+9 t_d[12]:2 t_q\[2\]:2 0.005276
+10 t_d[12]:2 t_q\[6\]:2 0.002624
+11 t_d[12]:2 u_dec/_031_:2 0.005247
+12 t_d[12]:2 u_dec/_038_:2 0.002624
+*RES
+1 t_d[12]:1 t_d[12]:2 171.067300
+2 t_d[12]:1 u_dec/_131_:Y 0.000000
+3 t_d[12]:1 _12_:D 0.000000
+*END
+
+*D_NET t_d[13] 0.980720
+*CONN
+*I u_dec/_130_:Y B
+*I _13_:D B
+*CAP
+1 t_d[13]:2 0.955947
+2 t_d[13]:2 t_q\[13\]:2 0.002624
+3 t_d[13]:2 t_q\[15\]:2 0.002624
+4 t_d[13]:2 t_q\[21\]:2 0.004310
+5 t_d[13]:2 u_dec/_031_:2 0.010738
+6 t_d[13]:2 u_dec/_038_:2 0.004477
+*RES
+1 t_d[13]:1 t_d[13]:2 160.948600
+2 t_d[13]:1 u_dec/_130_:Y 0.000000
+3 t_d[13]:1 _13_:D 0.000000
+*END
+
+*D_NET t_d[14] 1.019361
+*CONN
+*I u_dec/_128_:Y B
+*I _14_:D B
+*CAP
+1 t_d[14]:2 1.005539
+2 t_d[14]:2 t_q\[1\]:2 0.002624
+3 t_d[14]:2 t_q\[6\]:2 0.004310
+4 t_d[14]:2 t_q\[7\]:2 0.004310
+5 t_d[14]:2 u_dec/net8:2 0.002578
+*RES
+1 t_d[14]:1 t_d[14]:2 161.303900
+2 t_d[14]:1 u_dec/_128_:Y 0.000000
+3 t_d[14]:1 _14_:D 0.000000
+*END
+
+*D_NET t_d[15] 0.817366
+*CONN
+*I u_dec/_106_:Y B
+*I _15_:D B
+*CAP
+1 t_d[15]:2 0.802694
+2 t_d[15]:2 t_d[8]:2 0.005276
+3 t_d[15]:2 t_q\[11\]:2 0.002624
+4 t_d[15]:2 u_dec/net7:2 0.006772
+*RES
+1 t_d[15]:1 t_d[15]:2 153.394500
+2 t_d[15]:1 u_dec/_106_:Y 0.000000
+3 t_d[15]:1 _15_:D 0.000000
+*END
+
+*D_NET t_d[16] 0.765581
+*CONN
+*I u_dec/_127_:Y B
+*I _16_:D B
+*CAP
+1 t_d[16]:2 0.745402
+2 t_d[16]:2 t_q\[24\]:2 0.003620
+3 t_d[16]:2 u_dec/_004_:2 0.005068
+4 t_d[16]:2 u_dec/_018_:2 0.004557
+5 t_d[16]:2 u_dec/_019_:2 0.006934
+*RES
+1 t_d[16]:1 t_d[16]:2 184.261800
+2 t_d[16]:1 u_dec/_127_:Y 0.000000
+3 t_d[16]:1 _16_:D 0.000000
+*END
+
+*D_NET t_d[17] 1.551424
+*CONN
+*I u_dec/_126_:Y B
+*I _17_:D B
+*CAP
+1 t_d[17]:2 1.507937
+2 t_d[17]:2 t_d[20]:2 0.002624
+3 t_d[17]:2 t_q\[0\]:2 0.002624
+4 t_d[17]:2 t_q\[14\]:2 0.002624
+5 t_d[17]:2 t_q\[17\]:2 0.004048
+6 t_d[17]:2 t_q\[20\]:2 0.002624
+7 t_d[17]:2 t_q\[6\]:2 0.004310
+8 t_d[17]:2 u_dec/_000_:2 0.004557
+9 t_d[17]:2 u_dec/_004_:2 0.006849
+10 t_d[17]:2 u_dec/_034_:2 0.002624
+11 t_d[17]:2 u_dec/_039_:2 0.005247
+12 t_d[17]:2 u_dec/net8:2 0.005356
+*RES
+1 t_d[17]:1 t_d[17]:2 192.492500
+2 t_d[17]:1 u_dec/_126_:Y 0.000000
+3 t_d[17]:1 _17_:D 0.000000
+*END
+
+*D_NET t_d[18] 1.043865
+*CONN
+*I u_dec/_125_:Y B
+*I _18_:D B
+*CAP
+1 t_d[18]:2 1.022582
+2 t_d[18]:2 t_q\[0\]:2 0.002624
+3 t_d[18]:2 t_q\[14\]:2 0.002624
+4 t_d[18]:2 t_q\[18\]:2 0.005365
+5 t_d[18]:2 t_q\[6\]:2 0.002624
+6 t_d[18]:2 u_dec/_012_:2 0.005422
+7 t_d[18]:2 u_dec/net8:2 0.002624
+*RES
+1 t_d[18]:1 t_d[18]:2 211.306300
+2 t_d[18]:1 u_dec/_125_:Y 0.000000
+3 t_d[18]:1 _18_:D 0.000000
+*END
+
+*D_NET t_d[19] 1.945123
+*CONN
+*I u_dec/_121_:Y B
+*I _19_:D B
+*CAP
+1 t_d[19]:2 1.904300
+2 t_d[19]:2 t_d[1]:2 0.002624
+3 t_d[19]:2 t_d[24]:2 0.002624
+4 t_d[19]:2 t_q\[19\]:2 0.006672
+5 t_d[19]:2 t_q\[6\]:2 0.004310
+6 t_d[19]:2 u_dec/_009_:2 0.003620
+7 t_d[19]:2 u_dec/_012_:2 0.005048
+8 t_d[19]:2 u_dec/_015_:2 0.002624
+9 t_d[19]:2 u_dec/_019_:2 0.008054
+10 t_d[19]:2 u_dec/net8:2 0.005247
+*RES
+1 t_d[19]:1 t_d[19]:2 203.897000
+2 t_d[19]:1 u_dec/_121_:Y 0.000000
+3 t_d[19]:1 _19_:D 0.000000
+*END
+
+*D_NET t_d[1] 1.725633
+*CONN
+*I u_dec/_142_:Y B
+*I _01_:D B
+*CAP
+1 t_d[1]:2 1.695930
+2 t_d[1]:2 t_q\[19\]:2 0.002624
+3 t_d[1]:2 t_q\[1\]:2 0.005276
+4 t_d[1]:2 t_q\[23\]:2 0.005276
+5 t_d[1]:2 t_q\[6\]:2 0.002624
+6 t_d[1]:2 t_q\[7\]:2 0.004310
+7 t_d[1]:2 u_dec/_015_:2 0.009593
+*RES
+1 t_d[1]:1 t_d[1]:2 169.289300
+2 t_d[1]:1 u_dec/_142_:Y 0.000000
+3 t_d[1]:1 _01_:D 0.000000
+*END
+
+*D_NET t_d[20] 1.353519
+*CONN
+*I u_dec/_124_:Y B
+*I _20_:D B
+*CAP
+1 t_d[20]:2 1.337775
+2 t_d[20]:2 t_q\[0\]:2 0.002624
+3 t_d[20]:2 t_q\[14\]:2 0.002624
+4 t_d[20]:2 u_dec/_001_:2 0.002624
+5 t_d[20]:2 u_dec/_004_:2 0.002624
+6 t_d[20]:2 u_dec/_039_:2 0.002624
+7 t_d[20]:2 u_dec/net7:2 0.002624
+*RES
+1 t_d[20]:1 t_d[20]:2 170.153200
+2 t_d[20]:1 u_dec/_124_:Y 0.000000
+3 t_d[20]:1 _20_:D 0.000000
+*END
+
+*D_NET t_d[21] 0.783142
+*CONN
+*I u_dec/_123_:Y B
+*I _21_:D B
+*CAP
+1 t_d[21]:2 0.769112
+2 t_d[21]:2 u_dec/_000_:2 0.004557
+3 t_d[21]:2 u_dec/_004_:2 0.006849
+4 t_d[21]:2 u_dec/_037_:2 0.002624
+*RES
+1 t_d[21]:1 t_d[21]:2 184.485700
+2 t_d[21]:1 u_dec/_123_:Y 0.000000
+3 t_d[21]:1 _21_:D 0.000000
+*END
+
+*D_NET t_d[22] 0.790371
+*CONN
+*I u_dec/_122_:Y B
+*I _22_:D B
+*CAP
+1 t_d[22]:2 0.752371
+2 t_d[22]:2 t_q\[22\]:2 0.002624
+3 t_d[22]:2 t_q\[24\]:2 0.002624
+4 t_d[22]:2 u_dec/_004_:2 0.002624
+5 t_d[22]:2 u_dec/_036_:2 0.006084
+6 t_d[22]:2 u_dec/_039_:2 0.008873
+7 t_d[22]:2 u_dec/_040_:2 0.004477
+8 t_d[22]:2 u_dec/net8:2 0.010694
+*RES
+1 t_d[22]:1 t_d[22]:2 163.649800
+2 t_d[22]:1 u_dec/_122_:Y 0.000000
+3 t_d[22]:1 _22_:D 0.000000
+*END
+
+*D_NET t_d[23] 0.868026
+*CONN
+*I u_dec/_111_:Y B
+*I _23_:D B
+*CAP
+1 t_d[23]:2 0.863207
+2 t_d[23]:2 u_dec/_015_:2 0.004819
+*RES
+1 t_d[23]:1 t_d[23]:2 159.779200
+2 t_d[23]:1 u_dec/_111_:Y 0.000000
+3 t_d[23]:1 _23_:D 0.000000
+*END
+
+*D_NET t_d[24] 1.010812
+*CONN
+*I u_dec/_119_:Y B
+*I _24_:D B
+*CAP
+1 t_d[24]:2 0.985884
+2 t_d[24]:2 t_q\[19\]:2 0.002624
+3 t_d[24]:2 t_q\[24\]:2 0.005365
+4 t_d[24]:2 u_dec/_012_:2 0.009839
+5 t_d[24]:2 u_dec/net8:2 0.007100
+*RES
+1 t_d[24]:1 t_d[24]:2 210.895400
+2 t_d[24]:1 u_dec/_119_:Y 0.000000
+3 t_d[24]:1 _24_:D 0.000000
+*END
+
+*D_NET t_d[25] 1.160309
+*CONN
+*I u_dec/_116_:Y B
+*I _25_:D B
+*CAP
+1 t_d[25]:2 1.133052
+2 t_d[25]:2 u_dec/_000_:2 0.004557
+3 t_d[25]:2 u_dec/_002_:2 0.005247
+4 t_d[25]:2 u_dec/_004_:2 0.006849
+5 t_d[25]:2 u_dec/_034_:2 0.002624
+6 t_d[25]:2 u_dec/_037_:2 0.002624
+7 t_d[25]:2 u_dec/net8:2 0.005356
+*RES
+1 t_d[25]:1 t_d[25]:2 188.649200
+2 t_d[25]:1 u_dec/_116_:Y 0.000000
+3 t_d[25]:1 _25_:D 0.000000
+*END
+
+*D_NET t_d[26] 1.035617
+*CONN
+*I u_dec/_115_:Y B
+*I _26_:D B
+*CAP
+1 t_d[26]:2 1.016023
+2 t_d[26]:2 t_q\[26\]:2 0.005247
+3 t_d[26]:2 t_q\[28\]:2 0.002624
+4 t_d[26]:2 u_dec/_004_:2 0.002624
+5 t_d[26]:2 u_dec/_006_:2 0.006475
+6 t_d[26]:2 u_dec/_036_:2 0.002624
+*RES
+1 t_d[26]:1 t_d[26]:2 187.080700
+2 t_d[26]:1 u_dec/_115_:Y 0.000000
+3 t_d[26]:1 _26_:D 0.000000
+*END
+
+*D_NET t_d[27] 1.112853
+*CONN
+*I u_dec/_108_:Y B
+*I _27_:D B
+*CAP
+1 t_d[27]:2 1.098230
+2 t_d[27]:2 t_q\[25\]:2 0.002624
+3 t_d[27]:2 t_q\[26\]:2 0.002624
+4 t_d[27]:2 u_dec/_014_:2 0.004499
+5 t_d[27]:2 u_dec/_031_:2 0.004876
+*RES
+1 t_d[27]:1 t_d[27]:2 156.809300
+2 t_d[27]:1 u_dec/_108_:Y 0.000000
+3 t_d[27]:1 _27_:D 0.000000
+*END
+
+*D_NET t_d[28] 0.976041
+*CONN
+*I u_dec/_114_:Y B
+*I _28_:D B
+*CAP
+1 t_d[28]:2 0.954718
+2 t_d[28]:2 t_d[6]:2 0.002624
+3 t_d[28]:2 t_d[7]:2 0.005276
+4 t_d[28]:2 t_q\[28\]:2 0.004310
+5 t_d[28]:2 u_dec/_016_:2 0.009113
+*RES
+1 t_d[28]:1 t_d[28]:2 193.243000
+2 t_d[28]:1 u_dec/_114_:Y 0.000000
+3 t_d[28]:1 _28_:D 0.000000
+*END
+
+*D_NET t_d[29] 0.933201
+*CONN
+*I u_dec/_112_:Y B
+*I _29_:D B
+*CAP
+1 t_d[29]:2 0.910641
+2 t_d[29]:2 t_q\[24\]:2 0.002624
+3 t_d[29]:2 t_q\[25\]:2 0.004310
+4 t_d[29]:2 t_q\[26\]:2 0.002624
+5 t_d[29]:2 t_q\[28\]:2 0.002624
+6 t_d[29]:2 u_dec/_031_:2 0.002944
+7 t_d[29]:2 u_dec/net10:2 0.007434
+*RES
+1 t_d[29]:1 t_d[29]:2 185.954800
+2 t_d[29]:1 u_dec/_112_:Y 0.000000
+3 t_d[29]:1 _29_:D 0.000000
+*END
+
+*D_NET t_d[2] 0.929572
+*CONN
+*I u_dec/_140_:Y B
+*I _02_:D B
+*CAP
+1 t_d[2]:2 0.897308
+2 t_d[2]:2 t_q\[6\]:2 0.014629
+3 t_d[2]:2 u_dec/_034_:2 0.001053
+4 t_d[2]:2 u_dec/_039_:2 0.006030
+5 t_d[2]:2 u_dec/net7:2 0.010552
+*RES
+1 t_d[2]:1 t_d[2]:2 299.382100
+2 t_d[2]:1 u_dec/_140_:Y 0.000000
+3 t_d[2]:1 _02_:D 0.000000
+*END
+
+*D_NET t_d[30] 0.920147
+*CONN
+*I u_dec/_109_:Y B
+*I _30_:D B
+*CAP
+1 t_d[30]:2 0.894970
+2 t_d[30]:2 t_q\[25\]:2 0.004310
+3 t_d[30]:2 t_q\[26\]:2 0.002624
+4 t_d[30]:2 u_dec/_014_:2 0.007905
+5 t_d[30]:2 u_dec/_038_:2 0.010338
+*RES
+1 t_d[30]:1 t_d[30]:2 209.359800
+2 t_d[30]:1 u_dec/_109_:Y 0.000000
+3 t_d[30]:1 _30_:D 0.000000
+*END
+
+*D_NET t_d[32] 1.458934
+*CONN
+*I u_dec/_103_:Y B
+*I _32_:D B
+*CAP
+1 t_d[32]:2 1.405809
+2 t_d[32]:2 t_q\[24\]:2 0.003620
+3 t_d[32]:2 u_dec/_003_:2 0.010338
+4 t_d[32]:2 u_dec/_004_:2 0.007930
+5 t_d[32]:2 u_dec/_009_:2 0.003620
+6 t_d[32]:2 u_dec/_012_:2 0.002624
+7 t_d[32]:2 u_dec/_015_:2 0.004397
+8 t_d[32]:2 u_dec/_017_:2 0.002624
+9 t_d[32]:2 u_dec/_018_:2 0.002624
+10 t_d[32]:2 u_dec/_019_:2 0.005247
+11 t_d[32]:2 u_dec/_034_:2 0.002624
+12 t_d[32]:2 u_dec/net8:2 0.007477
+*RES
+1 t_d[32]:1 t_d[32]:2 215.319800
+2 t_d[32]:1 u_dec/_103_:Y 0.000000
+3 t_d[32]:1 _32_:D 0.000000
+*END
+
+*D_NET t_d[33] 0.701604
+*CONN
+*I u_dec/_102_:Y B
+*I _33_:D B
+*CAP
+1 t_d[33]:2 0.693530
+2 t_d[33]:2 u_dec/_002_:2 0.004477
+3 t_d[33]:2 u_dec/net8:2 0.003597
+*RES
+1 t_d[33]:1 t_d[33]:2 207.208700
+2 t_d[33]:1 u_dec/_102_:Y 0.000000
+3 t_d[33]:1 _33_:D 0.000000
+*END
+
+*D_NET t_d[34] 1.185625
+*CONN
+*I u_dec/_101_:Y B
+*I _34_:D B
+*CAP
+1 t_d[34]:2 1.144876
+2 t_d[34]:2 t_q\[22\]:2 0.002624
+3 t_d[34]:2 t_q\[31\]:2 0.002624
+4 t_d[34]:2 u_dec/_001_:2 0.002624
+5 t_d[34]:2 u_dec/_006_:2 0.006934
+6 t_d[34]:2 u_dec/_014_:2 0.004310
+7 t_d[34]:2 u_dec/_036_:2 0.003754
+8 t_d[34]:2 u_dec/_039_:2 0.004397
+9 t_d[34]:2 u_dec/_040_:2 0.002624
+10 t_d[34]:2 u_dec/net8:2 0.002624
+11 t_d[34]:2 u_dec/net9:2 0.008234
+*RES
+1 t_d[34]:1 t_d[34]:2 212.403200
+2 t_d[34]:1 u_dec/_101_:Y 0.000000
+3 t_d[34]:1 _34_:D 0.000000
+*END
+
+*D_NET t_d[35] 1.301242
+*CONN
+*I u_dec/_097_:Y B
+*I _35_:D B
+*CAP
+1 t_d[35]:2 1.279260
+2 t_d[35]:2 t_d[38]:2 0.005120
+3 t_d[35]:2 t_d[54]:2 0.006164
+4 t_d[35]:2 u_dec/net12:2 0.010698
+*RES
+1 t_d[35]:1 t_d[35]:2 164.574900
+2 t_d[35]:1 u_dec/_097_:Y 0.000000
+3 t_d[35]:1 _35_:D 0.000000
+*END
+
+*D_NET t_d[36] 1.253719
+*CONN
+*I u_dec/_100_:Y B
+*I _36_:D B
+*CAP
+1 t_d[36]:2 1.247429
+2 t_d[36]:2 u_dec/net12:2 0.006290
+*RES
+1 t_d[36]:1 t_d[36]:2 189.950300
+2 t_d[36]:1 u_dec/_100_:Y 0.000000
+3 t_d[36]:1 _36_:D 0.000000
+*END
+
+*D_NET t_d[37] 1.186102
+*CONN
+*I u_dec/_099_:Y B
+*I _37_:D B
+*CAP
+1 t_d[37]:2 1.135070
+2 t_d[37]:2 t_q\[16\]:2 0.002357
+3 t_d[37]:2 t_q\[24\]:2 0.003620
+4 t_d[37]:2 t_q\[31\]:2 0.003620
+5 t_d[37]:2 t_q\[33\]:2 0.003620
+6 t_d[37]:2 u_dec/_002_:2 0.005422
+7 t_d[37]:2 u_dec/_014_:2 0.003620
+8 t_d[37]:2 u_dec/_034_:2 0.007240
+9 t_d[37]:2 u_dec/_035_:2 0.004477
+10 t_d[37]:2 u_dec/net10:2 0.003620
+11 t_d[37]:2 u_dec/net9:2 0.013436
+*RES
+1 t_d[37]:1 t_d[37]:2 208.536800
+2 t_d[37]:1 u_dec/_099_:Y 0.000000
+3 t_d[37]:1 _37_:D 0.000000
+*END
+
+*D_NET t_d[38] 0.964826
+*CONN
+*I u_dec/_098_:Y B
+*I _38_:D B
+*CAP
+1 t_d[38]:2 0.959258
+2 t_d[38]:2 u_dec/_011_:2 0.002944
+3 t_d[38]:2 u_dec/net12:2 0.002624
+*RES
+1 t_d[38]:1 t_d[38]:2 186.548600
+2 t_d[38]:1 u_dec/_098_:Y 0.000000
+3 t_d[38]:1 _38_:D 0.000000
+*END
+
+*D_NET t_d[39] 1.043347
+*CONN
+*I u_dec/_090_:Y B
+*I _39_:D B
+*CAP
+1 t_d[39]:2 0.995111
+2 t_d[39]:2 u_dec/_000_:2 0.007100
+3 t_d[39]:2 u_dec/_010_:2 0.017893
+4 t_d[39]:2 u_dec/_036_:2 0.007443
+5 t_d[39]:2 u_dec/_039_:2 0.007900
+6 t_d[39]:2 u_dec/net9:2 0.007900
+*RES
+1 t_d[39]:1 t_d[39]:2 193.927800
+2 t_d[39]:1 u_dec/_090_:Y 0.000000
+3 t_d[39]:1 _39_:D 0.000000
+*END
+
+*D_NET t_d[3] 1.236642
+*CONN
+*I u_dec/_136_:Y B
+*I _03_:D B
+*CAP
+1 t_d[3]:2 1.197152
+2 t_d[3]:2 t_d[5]:2 0.002624
+3 t_d[3]:2 t_q\[10\]:2 0.004310
+4 t_d[3]:2 t_q\[1\]:2 0.002624
+5 t_d[3]:2 t_q\[5\]:2 0.002624
+6 t_d[3]:2 t_q\[7\]:2 0.002624
+7 t_d[3]:2 u_dec/_039_:2 0.005276
+8 t_d[3]:2 u_dec/net7:2 0.019408
+*RES
+1 t_d[3]:1 t_d[3]:2 163.549100
+2 t_d[3]:1 u_dec/_136_:Y 0.000000
+3 t_d[3]:1 _03_:D 0.000000
+*END
+
+*D_NET t_d[40] 0.857290
+*CONN
+*I u_dec/_095_:Y B
+*I _40_:D B
+*CAP
+1 t_d[40]:2 0.838882
+2 t_d[40]:2 u_dec/_031_:2 0.007100
+3 t_d[40]:2 u_dec/_038_:2 0.007714
+4 t_d[40]:2 u_dec/net9:2 0.003594
+*RES
+1 t_d[40]:1 t_d[40]:2 208.768200
+2 t_d[40]:1 u_dec/_095_:Y 0.000000
+3 t_d[40]:1 _40_:D 0.000000
+*END
+
+*D_NET t_d[41] 1.088091
+*CONN
+*I u_dec/_094_:Y B
+*I _41_:D B
+*CAP
+1 t_d[41]:2 1.045514
+2 t_d[41]:2 t_d[43]:2 0.004397
+3 t_d[41]:2 t_q\[37\]:2 0.002624
+4 t_d[41]:2 u_dec/_000_:2 0.004477
+5 t_d[41]:2 u_dec/_029_:2 0.004397
+6 t_d[41]:2 u_dec/_034_:2 0.003620
+7 t_d[41]:2 u_dec/_035_:2 0.002624
+8 t_d[41]:2 u_dec/net10:2 0.016844
+9 t_d[41]:2 u_dec/net9:2 0.003594
+*RES
+1 t_d[41]:1 t_d[41]:2 211.162600
+2 t_d[41]:1 u_dec/_094_:Y 0.000000
+3 t_d[41]:1 _41_:D 0.000000
+*END
+
+*D_NET t_d[42] 0.914711
+*CONN
+*I u_dec/_093_:Y B
+*I _42_:D B
+*CAP
+1 t_d[42]:2 0.895235
+2 t_d[42]:2 u_dec/_001_:2 0.002624
+3 t_d[42]:2 u_dec/_036_:2 0.003437
+4 t_d[42]:2 u_dec/_039_:2 0.003437
+5 t_d[42]:2 u_dec/_040_:2 0.002624
+6 t_d[42]:2 u_dec/net12:2 0.007354
+*RES
+1 t_d[42]:1 t_d[42]:2 165.362000
+2 t_d[42]:1 u_dec/_093_:Y 0.000000
+3 t_d[42]:1 _42_:D 0.000000
+*END
+
+*D_NET t_d[43] 1.451765
+*CONN
+*I u_dec/_085_:Y B
+*I _43_:D B
+*CAP
+1 t_d[43]:2 1.395422
+2 t_d[43]:2 t_q\[37\]:2 0.001847
+3 t_d[43]:2 u_dec/_029_:2 0.017553
+4 t_d[43]:2 u_dec/_031_:2 0.002624
+5 t_d[43]:2 u_dec/_037_:2 0.014920
+6 t_d[43]:2 u_dec/_038_:2 0.002624
+7 t_d[43]:2 u_dec/net10:2 0.006221
+8 t_d[43]:2 u_dec/net9:2 0.010554
+*RES
+1 t_d[43]:1 t_d[43]:2 215.154300
+2 t_d[43]:1 u_dec/_085_:Y 0.000000
+3 t_d[43]:1 _43_:D 0.000000
+*END
+
+*D_NET t_d[44] 1.064781
+*CONN
+*I u_dec/_092_:Y B
+*I _44_:D B
+*CAP
+1 t_d[44]:2 1.036685
+2 t_d[44]:2 t_q\[34\]:2 0.003620
+3 t_d[44]:2 t_q\[37\]:2 0.003620
+4 t_d[44]:2 u_dec/_029_:2 0.004477
+5 t_d[44]:2 u_dec/_037_:2 0.002624
+6 t_d[44]:2 u_dec/_038_:2 0.004397
+7 t_d[44]:2 u_dec/net10:2 0.006221
+8 t_d[44]:2 u_dec/net9:2 0.003137
+*RES
+1 t_d[44]:1 t_d[44]:2 208.395800
+2 t_d[44]:1 u_dec/_092_:Y 0.000000
+3 t_d[44]:1 _44_:D 0.000000
+*END
+
+*D_NET t_d[45] 1.216302
+*CONN
+*I u_dec/_091_:Y B
+*I _45_:D B
+*CAP
+1 t_d[45]:2 1.197970
+2 t_d[45]:2 u_dec/_031_:2 0.002624
+3 t_d[45]:2 u_dec/_035_:2 0.007714
+4 t_d[45]:2 u_dec/_038_:2 0.004397
+5 t_d[45]:2 u_dec/net10:2 0.003597
+*RES
+1 t_d[45]:1 t_d[45]:2 212.960700
+2 t_d[45]:1 u_dec/_091_:Y 0.000000
+3 t_d[45]:1 _45_:D 0.000000
+*END
+
+*D_NET t_d[46] 0.994942
+*CONN
+*I u_dec/_088_:Y B
+*I _46_:D B
+*CAP
+1 t_d[46]:2 0.959108
+2 t_d[46]:2 u_dec/_000_:2 0.002624
+3 t_d[46]:2 u_dec/_006_:2 0.018089
+4 t_d[46]:2 u_dec/_009_:2 0.005336
+5 t_d[46]:2 u_dec/_025_:2 0.003541
+6 t_d[46]:2 u_dec/_029_:2 0.002624
+7 t_d[46]:2 u_dec/_036_:2 0.003620
+*RES
+1 t_d[46]:1 t_d[46]:2 193.399800
+2 t_d[46]:1 u_dec/_088_:Y 0.000000
+3 t_d[46]:1 _46_:D 0.000000
+*END
+
+*D_NET t_d[47] 0.573604
+*CONN
+*I u_dec/_045_:Y B
+*I _47_:D B
+*CAP
+1 t_d[47]:2 0.558609
+2 t_d[47]:2 t_q\[47\]:2 0.005276
+3 t_d[47]:2 t_q\[51\]:2 0.002624
+4 t_d[47]:2 t_q\[58\]:2 0.002624
+5 t_d[47]:2 t_q\[60\]:2 0.002624
+6 t_d[47]:2 t_q\[62\]:2 0.001847
+*RES
+1 t_d[47]:1 t_d[47]:2 138.784600
+2 t_d[47]:1 u_dec/_045_:Y 0.000000
+3 t_d[47]:1 _47_:D 0.000000
+*END
+
+*D_NET t_d[48] 1.483940
+*CONN
+*I u_dec/_080_:Y B
+*I _48_:D B
+*CAP
+1 t_d[48]:2 1.420201
+2 t_d[48]:2 u_dec/_001_:2 0.008074
+3 t_d[48]:2 u_dec/_010_:2 0.002624
+4 t_d[48]:2 u_dec/_019_:2 0.013350
+5 t_d[48]:2 u_dec/_022_:2 0.007443
+6 t_d[48]:2 u_dec/_023_:2 0.007671
+7 t_d[48]:2 u_dec/_025_:2 0.002624
+8 t_d[48]:2 u_dec/_027_:2 0.002624
+9 t_d[48]:2 u_dec/_028_:2 0.011457
+10 t_d[48]:2 u_dec/_030_:2 0.002624
+11 t_d[48]:2 u_dec/_033_:2 0.002624
+12 t_d[48]:2 u_dec/_040_:2 0.002624
+*RES
+1 t_d[48]:1 t_d[48]:2 198.333800
+2 t_d[48]:1 u_dec/_080_:Y 0.000000
+3 t_d[48]:1 _48_:D 0.000000
+*END
+
+*D_NET t_d[49] 0.797306
+*CONN
+*I u_dec/_078_:Y B
+*I _49_:D B
+*CAP
+1 t_d[49]:2 0.797306
+*RES
+1 t_d[49]:1 t_d[49]:2 191.577400
+2 t_d[49]:1 u_dec/_078_:Y 0.000000
+3 t_d[49]:1 _49_:D 0.000000
+*END
+
+*D_NET t_d[4] 0.765869
+*CONN
+*I u_dec/_139_:Y B
+*I _04_:D B
+*CAP
+1 t_d[4]:2 0.760513
+2 t_d[4]:2 u_dec/_001_:2 0.005356
+*RES
+1 t_d[4]:1 t_d[4]:2 184.389500
+2 t_d[4]:1 u_dec/_139_:Y 0.000000
+3 t_d[4]:1 _04_:D 0.000000
+*END
+
+*D_NET t_d[50] 1.259437
+*CONN
+*I u_dec/_076_:Y B
+*I _50_:D B
+*CAP
+1 t_d[50]:2 1.225258
+2 t_d[50]:2 t_d[51]:2 0.002624
+3 t_d[50]:2 t_q\[49\]:2 0.002624
+4 t_d[50]:2 u_dec/_034_:2 0.003594
+5 t_d[50]:2 u_dec/_039_:2 0.006221
+6 t_d[50]:2 u_dec/net11:2 0.012181
+7 t_d[50]:2 u_dec/net12:2 0.006935
+*RES
+1 t_d[50]:1 t_d[50]:2 213.010000
+2 t_d[50]:1 u_dec/_076_:Y 0.000000
+3 t_d[50]:1 _50_:D 0.000000
+*END
+
+*D_NET t_d[51] 0.732955
+*CONN
+*I u_dec/_069_:Y B
+*I _51_:D B
+*CAP
+1 t_d[51]:2 0.709355
+2 t_d[51]:2 t_q\[52\]:2 0.008995
+3 t_d[51]:2 t_q\[53\]:2 0.002624
+4 t_d[51]:2 u_dec/_039_:2 0.004310
+5 t_d[51]:2 u_dec/net11:2 0.007671
+*RES
+1 t_d[51]:1 t_d[51]:2 191.330500
+2 t_d[51]:1 u_dec/_069_:Y 0.000000
+3 t_d[51]:1 _51_:D 0.000000
+*END
+
+*D_NET t_d[52] 0.927254
+*CONN
+*I u_dec/_075_:Y B
+*I _52_:D B
+*CAP
+1 t_d[52]:2 0.913093
+2 t_d[52]:2 u_dec/_039_:2 0.004017
+3 t_d[52]:2 u_dec/net12:2 0.010144
+*RES
+1 t_d[52]:1 t_d[52]:2 383.663000
+2 t_d[52]:1 u_dec/_075_:Y 0.000000
+3 t_d[52]:1 _52_:D 0.000000
+*END
+
+*D_NET t_d[53] 1.348624
+*CONN
+*I u_dec/_073_:Y B
+*I _53_:D B
+*CAP
+1 t_d[53]:2 1.320164
+2 t_d[53]:2 u_dec/_001_:2 0.005247
+3 t_d[53]:2 u_dec/_026_:2 0.004819
+4 t_d[53]:2 u_dec/_036_:2 0.007900
+5 t_d[53]:2 u_dec/_039_:2 0.005247
+6 t_d[53]:2 u_dec/net12:2 0.005247
+*RES
+1 t_d[53]:1 t_d[53]:2 197.348400
+2 t_d[53]:1 u_dec/_073_:Y 0.000000
+3 t_d[53]:1 _53_:D 0.000000
+*END
+
+*D_NET t_d[54] 1.537334
+*CONN
+*I u_dec/_071_:Y B
+*I _54_:D B
+*CAP
+1 t_d[54]:2 1.534710
+2 t_d[54]:2 u_dec/net12:2 0.002624
+*RES
+1 t_d[54]:1 t_d[54]:2 389.813600
+2 t_d[54]:1 u_dec/_071_:Y 0.000000
+3 t_d[54]:1 _54_:D 0.000000
+*END
+
+*D_NET t_d[55] 1.378540
+*CONN
+*I u_dec/_048_:Y B
+*I _55_:D B
+*CAP
+1 t_d[55]:2 1.334563
+2 t_d[55]:2 t_d[60]:2 0.007945
+3 t_d[55]:2 t_q\[36\]:2 0.002624
+4 t_d[55]:2 t_q\[38\]:2 0.002624
+5 t_d[55]:2 t_q\[54\]:2 0.002624
+6 t_d[55]:2 t_q\[55\]:2 0.002624
+7 t_d[55]:2 u_dec/_026_:2 0.009085
+8 t_d[55]:2 u_dec/_029_:2 0.002624
+9 t_d[55]:2 u_dec/net11:2 0.013827
+*RES
+1 t_d[55]:1 t_d[55]:2 197.771000
+2 t_d[55]:1 u_dec/_048_:Y 0.000000
+3 t_d[55]:1 _55_:D 0.000000
+*END
+
+*D_NET t_d[56] 0.947308
+*CONN
+*I u_dec/_067_:Y B
+*I _56_:D B
+*CAP
+1 t_d[56]:2 0.916031
+2 t_d[56]:2 t_d[57]:2 0.002624
+3 t_d[56]:2 t_q\[47\]:2 0.004477
+4 t_d[56]:2 t_q\[49\]:2 0.002624
+5 t_d[56]:2 t_q\[52\]:2 0.002624
+6 t_d[56]:2 u_dec/_034_:2 0.005276
+7 t_d[56]:2 u_dec/_035_:2 0.004819
+8 t_d[56]:2 u_dec/_037_:2 0.008833
+*RES
+1 t_d[56]:1 t_d[56]:2 192.914100
+2 t_d[56]:1 u_dec/_067_:Y 0.000000
+3 t_d[56]:1 _56_:D 0.000000
+*END
+
+*D_NET t_d[57] 0.989314
+*CONN
+*I u_dec/_065_:Y B
+*I _57_:D B
+*CAP
+1 t_d[57]:2 0.961927
+2 t_d[57]:2 t_q\[47\]:2 0.002624
+3 t_d[57]:2 t_q\[49\]:2 0.004310
+4 t_d[57]:2 u_dec/_031_:2 0.002624
+5 t_d[57]:2 u_dec/_034_:2 0.005276
+6 t_d[57]:2 u_dec/_035_:2 0.004819
+7 t_d[57]:2 u_dec/_037_:2 0.002458
+8 t_d[57]:2 u_dec/net11:2 0.005276
+*RES
+1 t_d[57]:1 t_d[57]:2 193.607500
+2 t_d[57]:1 u_dec/_065_:Y 0.000000
+3 t_d[57]:1 _57_:D 0.000000
+*END
+
+*D_NET t_d[58] 1.114222
+*CONN
+*I u_dec/_063_:Y B
+*I _58_:D B
+*CAP
+1 t_d[58]:2 1.076551
+2 t_d[58]:2 t_q\[36\]:2 0.008995
+3 t_d[58]:2 t_q\[52\]:2 0.002624
+4 t_d[58]:2 t_q\[53\]:2 0.002624
+5 t_d[58]:2 t_q\[54\]:2 0.002624
+6 t_d[58]:2 u_dec/_026_:2 0.010763
+7 t_d[58]:2 u_dec/_036_:2 0.002518
+8 t_d[58]:2 u_dec/net11:2 0.007523
+*RES
+1 t_d[58]:1 t_d[58]:2 380.661900
+2 t_d[58]:1 u_dec/_063_:Y 0.000000
+3 t_d[58]:1 _58_:D 0.000000
+*END
+
+*D_NET t_d[59] 1.514426
+*CONN
+*I u_dec/_052_:Y B
+*I _59_:D B
+*CAP
+1 t_d[59]:2 1.483154
+2 t_d[59]:2 t_q\[38\]:2 0.002624
+3 t_d[59]:2 t_q\[47\]:2 0.008995
+4 t_d[59]:2 t_q\[50\]:2 0.007900
+5 t_d[59]:2 t_q\[55\]:2 0.004310
+6 t_d[59]:2 u_dec/net11:2 0.007443
+*RES
+1 t_d[59]:1 t_d[59]:2 199.487700
+2 t_d[59]:1 u_dec/_052_:Y 0.000000
+3 t_d[59]:1 _59_:D 0.000000
+*END
+
+*D_NET t_d[5] 1.007014
+*CONN
+*I u_dec/_138_:Y B
+*I _05_:D B
+*CAP
+1 t_d[5]:2 0.988160
+2 t_d[5]:2 t_q\[10\]:2 0.002624
+3 t_d[5]:2 t_q\[1\]:2 0.002624
+4 t_d[5]:2 t_q\[5\]:2 0.004048
+5 t_d[5]:2 t_q\[6\]:2 0.004310
+6 t_d[5]:2 t_q\[7\]:2 0.002624
+7 t_d[5]:2 u_dec/net7:2 0.002624
+*RES
+1 t_d[5]:1 t_d[5]:2 161.657900
+2 t_d[5]:1 u_dec/_138_:Y 0.000000
+3 t_d[5]:1 _05_:D 0.000000
+*END
+
+*D_NET t_d[60] 1.014140
+*CONN
+*I u_dec/_061_:Y B
+*I _60_:D B
+*CAP
+1 t_d[60]:2 0.963966
+2 t_d[60]:2 t_d[62]:2 0.006098
+3 t_d[60]:2 t_q\[36\]:2 0.002624
+4 t_d[60]:2 t_q\[38\]:2 0.002624
+5 t_d[60]:2 t_q\[53\]:2 0.004310
+6 t_d[60]:2 t_q\[54\]:2 0.002624
+7 t_d[60]:2 t_q\[55\]:2 0.002624
+8 t_d[60]:2 u_dec/_029_:2 0.002624
+9 t_d[60]:2 u_dec/_034_:2 0.005276
+10 t_d[60]:2 u_dec/net11:2 0.021370
+*RES
+1 t_d[60]:1 t_d[60]:2 193.458500
+2 t_d[60]:1 u_dec/_061_:Y 0.000000
+3 t_d[60]:1 _60_:D 0.000000
+*END
+
+*D_NET t_d[61] 0.754845
+*CONN
+*I u_dec/_055_:Y B
+*I _61_:D B
+*CAP
+1 t_d[61]:2 0.725517
+2 t_d[61]:2 t_q\[36\]:2 0.002624
+3 t_d[61]:2 t_q\[38\]:2 0.002624
+4 t_d[61]:2 t_q\[50\]:2 0.001847
+5 t_d[61]:2 t_q\[51\]:2 0.005276
+6 t_d[61]:2 t_q\[54\]:2 0.002624
+7 t_d[61]:2 t_q\[55\]:2 0.002624
+8 t_d[61]:2 t_q\[56\]:2 0.002624
+9 t_d[61]:2 t_q\[57\]:2 0.002624
+10 t_d[61]:2 u_dec/net11:2 0.006461
+*RES
+1 t_d[61]:1 t_d[61]:2 191.495900
+2 t_d[61]:1 u_dec/_055_:Y 0.000000
+3 t_d[61]:1 _61_:D 0.000000
+*END
+
+*D_NET t_d[62] 0.998390
+*CONN
+*I u_dec/_059_:Y B
+*I _62_:D B
+*CAP
+1 t_d[62]:2 0.942768
+2 t_d[62]:2 t_q\[36\]:2 0.002624
+3 t_d[62]:2 t_q\[38\]:2 0.002624
+4 t_d[62]:2 t_q\[50\]:2 0.003541
+5 t_d[62]:2 t_q\[54\]:2 0.016210
+6 t_d[62]:2 t_q\[55\]:2 0.002624
+7 t_d[62]:2 u_dec/_029_:2 0.005356
+8 t_d[62]:2 u_dec/_034_:2 0.008908
+9 t_d[62]:2 u_dec/net11:2 0.013735
+*RES
+1 t_d[62]:1 t_d[62]:2 384.074200
+2 t_d[62]:1 u_dec/_059_:Y 0.000000
+3 t_d[62]:1 _62_:D 0.000000
+*END
+
+*D_NET t_d[6] 2.275273
+*CONN
+*I u_dec/_137_:X B
+*I _06_:D B
+*CAP
+1 t_d[6]:2 2.259211
+2 t_d[6]:2 t_q\[28\]:2 0.006672
+3 t_d[6]:2 t_q\[31\]:2 0.005342
+4 t_d[6]:2 t_q\[6\]:2 0.004048
+*RES
+1 t_d[6]:1 t_d[6]:2 258.951200
+2 t_d[6]:1 u_dec/_137_:X 0.000000
+3 t_d[6]:1 _06_:D 0.000000
+*END
+
+*D_NET t_d[7] 3.723496
+*CONN
+*I u_dec/_137_:B1 B
+*I u_dec/_129_:X B
+*I _07_:D B
+*CAP
+1 t_d[7]:2 3.672599
+2 t_d[7]:2 t_q\[28\]:2 0.002624
+3 t_d[7]:2 t_q\[31\]:2 0.005247
+4 t_d[7]:2 t_q\[6\]:2 0.002624
+5 t_d[7]:2 t_q\[7\]:2 0.002718
+6 t_d[7]:2 u_dec/_014_:2 0.002624
+7 t_d[7]:2 u_dec/_016_:2 0.008074
+8 t_d[7]:2 u_dec/_021_:2 0.002624
+9 t_d[7]:2 u_dec/_022_:2 0.005247
+10 t_d[7]:2 u_dec/_028_:2 0.011244
+11 t_d[7]:2 u_dec/_030_:2 0.005247
+12 t_d[7]:2 u_dec/_033_:2 0.002624
+*RES
+1 t_d[7]:1 t_d[7]:2 242.839800
+2 t_d[7]:1 u_dec/_137_:B1 0.000000
+3 t_d[7]:1 u_dec/_129_:X 0.000000
+4 t_d[7]:1 _07_:D 0.000000
+*END
+
+*D_NET t_d[8] 1.840580
+*CONN
+*I u_dec/_135_:Y B
+*I _08_:D B
+*CAP
+1 t_d[8]:2 1.802963
+2 t_d[8]:2 t_q\[10\]:2 0.002624
+3 t_d[8]:2 t_q\[11\]:2 0.002624
+4 t_d[8]:2 t_q\[13\]:2 0.005276
+5 t_d[8]:2 t_q\[14\]:2 0.004461
+6 t_d[8]:2 t_q\[1\]:2 0.002624
+7 t_d[8]:2 t_q\[2\]:2 0.002624
+8 t_d[8]:2 t_q\[7\]:2 0.002624
+9 t_d[8]:2 t_q\[8\]:2 0.002624
+10 t_d[8]:2 u_dec/_037_:2 0.006934
+11 t_d[8]:2 u_dec/_038_:2 0.002578
+12 t_d[8]:2 u_dec/net7:2 0.002624
+*RES
+1 t_d[8]:1 t_d[8]:2 170.253200
+2 t_d[8]:1 u_dec/_135_:Y 0.000000
+3 t_d[8]:1 _08_:D 0.000000
+*END
+
+*D_NET t_d[9] 1.076373
+*CONN
+*I u_dec/_134_:Y B
+*I _09_:D B
+*CAP
+1 t_d[9]:2 1.061258
+2 t_d[9]:2 t_q\[7\]:2 0.002624
+3 t_d[9]:2 u_dec/_037_:2 0.005048
+4 t_d[9]:2 u_dec/net7:2 0.007443
+*RES
+1 t_d[9]:1 t_d[9]:2 162.081200
+2 t_d[9]:1 u_dec/_134_:Y 0.000000
+3 t_d[9]:1 _09_:D 0.000000
+*END
+
+*D_NET t_q\[0\] 5.628031
+*CONN
+*P t_q\[0\] B
+*I _00_:Q B
+*CAP
+1 t_q\[0\]:2 5.498848
+2 t_q\[0\]:2 t_q\[10\]:2 0.006934
+3 t_q\[0\]:2 t_q\[11\]:2 0.005247
+4 t_q\[0\]:2 t_q\[12\]:2 0.013868
+5 t_q\[0\]:2 t_q\[13\]:2 0.005247
+6 t_q\[0\]:2 t_q\[14\]:2 0.002624
+7 t_q\[0\]:2 t_q\[15\]:2 0.006244
+8 t_q\[0\]:2 t_q\[1\]:2 0.002624
+9 t_q\[0\]:2 t_q\[2\]:2 0.005247
+10 t_q\[0\]:2 t_q\[3\]:2 0.002624
+11 t_q\[0\]:2 t_q\[4\]:2 0.005247
+12 t_q\[0\]:2 t_q\[5\]:2 0.002624
+13 t_q\[0\]:2 t_q\[6\]:2 0.007871
+14 t_q\[0\]:2 t_q\[7\]:2 0.002624
+15 t_q\[0\]:2 t_q\[8\]:2 0.002624
+16 t_q\[0\]:2 t_q\[9\]:2 0.005247
+17 t_q\[0\]:2 u_dec/_000_:2 0.002624
+18 t_q\[0\]:2 u_dec/_001_:2 0.002624
+19 t_q\[0\]:2 u_dec/_031_:2 0.005247
+20 t_q\[0\]:2 u_dec/_034_:2 0.002624
+21 t_q\[0\]:2 u_dec/_037_:2 0.002624
+22 t_q\[0\]:2 u_dec/_038_:2 0.009839
+23 t_q\[0\]:2 u_dec/_039_:2 0.002624
+24 t_q\[0\]:2 u_dec/net7:2 0.024081
+*RES
+1 t_q[0] t_q\[0\]:2 187.278800
+2 t_q[0] _00_:Q 0.000000
+*END
+
+*D_NET t_q\[10\] 4.662906
+*CONN
+*P t_q\[10\] B
+*I _10_:Q B
+*CAP
+1 t_q\[10\]:2 4.628797
+2 t_q\[10\]:2 t_q\[14\]:2 0.002624
+3 t_q\[10\]:2 t_q\[1\]:2 0.005247
+4 t_q\[10\]:2 t_q\[2\]:2 0.002624
+5 t_q\[10\]:2 t_q\[3\]:2 0.002624
+6 t_q\[10\]:2 t_q\[4\]:2 0.002624
+7 t_q\[10\]:2 t_q\[5\]:2 0.002624
+8 t_q\[10\]:2 t_q\[6\]:2 0.005247
+9 t_q\[10\]:2 t_q\[7\]:2 0.005247
+10 t_q\[10\]:2 t_q\[8\]:2 0.002624
+11 t_q\[10\]:2 t_q\[9\]:2 0.002624
+*RES
+1 t_q[10] t_q\[10\]:2 177.602500
+2 t_q[10] _10_:Q 0.000000
+*END
+
+*D_NET t_q\[11\] 2.480076
+*CONN
+*P t_q\[11\] B
+*I _11_:Q B
+*CAP
+1 t_q\[11\]:2 2.448730
+2 t_q\[11\]:2 t_q\[14\]:2 0.002624
+3 t_q\[11\]:2 t_q\[2\]:2 0.005276
+4 t_q\[11\]:2 t_q\[6\]:2 0.002624
+5 t_q\[11\]:2 t_q\[9\]:2 0.003620
+6 t_q\[11\]:2 u_dec/net7:2 0.017202
+*RES
+1 t_q[11] t_q\[11\]:2 153.838900
+2 t_q[11] _11_:Q 0.000000
+*END
+
+*D_NET t_q\[12\] 1.535931
+*CONN
+*P t_q\[12\] B
+*I _12_:Q B
+*CAP
+1 t_q\[12\]:2 1.521125
+2 t_q\[12\]:2 t_q\[13\]:2 0.002624
+3 t_q\[12\]:2 t_q\[14\]:2 0.002624
+4 t_q\[12\]:2 t_q\[15\]:2 0.002624
+5 t_q\[12\]:2 t_q\[6\]:2 0.006934
+*RES
+1 t_q[12] t_q\[12\]:2 143.079300
+2 t_q[12] _12_:Q 0.000000
+*END
+
+*D_NET t_q\[13\] 2.683643
+*CONN
+*P t_q\[13\] B
+*I _13_:Q B
+*CAP
+1 t_q\[13\]:2 2.646423
+2 t_q\[13\]:2 t_q\[14\]:2 0.002624
+3 t_q\[13\]:2 t_q\[17\]:2 0.002624
+4 t_q\[13\]:2 t_q\[18\]:2 0.002624
+5 t_q\[13\]:2 t_q\[19\]:2 0.002624
+6 t_q\[13\]:2 t_q\[20\]:2 0.004310
+7 t_q\[13\]:2 t_q\[21\]:2 0.002624
+8 t_q\[13\]:2 t_q\[6\]:2 0.005247
+9 t_q\[13\]:2 t_q\[9\]:2 0.002624
+10 t_q\[13\]:2 u_dec/_031_:2 0.005247
+11 t_q\[13\]:2 u_dec/_038_:2 0.004048
+12 t_q\[13\]:2 u_dec/net7:2 0.002624
+*RES
+1 t_q[13] t_q\[13\]:2 155.706400
+2 t_q[13] _13_:Q 0.000000
+*END
+
+*D_NET t_q\[14\] 4.896929
+*CONN
+*P t_q\[14\] B
+*I _14_:Q B
+*CAP
+1 t_q\[14\]:2 4.827040
+2 t_q\[14\]:2 t_q\[2\]:2 0.002624
+3 t_q\[14\]:2 t_q\[4\]:2 0.002624
+4 t_q\[14\]:2 t_q\[6\]:2 0.005247
+5 t_q\[14\]:2 t_q\[9\]:2 0.002624
+6 t_q\[14\]:2 u_dec/_000_:2 0.002624
+7 t_q\[14\]:2 u_dec/_001_:2 0.002624
+8 t_q\[14\]:2 u_dec/_009_:2 0.003620
+9 t_q\[14\]:2 u_dec/_031_:2 0.005247
+10 t_q\[14\]:2 u_dec/_034_:2 0.006803
+11 t_q\[14\]:2 u_dec/_037_:2 0.002624
+12 t_q\[14\]:2 u_dec/_039_:2 0.009427
+13 t_q\[14\]:2 u_dec/net7:2 0.021177
+14 t_q\[14\]:2 u_dec/net8:2 0.002624
+*RES
+1 t_q[14] t_q\[14\]:2 181.495400
+2 t_q[14] _14_:Q 0.000000
+*END
+
+*D_NET t_q\[15\] 2.023168
+*CONN
+*P t_q\[15\] B
+*I _15_:Q B
+*CAP
+1 t_q\[15\]:2 1.995226
+2 t_q\[15\]:2 t_q\[17\]:2 0.004310
+3 t_q\[15\]:2 t_q\[21\]:2 0.002624
+4 t_q\[15\]:2 t_q\[6\]:2 0.005247
+5 t_q\[15\]:2 t_q\[9\]:2 0.004310
+6 t_q\[15\]:2 u_dec/_031_:2 0.008265
+7 t_q\[15\]:2 u_dec/net7:2 0.003186
+*RES
+1 t_q[15] t_q\[15\]:2 146.006500
+2 t_q[15] _15_:Q 0.000000
+*END
+
+*D_NET t_q\[16\] 5.775718
+*CONN
+*P t_q\[16\] B
+*I _16_:Q B
+*CAP
+1 t_q\[16\]:2 5.675137
+2 t_q\[16\]:2 t_q\[17\]:2 0.003620
+3 t_q\[16\]:2 t_q\[18\]:2 0.003620
+4 t_q\[16\]:2 t_q\[19\]:2 0.003620
+5 t_q\[16\]:2 t_q\[20\]:2 0.003620
+6 t_q\[16\]:2 t_q\[21\]:2 0.009171
+7 t_q\[16\]:2 t_q\[22\]:2 0.003620
+8 t_q\[16\]:2 t_q\[23\]:2 0.003620
+9 t_q\[16\]:2 t_q\[24\]:2 0.003620
+10 t_q\[16\]:2 t_q\[25\]:2 0.003620
+11 t_q\[16\]:2 t_q\[26\]:2 0.003620
+12 t_q\[16\]:2 t_q\[27\]:2 0.003620
+13 t_q\[16\]:2 t_q\[28\]:2 0.003620
+14 t_q\[16\]:2 t_q\[29\]:2 0.003620
+15 t_q\[16\]:2 t_q\[30\]:2 0.003620
+16 t_q\[16\]:2 t_q\[31\]:2 0.003620
+17 t_q\[16\]:2 t_q\[32\]:2 0.003672
+18 t_q\[16\]:2 t_q\[33\]:2 0.003620
+19 t_q\[16\]:2 u_dec/_026_:2 0.007563
+20 t_q\[16\]:2 u_dec/_034_:2 0.010749
+21 t_q\[16\]:2 u_dec/_036_:2 0.007563
+22 t_q\[16\]:2 u_dec/net10:2 0.007563
+*RES
+1 t_q[16] t_q\[16\]:2 141.905800
+2 t_q[16] _16_:Q 0.000000
+*END
+
+*D_NET t_q\[17\] 3.552601
+*CONN
+*P t_q\[17\] B
+*I _17_:Q B
+*CAP
+1 t_q\[17\]:2 3.502379
+2 t_q\[17\]:2 t_q\[21\]:2 0.006244
+3 t_q\[17\]:2 t_q\[2\]:2 0.002624
+4 t_q\[17\]:2 u_dec/_000_:2 0.002624
+5 t_q\[17\]:2 u_dec/_001_:2 0.005276
+6 t_q\[17\]:2 u_dec/_004_:2 0.009839
+7 t_q\[17\]:2 u_dec/_029_:2 0.002624
+8 t_q\[17\]:2 u_dec/_031_:2 0.002624
+9 t_q\[17\]:2 u_dec/_034_:2 0.002624
+10 t_q\[17\]:2 u_dec/_035_:2 0.002624
+11 t_q\[17\]:2 u_dec/_037_:2 0.005247
+12 t_q\[17\]:2 u_dec/_038_:2 0.002624
+13 t_q\[17\]:2 u_dec/_039_:2 0.002624
+14 t_q\[17\]:2 u_dec/net8:2 0.002624
+*RES
+1 t_q[17] t_q\[17\]:2 166.130600
+2 t_q[17] _17_:Q 0.000000
+*END
+
+*D_NET t_q\[18\] 4.836346
+*CONN
+*P t_q\[18\] B
+*I _18_:Q B
+*CAP
+1 t_q\[18\]:2 4.779815
+2 t_q\[18\]:2 t_q\[20\]:2 0.002624
+3 t_q\[18\]:2 t_q\[21\]:2 0.003620
+4 t_q\[18\]:2 u_dec/_000_:2 0.002624
+5 t_q\[18\]:2 u_dec/_001_:2 0.002624
+6 t_q\[18\]:2 u_dec/_002_:2 0.002624
+7 t_q\[18\]:2 u_dec/_004_:2 0.005247
+8 t_q\[18\]:2 u_dec/_012_:2 0.002718
+9 t_q\[18\]:2 u_dec/_029_:2 0.002624
+10 t_q\[18\]:2 u_dec/_031_:2 0.002624
+11 t_q\[18\]:2 u_dec/_034_:2 0.006244
+12 t_q\[18\]:2 u_dec/_035_:2 0.002624
+13 t_q\[18\]:2 u_dec/_037_:2 0.002624
+14 t_q\[18\]:2 u_dec/_038_:2 0.002624
+15 t_q\[18\]:2 u_dec/_039_:2 0.002624
+16 t_q\[18\]:2 u_dec/net8:2 0.012462
+*RES
+1 t_q[18] t_q\[18\]:2 178.758700
+2 t_q[18] _18_:Q 0.000000
+*END
+
+*D_NET t_q\[19\] 5.772393
+*CONN
+*P t_q\[19\] B
+*I _19_:Q B
+*CAP
+1 t_q\[19\]:2 5.689307
+2 t_q\[19\]:2 t_q\[20\]:2 0.007871
+3 t_q\[19\]:2 t_q\[21\]:2 0.002624
+4 t_q\[19\]:2 t_q\[22\]:2 0.009415
+5 t_q\[19\]:2 t_q\[23\]:2 0.008706
+6 t_q\[19\]:2 u_dec/_000_:2 0.002624
+7 t_q\[19\]:2 u_dec/_001_:2 0.002624
+8 t_q\[19\]:2 u_dec/_002_:2 0.002624
+9 t_q\[19\]:2 u_dec/_004_:2 0.005247
+10 t_q\[19\]:2 u_dec/_009_:2 0.003620
+11 t_q\[19\]:2 u_dec/_012_:2 0.002624
+12 t_q\[19\]:2 u_dec/_015_:2 0.002624
+13 t_q\[19\]:2 u_dec/_019_:2 0.002624
+14 t_q\[19\]:2 u_dec/_029_:2 0.002624
+15 t_q\[19\]:2 u_dec/_031_:2 0.002624
+16 t_q\[19\]:2 u_dec/_034_:2 0.006244
+17 t_q\[19\]:2 u_dec/_035_:2 0.002624
+18 t_q\[19\]:2 u_dec/_037_:2 0.002624
+19 t_q\[19\]:2 u_dec/_038_:2 0.002624
+20 t_q\[19\]:2 u_dec/_039_:2 0.002624
+21 t_q\[19\]:2 u_dec/net8:2 0.007871
+*RES
+1 t_q[19] t_q\[19\]:2 190.111500
+2 t_q[19] _19_:Q 0.000000
+*END
+
+*D_NET t_q\[1\] 6.029641
+*CONN
+*P t_q\[1\] B
+*I _01_:Q B
+*CAP
+1 t_q\[1\]:2 5.998158
+2 t_q\[1\]:2 t_q\[2\]:2 0.005247
+3 t_q\[1\]:2 t_q\[3\]:2 0.005247
+4 t_q\[1\]:2 t_q\[4\]:2 0.005247
+5 t_q\[1\]:2 t_q\[5\]:2 0.005247
+6 t_q\[1\]:2 t_q\[6\]:2 0.002624
+7 t_q\[1\]:2 t_q\[7\]:2 0.002624
+8 t_q\[1\]:2 t_q\[8\]:2 0.005247
+*RES
+1 t_q[1] t_q\[1\]:2 193.030700
+2 t_q[1] _01_:Q 0.000000
+*END
+
+*D_NET t_q\[20\] 3.802598
+*CONN
+*P t_q\[20\] B
+*I _20_:Q B
+*CAP
+1 t_q\[20\]:2 3.758515
+2 t_q\[20\]:2 t_q\[21\]:2 0.002624
+3 t_q\[20\]:2 t_q\[22\]:2 0.006323
+4 t_q\[20\]:2 u_dec/_000_:2 0.002624
+5 t_q\[20\]:2 u_dec/_002_:2 0.002624
+6 t_q\[20\]:2 u_dec/_004_:2 0.002624
+7 t_q\[20\]:2 u_dec/_029_:2 0.002624
+8 t_q\[20\]:2 u_dec/_031_:2 0.002624
+9 t_q\[20\]:2 u_dec/_034_:2 0.006244
+10 t_q\[20\]:2 u_dec/_035_:2 0.002624
+11 t_q\[20\]:2 u_dec/_037_:2 0.002624
+12 t_q\[20\]:2 u_dec/_038_:2 0.002624
+13 t_q\[20\]:2 u_dec/_039_:2 0.005276
+14 t_q\[20\]:2 u_dec/net8:2 0.002624
+*RES
+1 t_q[20] t_q\[20\]:2 167.851500
+2 t_q[20] _20_:Q 0.000000
+*END
+
+*D_NET t_q\[21\] 3.685874
+*CONN
+*P t_q\[21\] B
+*I _21_:Q B
+*CAP
+1 t_q\[21\]:2 3.644231
+2 t_q\[21\]:2 t_q\[2\]:2 0.002624
+3 t_q\[21\]:2 u_dec/_002_:2 0.006803
+4 t_q\[21\]:2 u_dec/_029_:2 0.002624
+5 t_q\[21\]:2 u_dec/_031_:2 0.013821
+6 t_q\[21\]:2 u_dec/_034_:2 0.005247
+7 t_q\[21\]:2 u_dec/_035_:2 0.002624
+8 t_q\[21\]:2 u_dec/_037_:2 0.005276
+9 t_q\[21\]:2 u_dec/_038_:2 0.002624
+*RES
+1 t_q[21] t_q\[21\]:2 162.895100
+2 t_q[21] _21_:Q 0.000000
+*END
+
+*D_NET t_q\[22\] 4.477761
+*CONN
+*P t_q\[22\] B
+*I _22_:Q B
+*CAP
+1 t_q\[22\]:2 4.401796
+2 t_q\[22\]:2 t_q\[23\]:2 0.007563
+3 t_q\[22\]:2 t_q\[24\]:2 0.002624
+4 t_q\[22\]:2 t_q\[26\]:2 0.002624
+5 t_q\[22\]:2 t_q\[28\]:2 0.002624
+6 t_q\[22\]:2 t_q\[31\]:2 0.002624
+7 t_q\[22\]:2 t_q\[32\]:2 0.002624
+8 t_q\[22\]:2 u_dec/_000_:2 0.002624
+9 t_q\[22\]:2 u_dec/_001_:2 0.005276
+10 t_q\[22\]:2 u_dec/_002_:2 0.002624
+11 t_q\[22\]:2 u_dec/_004_:2 0.005247
+12 t_q\[22\]:2 u_dec/_006_:2 0.004310
+13 t_q\[22\]:2 u_dec/_014_:2 0.002624
+14 t_q\[22\]:2 u_dec/_029_:2 0.002624
+15 t_q\[22\]:2 u_dec/_031_:2 0.002624
+16 t_q\[22\]:2 u_dec/_034_:2 0.003620
+17 t_q\[22\]:2 u_dec/_035_:2 0.002624
+18 t_q\[22\]:2 u_dec/_036_:2 0.002624
+19 t_q\[22\]:2 u_dec/_037_:2 0.002624
+20 t_q\[22\]:2 u_dec/_038_:2 0.002624
+21 t_q\[22\]:2 u_dec/_039_:2 0.002624
+22 t_q\[22\]:2 u_dec/_040_:2 0.005342
+23 t_q\[22\]:2 u_dec/net8:2 0.005247
+*RES
+1 t_q[22] t_q\[22\]:2 172.868800
+2 t_q[22] _22_:Q 0.000000
+*END
+
+*D_NET t_q\[23\] 5.060924
+*CONN
+*P t_q\[23\] B
+*I _23_:Q B
+*CAP
+1 t_q\[23\]:2 5.035836
+2 t_q\[23\]:2 t_q\[24\]:2 0.002357
+3 t_q\[23\]:2 u_dec/_009_:2 0.007563
+4 t_q\[23\]:2 u_dec/_015_:2 0.002624
+5 t_q\[23\]:2 u_dec/_026_:2 0.002357
+6 t_q\[23\]:2 u_dec/_034_:2 0.007563
+7 t_q\[23\]:2 u_dec/net8:2 0.002624
+*RES
+1 t_q[23] t_q\[23\]:2 142.378800
+2 t_q[23] _23_:Q 0.000000
+*END
+
+*D_NET t_q\[24\] 5.529527
+*CONN
+*P t_q\[24\] B
+*I _24_:Q B
+*CAP
+1 t_q\[24\]:2 5.402202
+2 t_q\[24\]:2 t_q\[25\]:2 0.002624
+3 t_q\[24\]:2 t_q\[26\]:2 0.005247
+4 t_q\[24\]:2 t_q\[27\]:2 0.005247
+5 t_q\[24\]:2 t_q\[28\]:2 0.006244
+6 t_q\[24\]:2 u_dec/_000_:2 0.002624
+7 t_q\[24\]:2 u_dec/_001_:2 0.002624
+8 t_q\[24\]:2 u_dec/_002_:2 0.002624
+9 t_q\[24\]:2 u_dec/_004_:2 0.007871
+10 t_q\[24\]:2 u_dec/_006_:2 0.008995
+11 t_q\[24\]:2 u_dec/_012_:2 0.003620
+12 t_q\[24\]:2 u_dec/_014_:2 0.002624
+13 t_q\[24\]:2 u_dec/_015_:2 0.003620
+14 t_q\[24\]:2 u_dec/_019_:2 0.002624
+15 t_q\[24\]:2 u_dec/_026_:2 0.003620
+16 t_q\[24\]:2 u_dec/_029_:2 0.008995
+17 t_q\[24\]:2 u_dec/_031_:2 0.002624
+18 t_q\[24\]:2 u_dec/_034_:2 0.010554
+19 t_q\[24\]:2 u_dec/_035_:2 0.002624
+20 t_q\[24\]:2 u_dec/_036_:2 0.006244
+21 t_q\[24\]:2 u_dec/_037_:2 0.002624
+22 t_q\[24\]:2 u_dec/_038_:2 0.002624
+23 t_q\[24\]:2 u_dec/_039_:2 0.002624
+24 t_q\[24\]:2 u_dec/_040_:2 0.005247
+25 t_q\[24\]:2 u_dec/net10:2 0.002624
+26 t_q\[24\]:2 u_dec/net8:2 0.007871
+27 t_q\[24\]:2 u_dec/net9:2 0.012462
+*RES
+1 t_q[24] t_q\[24\]:2 181.687900
+2 t_q[24] _24_:Q 0.000000
+*END
+
+*D_NET t_q\[25\] 2.727943
+*CONN
+*P t_q\[25\] B
+*I _25_:Q B
+*CAP
+1 t_q\[25\]:2 2.705445
+2 t_q\[25\]:2 t_q\[26\]:2 0.002624
+3 t_q\[25\]:2 t_q\[28\]:2 0.004310
+4 t_q\[25\]:2 u_dec/_029_:2 0.002624
+5 t_q\[25\]:2 u_dec/_031_:2 0.002624
+6 t_q\[25\]:2 u_dec/_034_:2 0.005068
+7 t_q\[25\]:2 u_dec/_035_:2 0.002624
+8 t_q\[25\]:2 u_dec/_038_:2 0.002624
+*RES
+1 t_q[25] t_q\[25\]:2 156.829100
+2 t_q[25] _25_:Q 0.000000
+*END
+
+*D_NET t_q\[26\] 4.032046
+*CONN
+*P t_q\[26\] B
+*I _26_:Q B
+*CAP
+1 t_q\[26\]:2 3.964628
+2 t_q\[26\]:2 t_q\[28\]:2 0.002624
+3 t_q\[26\]:2 u_dec/_000_:2 0.002624
+4 t_q\[26\]:2 u_dec/_001_:2 0.002624
+5 t_q\[26\]:2 u_dec/_002_:2 0.002624
+6 t_q\[26\]:2 u_dec/_004_:2 0.007871
+7 t_q\[26\]:2 u_dec/_014_:2 0.003708
+8 t_q\[26\]:2 u_dec/_029_:2 0.002624
+9 t_q\[26\]:2 u_dec/_031_:2 0.002624
+10 t_q\[26\]:2 u_dec/_034_:2 0.003620
+11 t_q\[26\]:2 u_dec/_035_:2 0.002624
+12 t_q\[26\]:2 u_dec/_036_:2 0.002624
+13 t_q\[26\]:2 u_dec/_037_:2 0.002624
+14 t_q\[26\]:2 u_dec/_038_:2 0.015367
+15 t_q\[26\]:2 u_dec/_039_:2 0.002624
+16 t_q\[26\]:2 u_dec/net8:2 0.010612
+*RES
+1 t_q[26] t_q\[26\]:2 171.312800
+2 t_q[26] _26_:Q 0.000000
+*END
+
+*D_NET t_q\[27\] 1.416025
+*CONN
+*P t_q\[27\] B
+*I _27_:Q B
+*CAP
+1 t_q\[27\]:2 1.410777
+2 t_q\[27\]:2 t_q\[28\]:2 0.002624
+3 t_q\[27\]:2 t_q\[29\]:2 0.002624
+*RES
+1 t_q[27] t_q\[27\]:2 141.846100
+2 t_q[27] _27_:Q 0.000000
+*END
+
+*D_NET t_q\[28\] 5.849550
+*CONN
+*P t_q\[28\] B
+*I _28_:Q B
+*CAP
+1 t_q\[28\]:2 5.705543
+2 t_q\[28\]:2 u_dec/_000_:2 0.002624
+3 t_q\[28\]:2 u_dec/_001_:2 0.002624
+4 t_q\[28\]:2 u_dec/_002_:2 0.002624
+5 t_q\[28\]:2 u_dec/_003_:2 0.013459
+6 t_q\[28\]:2 u_dec/_004_:2 0.015801
+7 t_q\[28\]:2 u_dec/_006_:2 0.013025
+8 t_q\[28\]:2 u_dec/_009_:2 0.003620
+9 t_q\[28\]:2 u_dec/_012_:2 0.004310
+10 t_q\[28\]:2 u_dec/_014_:2 0.002624
+11 t_q\[28\]:2 u_dec/_015_:2 0.002624
+12 t_q\[28\]:2 u_dec/_016_:2 0.002624
+13 t_q\[28\]:2 u_dec/_017_:2 0.002624
+14 t_q\[28\]:2 u_dec/_018_:2 0.015367
+15 t_q\[28\]:2 u_dec/_019_:2 0.002624
+16 t_q\[28\]:2 u_dec/_020_:2 0.002624
+17 t_q\[28\]:2 u_dec/_022_:2 0.002624
+18 t_q\[28\]:2 u_dec/_026_:2 0.003620
+19 t_q\[28\]:2 u_dec/_029_:2 0.002624
+20 t_q\[28\]:2 u_dec/_031_:2 0.009839
+21 t_q\[28\]:2 u_dec/_034_:2 0.006244
+22 t_q\[28\]:2 u_dec/_035_:2 0.002624
+23 t_q\[28\]:2 u_dec/_036_:2 0.006244
+24 t_q\[28\]:2 u_dec/_037_:2 0.002624
+25 t_q\[28\]:2 u_dec/_038_:2 0.002624
+26 t_q\[28\]:2 u_dec/_039_:2 0.002624
+27 t_q\[28\]:2 u_dec/_040_:2 0.005247
+28 t_q\[28\]:2 u_dec/net10:2 0.002624
+29 t_q\[28\]:2 u_dec/net8:2 0.005247
+*RES
+1 t_q[28] t_q\[28\]:2 191.632200
+2 t_q[28] _28_:Q 0.000000
+*END
+
+*D_NET t_q\[29\] 1.630534
+*CONN
+*P t_q\[29\] B
+*I _29_:Q B
+*CAP
+1 t_q\[29\]:2 1.620976
+2 t_q\[29\]:2 t_q\[30\]:2 0.002624
+3 t_q\[29\]:2 t_q\[31\]:2 0.002624
+4 t_q\[29\]:2 t_q\[33\]:2 0.004310
+*RES
+1 t_q[29] t_q\[29\]:2 144.274900
+2 t_q[29] _29_:Q 0.000000
+*END
+
+*D_NET t_q\[2\] 4.030006
+*CONN
+*P t_q\[2\] B
+*I _02_:Q B
+*CAP
+1 t_q\[2\]:2 4.003672
+2 t_q\[2\]:2 t_q\[3\]:2 0.002624
+3 t_q\[2\]:2 t_q\[4\]:2 0.002624
+4 t_q\[2\]:2 t_q\[5\]:2 0.002624
+5 t_q\[2\]:2 t_q\[6\]:2 0.002624
+6 t_q\[2\]:2 t_q\[7\]:2 0.002624
+7 t_q\[2\]:2 t_q\[8\]:2 0.002624
+8 t_q\[2\]:2 u_dec/_035_:2 0.005342
+9 t_q\[2\]:2 u_dec/_037_:2 0.002624
+10 t_q\[2\]:2 u_dec/net7:2 0.002624
+*RES
+1 t_q[2] t_q\[2\]:2 168.952600
+2 t_q[2] _02_:Q 0.000000
+*END
+
+*D_NET t_q\[30\] 2.201216
+*CONN
+*P t_q\[30\] B
+*I _30_:Q B
+*CAP
+1 t_q\[30\]:2 2.170546
+2 t_q\[30\]:2 t_q\[31\]:2 0.002624
+3 t_q\[30\]:2 t_q\[33\]:2 0.004310
+4 t_q\[30\]:2 u_dec/_014_:2 0.005247
+5 t_q\[30\]:2 u_dec/_029_:2 0.005276
+6 t_q\[30\]:2 u_dec/_031_:2 0.002624
+7 t_q\[30\]:2 u_dec/_038_:2 0.002624
+8 t_q\[30\]:2 u_dec/net10:2 0.002718
+9 t_q\[30\]:2 u_dec/net9:2 0.005247
+*RES
+1 t_q[30] t_q\[30\]:2 150.737400
+2 t_q[30] _30_:Q 0.000000
+*END
+
+*D_NET t_q\[31\] 6.569893
+*CONN
+*P t_q\[31\] B
+*I _31_:Q B
+*CAP
+1 t_q\[31\]:2 6.427732
+2 t_q\[31\]:2 u_dec/_000_:2 0.002624
+3 t_q\[31\]:2 u_dec/_001_:2 0.002624
+4 t_q\[31\]:2 u_dec/_002_:2 0.005247
+5 t_q\[31\]:2 u_dec/_003_:2 0.003620
+6 t_q\[31\]:2 u_dec/_004_:2 0.002624
+7 t_q\[31\]:2 u_dec/_006_:2 0.002624
+8 t_q\[31\]:2 u_dec/_009_:2 0.003620
+9 t_q\[31\]:2 u_dec/_014_:2 0.002624
+10 t_q\[31\]:2 u_dec/_015_:2 0.002624
+11 t_q\[31\]:2 u_dec/_016_:2 0.002624
+12 t_q\[31\]:2 u_dec/_017_:2 0.002624
+13 t_q\[31\]:2 u_dec/_018_:2 0.009839
+14 t_q\[31\]:2 u_dec/_019_:2 0.002624
+15 t_q\[31\]:2 u_dec/_020_:2 0.002624
+16 t_q\[31\]:2 u_dec/_021_:2 0.005368
+17 t_q\[31\]:2 u_dec/_022_:2 0.009558
+18 t_q\[31\]:2 u_dec/_026_:2 0.003620
+19 t_q\[31\]:2 u_dec/_029_:2 0.002624
+20 t_q\[31\]:2 u_dec/_030_:2 0.011244
+21 t_q\[31\]:2 u_dec/_031_:2 0.002624
+22 t_q\[31\]:2 u_dec/_034_:2 0.006244
+23 t_q\[31\]:2 u_dec/_035_:2 0.002624
+24 t_q\[31\]:2 u_dec/_036_:2 0.006244
+25 t_q\[31\]:2 u_dec/_037_:2 0.002624
+26 t_q\[31\]:2 u_dec/_038_:2 0.002624
+27 t_q\[31\]:2 u_dec/_039_:2 0.002624
+28 t_q\[31\]:2 u_dec/_040_:2 0.002624
+29 t_q\[31\]:2 u_dec/net10:2 0.008867
+30 t_q\[31\]:2 u_dec/net8:2 0.002624
+31 t_q\[31\]:2 u_dec/net9:2 0.021458
+*RES
+1 t_q[31] t_q\[31\]:2 199.332100
+2 t_q[31] _31_:Q 0.000000
+*END
+
+*D_NET t_q\[32\] 4.101886
+*CONN
+*P t_q\[32\] B
+*I _32_:Q B
+*CAP
+1 t_q\[32\]:2 4.018510
+2 t_q\[32\]:2 t_q\[33\]:2 0.005247
+3 t_q\[32\]:2 u_dec/_000_:2 0.002624
+4 t_q\[32\]:2 u_dec/_001_:2 0.002624
+5 t_q\[32\]:2 u_dec/_002_:2 0.005247
+6 t_q\[32\]:2 u_dec/_006_:2 0.005247
+7 t_q\[32\]:2 u_dec/_010_:2 0.004310
+8 t_q\[32\]:2 u_dec/_029_:2 0.002624
+9 t_q\[32\]:2 u_dec/_031_:2 0.002624
+10 t_q\[32\]:2 u_dec/_034_:2 0.008896
+11 t_q\[32\]:2 u_dec/_035_:2 0.008768
+12 t_q\[32\]:2 u_dec/_036_:2 0.006244
+13 t_q\[32\]:2 u_dec/_037_:2 0.002624
+14 t_q\[32\]:2 u_dec/_038_:2 0.002624
+15 t_q\[32\]:2 u_dec/_039_:2 0.002624
+16 t_q\[32\]:2 u_dec/_040_:2 0.002624
+17 t_q\[32\]:2 u_dec/net10:2 0.006244
+18 t_q\[32\]:2 u_dec/net8:2 0.004310
+19 t_q\[32\]:2 u_dec/net9:2 0.007871
+*RES
+1 t_q[32] t_q\[32\]:2 172.173900
+2 t_q[32] _32_:Q 0.000000
+*END
+
+*D_NET t_q\[33\] 3.183639
+*CONN
+*P t_q\[33\] B
+*I _33_:Q B
+*CAP
+1 t_q\[33\]:2 3.144791
+2 t_q\[33\]:2 u_dec/_002_:2 0.007965
+3 t_q\[33\]:2 u_dec/_029_:2 0.002624
+4 t_q\[33\]:2 u_dec/_031_:2 0.002624
+5 t_q\[33\]:2 u_dec/_034_:2 0.003620
+6 t_q\[33\]:2 u_dec/_035_:2 0.002624
+7 t_q\[33\]:2 u_dec/_037_:2 0.005276
+8 t_q\[33\]:2 u_dec/_038_:2 0.002624
+9 t_q\[33\]:2 u_dec/net10:2 0.006244
+10 t_q\[33\]:2 u_dec/net9:2 0.005247
+*RES
+1 t_q[33] t_q\[33\]:2 160.911400
+2 t_q[33] _33_:Q 0.000000
+*END
+
+*D_NET t_q\[34\] 4.354024
+*CONN
+*P t_q\[34\] B
+*I _34_:Q B
+*CAP
+1 t_q\[34\]:2 4.280159
+2 t_q\[34\]:2 t_q\[37\]:2 0.002624
+3 t_q\[34\]:2 u_dec/_000_:2 0.005247
+4 t_q\[34\]:2 u_dec/_001_:2 0.002624
+5 t_q\[34\]:2 u_dec/_002_:2 0.005247
+6 t_q\[34\]:2 u_dec/_006_:2 0.002624
+7 t_q\[34\]:2 u_dec/_029_:2 0.002624
+8 t_q\[34\]:2 u_dec/_031_:2 0.009558
+9 t_q\[34\]:2 u_dec/_033_:2 0.002624
+10 t_q\[34\]:2 u_dec/_034_:2 0.003620
+11 t_q\[34\]:2 u_dec/_035_:2 0.015086
+12 t_q\[34\]:2 u_dec/_036_:2 0.002624
+13 t_q\[34\]:2 u_dec/_037_:2 0.005247
+14 t_q\[34\]:2 u_dec/_038_:2 0.002624
+15 t_q\[34\]:2 u_dec/_039_:2 0.002624
+16 t_q\[34\]:2 u_dec/_040_:2 0.002624
+17 t_q\[34\]:2 u_dec/net10:2 0.002624
+18 t_q\[34\]:2 u_dec/net9:2 0.003620
+*RES
+1 t_q[34] t_q\[34\]:2 173.894000
+2 t_q[34] _34_:Q 0.000000
+*END
+
+*D_NET t_q\[35\] 5.838255
+*CONN
+*P t_q\[35\] B
+*I _35_:Q B
+*CAP
+1 t_q\[35\]:2 5.752546
+2 t_q\[35\]:2 t_q\[36\]:2 0.002624
+3 t_q\[35\]:2 t_q\[37\]:2 0.002624
+4 t_q\[35\]:2 t_q\[38\]:2 0.002624
+5 t_q\[35\]:2 t_q\[39\]:2 0.002624
+6 t_q\[35\]:2 t_q\[40\]:2 0.002624
+7 t_q\[35\]:2 t_q\[41\]:2 0.002624
+8 t_q\[35\]:2 t_q\[42\]:2 0.002624
+9 t_q\[35\]:2 t_q\[43\]:2 0.002624
+10 t_q\[35\]:2 t_q\[44\]:2 0.002624
+11 t_q\[35\]:2 t_q\[45\]:2 0.002624
+12 t_q\[35\]:2 t_q\[46\]:2 0.002624
+13 t_q\[35\]:2 t_q\[47\]:2 0.005247
+14 t_q\[35\]:2 t_q\[48\]:2 0.002624
+15 t_q\[35\]:2 t_q\[49\]:2 0.002624
+16 t_q\[35\]:2 t_q\[50\]:2 0.002624
+17 t_q\[35\]:2 t_q\[51\]:2 0.009558
+18 t_q\[35\]:2 t_q\[52\]:2 0.002624
+19 t_q\[35\]:2 t_q\[53\]:2 0.002624
+20 t_q\[35\]:2 t_q\[54\]:2 0.006934
+21 t_q\[35\]:2 t_q\[55\]:2 0.005247
+22 t_q\[35\]:2 t_q\[56\]:2 0.002624
+23 t_q\[35\]:2 t_q\[57\]:2 0.002624
+24 t_q\[35\]:2 t_q\[58\]:2 0.006244
+25 t_q\[35\]:2 t_q\[59\]:2 0.005247
+*RES
+1 t_q[35] t_q\[35\]:2 189.403700
+2 t_q[35] _35_:Q 0.000000
+*END
+
+*D_NET t_q\[36\] 6.010452
+*CONN
+*P t_q\[36\] B
+*I _36_:Q B
+*CAP
+1 t_q\[36\]:2 5.877862
+2 t_q\[36\]:2 t_q\[37\]:2 0.002624
+3 t_q\[36\]:2 t_q\[38\]:2 0.007871
+4 t_q\[36\]:2 t_q\[39\]:2 0.002624
+5 t_q\[36\]:2 t_q\[40\]:2 0.002624
+6 t_q\[36\]:2 t_q\[41\]:2 0.002624
+7 t_q\[36\]:2 t_q\[42\]:2 0.002624
+8 t_q\[36\]:2 t_q\[43\]:2 0.002624
+9 t_q\[36\]:2 t_q\[44\]:2 0.002624
+10 t_q\[36\]:2 t_q\[45\]:2 0.002624
+11 t_q\[36\]:2 t_q\[46\]:2 0.002624
+12 t_q\[36\]:2 t_q\[47\]:2 0.005247
+13 t_q\[36\]:2 t_q\[49\]:2 0.028485
+14 t_q\[36\]:2 t_q\[50\]:2 0.009558
+15 t_q\[36\]:2 t_q\[51\]:2 0.005247
+16 t_q\[36\]:2 t_q\[52\]:2 0.005247
+17 t_q\[36\]:2 t_q\[53\]:2 0.005247
+18 t_q\[36\]:2 t_q\[54\]:2 0.005247
+19 t_q\[36\]:2 u_dec/_029_:2 0.021739
+20 t_q\[36\]:2 u_dec/net11:2 0.015086
+*RES
+1 t_q[36] t_q\[36\]:2 191.109300
+2 t_q[36] _36_:Q 0.000000
+*END
+
+*D_NET t_q\[37\] 2.557419
+*CONN
+*P t_q\[37\] B
+*I _37_:Q B
+*CAP
+1 t_q\[37\]:2 2.531004
+2 t_q\[37\]:2 u_dec/_029_:2 0.002624
+3 t_q\[37\]:2 u_dec/_031_:2 0.002624
+4 t_q\[37\]:2 u_dec/_035_:2 0.005365
+5 t_q\[37\]:2 u_dec/_037_:2 0.002624
+6 t_q\[37\]:2 u_dec/_038_:2 0.002624
+7 t_q\[37\]:2 u_dec/net10:2 0.004310
+8 t_q\[37\]:2 u_dec/net9:2 0.006244
+*RES
+1 t_q[37] t_q\[37\]:2 154.811800
+2 t_q[37] _37_:Q 0.000000
+*END
+
+*D_NET t_q\[38\] 5.938242
+*CONN
+*P t_q\[38\] B
+*I _38_:Q B
+*CAP
+1 t_q\[38\]:2 5.863092
+2 t_q\[38\]:2 t_q\[39\]:2 0.002624
+3 t_q\[38\]:2 t_q\[40\]:2 0.002624
+4 t_q\[38\]:2 t_q\[41\]:2 0.002624
+5 t_q\[38\]:2 t_q\[42\]:2 0.002624
+6 t_q\[38\]:2 t_q\[43\]:2 0.002624
+7 t_q\[38\]:2 t_q\[44\]:2 0.002624
+8 t_q\[38\]:2 t_q\[45\]:2 0.002624
+9 t_q\[38\]:2 t_q\[46\]:2 0.002624
+10 t_q\[38\]:2 t_q\[47\]:2 0.005247
+11 t_q\[38\]:2 t_q\[49\]:2 0.002624
+12 t_q\[38\]:2 t_q\[50\]:2 0.007871
+13 t_q\[38\]:2 t_q\[51\]:2 0.005247
+14 t_q\[38\]:2 t_q\[52\]:2 0.005247
+15 t_q\[38\]:2 t_q\[53\]:2 0.005247
+16 t_q\[38\]:2 t_q\[54\]:2 0.005247
+17 t_q\[38\]:2 t_q\[55\]:2 0.005247
+18 t_q\[38\]:2 t_q\[57\]:2 0.004310
+19 t_q\[38\]:2 u_dec/net11:2 0.007871
+*RES
+1 t_q[38] t_q\[38\]:2 191.075800
+2 t_q[38] _38_:Q 0.000000
+*END
+
+*D_NET t_q\[39\] 3.173884
+*CONN
+*P t_q\[39\] B
+*I _39_:Q B
+*CAP
+1 t_q\[39\]:2 3.121631
+2 t_q\[39\]:2 t_q\[40\]:2 0.006934
+3 t_q\[39\]:2 u_dec/_000_:2 0.005342
+4 t_q\[39\]:2 u_dec/_002_:2 0.002624
+5 t_q\[39\]:2 u_dec/_029_:2 0.002624
+6 t_q\[39\]:2 u_dec/_031_:2 0.002624
+7 t_q\[39\]:2 u_dec/_034_:2 0.003620
+8 t_q\[39\]:2 u_dec/_035_:2 0.005247
+9 t_q\[39\]:2 u_dec/_037_:2 0.005247
+10 t_q\[39\]:2 u_dec/_038_:2 0.017991
+*RES
+1 t_q[39] t_q\[39\]:2 160.807500
+2 t_q[39] _39_:Q 0.000000
+*END
+
+*D_NET t_q\[3\] 3.534112
+*CONN
+*P t_q\[3\] B
+*I _03_:Q B
+*CAP
+1 t_q\[3\]:2 3.511406
+2 t_q\[3\]:2 t_q\[4\]:2 0.002624
+3 t_q\[3\]:2 t_q\[5\]:2 0.002624
+4 t_q\[3\]:2 t_q\[6\]:2 0.004310
+5 t_q\[3\]:2 t_q\[7\]:2 0.002624
+6 t_q\[3\]:2 u_dec/_037_:2 0.007900
+7 t_q\[3\]:2 u_dec/net7:2 0.002624
+*RES
+1 t_q[3] t_q\[3\]:2 165.421000
+2 t_q[3] _03_:Q 0.000000
+*END
+
+*D_NET t_q\[40\] 1.677896
+*CONN
+*P t_q\[40\] B
+*I _40_:Q B
+*CAP
+1 t_q\[40\]:2 1.675178
+2 t_q\[40\]:2 u_dec/_031_:2 0.002718
+*RES
+1 t_q[40] t_q\[40\]:2 145.048300
+2 t_q[40] _40_:Q 0.000000
+*END
+
+*D_NET t_q\[41\] 2.543694
+*CONN
+*P t_q\[41\] B
+*I _41_:Q B
+*CAP
+1 t_q\[41\]:2 2.515212
+2 t_q\[41\]:2 u_dec/_000_:2 0.005048
+3 t_q\[41\]:2 u_dec/_029_:2 0.002624
+4 t_q\[41\]:2 u_dec/_031_:2 0.002624
+5 t_q\[41\]:2 u_dec/_034_:2 0.005068
+6 t_q\[41\]:2 u_dec/_035_:2 0.005247
+7 t_q\[41\]:2 u_dec/_037_:2 0.002624
+8 t_q\[41\]:2 u_dec/_038_:2 0.005247
+*RES
+1 t_q[41] t_q\[41\]:2 154.763000
+2 t_q[41] _41_:Q 0.000000
+*END
+
+*D_NET t_q\[42\] 4.362654
+*CONN
+*P t_q\[42\] B
+*I _42_:Q B
+*CAP
+1 t_q\[42\]:2 4.274140
+2 t_q\[42\]:2 t_q\[46\]:2 0.002624
+3 t_q\[42\]:2 u_dec/_000_:2 0.002624
+4 t_q\[42\]:2 u_dec/_001_:2 0.005247
+5 t_q\[42\]:2 u_dec/_002_:2 0.002624
+6 t_q\[42\]:2 u_dec/_006_:2 0.002624
+7 t_q\[42\]:2 u_dec/_025_:2 0.005247
+8 t_q\[42\]:2 u_dec/_026_:2 0.006934
+9 t_q\[42\]:2 u_dec/_027_:2 0.004310
+10 t_q\[42\]:2 u_dec/_029_:2 0.005247
+11 t_q\[42\]:2 u_dec/_031_:2 0.002624
+12 t_q\[42\]:2 u_dec/_033_:2 0.005247
+13 t_q\[42\]:2 u_dec/_034_:2 0.003620
+14 t_q\[42\]:2 u_dec/_035_:2 0.002624
+15 t_q\[42\]:2 u_dec/_036_:2 0.002624
+16 t_q\[42\]:2 u_dec/_037_:2 0.008433
+17 t_q\[42\]:2 u_dec/_038_:2 0.015367
+18 t_q\[42\]:2 u_dec/_039_:2 0.005247
+19 t_q\[42\]:2 u_dec/_040_:2 0.005247
+*RES
+1 t_q[42] t_q\[42\]:2 174.599500
+2 t_q[42] _42_:Q 0.000000
+*END
+
+*D_NET t_q\[43\] 1.465036
+*CONN
+*P t_q\[43\] B
+*I _43_:Q B
+*CAP
+1 t_q\[43\]:2 1.465036
+*RES
+1 t_q[43] t_q\[43\]:2 142.619500
+2 t_q[43] _43_:Q 0.000000
+*END
+
+*D_NET t_q\[44\] 2.109863
+*CONN
+*P t_q\[44\] B
+*I _44_:Q B
+*CAP
+1 t_q\[44\]:2 2.094319
+2 t_q\[44\]:2 u_dec/_029_:2 0.005048
+3 t_q\[44\]:2 u_dec/_031_:2 0.002624
+4 t_q\[44\]:2 u_dec/_035_:2 0.002624
+5 t_q\[44\]:2 u_dec/_037_:2 0.002624
+6 t_q\[44\]:2 u_dec/_038_:2 0.002624
+*RES
+1 t_q[44] t_q\[44\]:2 149.905700
+2 t_q[44] _44_:Q 0.000000
+*END
+
+*D_NET t_q\[45\] 1.255769
+*CONN
+*P t_q\[45\] B
+*I _45_:Q B
+*CAP
+1 t_q\[45\]:2 1.255769
+*RES
+1 t_q[45] t_q\[45\]:2 140.190700
+2 t_q[45] _45_:Q 0.000000
+*END
+
+*D_NET t_q\[46\] 3.982693
+*CONN
+*P t_q\[46\] B
+*I _46_:Q B
+*CAP
+1 t_q\[46\]:2 3.933780
+2 t_q\[46\]:2 u_dec/_000_:2 0.004310
+3 t_q\[46\]:2 u_dec/_001_:2 0.005247
+4 t_q\[46\]:2 u_dec/_026_:2 0.002624
+5 t_q\[46\]:2 u_dec/_029_:2 0.002624
+6 t_q\[46\]:2 u_dec/_031_:2 0.002624
+7 t_q\[46\]:2 u_dec/_034_:2 0.005247
+8 t_q\[46\]:2 u_dec/_035_:2 0.002624
+9 t_q\[46\]:2 u_dec/_036_:2 0.002624
+10 t_q\[46\]:2 u_dec/_037_:2 0.002624
+11 t_q\[46\]:2 u_dec/_038_:2 0.002624
+12 t_q\[46\]:2 u_dec/_039_:2 0.005247
+13 t_q\[46\]:2 u_dec/_040_:2 0.005247
+14 t_q\[46\]:2 u_dec/net12:2 0.005247
+*RES
+1 t_q[46] t_q\[46\]:2 170.990100
+2 t_q[46] _46_:Q 0.000000
+*END
+
+*D_NET t_q\[47\] 3.351389
+*CONN
+*P t_q\[47\] B
+*I _47_:Q B
+*CAP
+1 t_q\[47\]:2 3.315026
+2 t_q\[47\]:2 t_q\[48\]:2 0.000827
+3 t_q\[47\]:2 t_q\[49\]:2 0.002624
+4 t_q\[47\]:2 t_q\[50\]:2 0.002624
+5 t_q\[47\]:2 t_q\[51\]:2 0.002624
+6 t_q\[47\]:2 t_q\[52\]:2 0.002624
+7 t_q\[47\]:2 t_q\[53\]:2 0.002624
+8 t_q\[47\]:2 t_q\[54\]:2 0.002624
+9 t_q\[47\]:2 t_q\[55\]:2 0.002624
+10 t_q\[47\]:2 t_q\[56\]:2 0.004048
+11 t_q\[47\]:2 t_q\[58\]:2 0.002624
+12 t_q\[47\]:2 t_q\[60\]:2 0.002624
+13 t_q\[47\]:2 t_q\[62\]:2 0.002624
+14 t_q\[47\]:2 u_dec/_031_:2 0.002624
+15 t_q\[47\]:2 u_dec/net11:2 0.002624
+*RES
+1 t_q[47] t_q\[47\]:2 162.510200
+2 t_q[47] _47_:Q 0.000000
+*END
+
+*D_NET t_q\[48\] 5.244620
+*CONN
+*P t_q\[48\] B
+*I _48_:Q B
+*CAP
+1 t_q\[48\]:2 5.232033
+2 t_q\[48\]:2 u_dec/_001_:2 0.003451
+3 t_q\[48\]:2 u_dec/_011_:2 0.006747
+4 t_q\[48\]:2 u_dec/net12:2 0.002389
+*RES
+1 t_q[48] t_q\[48\]:2 141.831500
+2 t_q[48] _48_:Q 0.000000
+*END
+
+*D_NET t_q\[49\] 3.024958
+*CONN
+*P t_q\[49\] B
+*I _49_:Q B
+*CAP
+1 t_q\[49\]:2 3.001999
+2 t_q\[49\]:2 u_dec/_029_:2 0.002624
+3 t_q\[49\]:2 u_dec/_031_:2 0.002624
+4 t_q\[49\]:2 u_dec/_034_:2 0.002624
+5 t_q\[49\]:2 u_dec/_035_:2 0.002624
+6 t_q\[49\]:2 u_dec/_037_:2 0.009839
+7 t_q\[49\]:2 u_dec/net11:2 0.002624
+*RES
+1 t_q[49] t_q\[49\]:2 159.327900
+2 t_q[49] _49_:Q 0.000000
+*END
+
+*D_NET t_q\[4\] 4.669745
+*CONN
+*P t_q\[4\] B
+*I _04_:Q B
+*CAP
+1 t_q\[4\]:2 4.648150
+2 t_q\[4\]:2 t_q\[6\]:2 0.002624
+3 t_q\[4\]:2 t_q\[7\]:2 0.002624
+4 t_q\[4\]:2 u_dec/_004_:2 0.006672
+5 t_q\[4\]:2 u_dec/_039_:2 0.004310
+6 t_q\[4\]:2 u_dec/net7:2 0.005365
+*RES
+1 t_q[4] t_q\[4\]:2 178.296300
+2 t_q[4] _04_:Q 0.000000
+*END
+
+*D_NET t_q\[50\] 3.449098
+*CONN
+*P t_q\[50\] B
+*I _50_:Q B
+*CAP
+1 t_q\[50\]:2 3.393629
+2 t_q\[50\]:2 t_q\[51\]:2 0.005247
+3 t_q\[50\]:2 t_q\[52\]:2 0.002624
+4 t_q\[50\]:2 t_q\[53\]:2 0.002624
+5 t_q\[50\]:2 t_q\[54\]:2 0.002624
+6 t_q\[50\]:2 t_q\[55\]:2 0.005247
+7 t_q\[50\]:2 t_q\[56\]:2 0.006934
+8 t_q\[50\]:2 t_q\[57\]:2 0.002624
+9 t_q\[50\]:2 u_dec/_029_:2 0.020873
+10 t_q\[50\]:2 u_dec/net11:2 0.006672
+*RES
+1 t_q[50] t_q\[50\]:2 163.349700
+2 t_q[50] _50_:Q 0.000000
+*END
+
+*D_NET t_q\[51\] 3.517406
+*CONN
+*P t_q\[51\] B
+*I _51_:Q B
+*CAP
+1 t_q\[51\]:2 3.480673
+2 t_q\[51\]:2 t_q\[52\]:2 0.002624
+3 t_q\[51\]:2 t_q\[53\]:2 0.002624
+4 t_q\[51\]:2 t_q\[54\]:2 0.002624
+5 t_q\[51\]:2 t_q\[55\]:2 0.002624
+6 t_q\[51\]:2 t_q\[56\]:2 0.002624
+7 t_q\[51\]:2 t_q\[57\]:2 0.002624
+8 t_q\[51\]:2 t_q\[58\]:2 0.005247
+9 t_q\[51\]:2 t_q\[59\]:2 0.005247
+10 t_q\[51\]:2 t_q\[60\]:2 0.005247
+11 t_q\[51\]:2 u_dec/_031_:2 0.002624
+12 t_q\[51\]:2 u_dec/net11:2 0.002624
+*RES
+1 t_q[51] t_q\[51\]:2 164.258400
+2 t_q[51] _51_:Q 0.000000
+*END
+
+*D_NET t_q\[52\] 4.264311
+*CONN
+*P t_q\[52\] B
+*I _52_:Q B
+*CAP
+1 t_q\[52\]:2 4.214214
+2 t_q\[52\]:2 t_q\[53\]:2 0.008867
+3 t_q\[52\]:2 t_q\[54\]:2 0.002624
+4 t_q\[52\]:2 u_dec/_026_:2 0.002624
+5 t_q\[52\]:2 u_dec/_029_:2 0.002624
+6 t_q\[52\]:2 u_dec/_031_:2 0.002624
+7 t_q\[52\]:2 u_dec/_034_:2 0.008995
+8 t_q\[52\]:2 u_dec/_035_:2 0.002624
+9 t_q\[52\]:2 u_dec/net11:2 0.014805
+10 t_q\[52\]:2 u_dec/net12:2 0.004310
+*RES
+1 t_q[52] t_q\[52\]:2 169.279000
+2 t_q[52] _52_:Q 0.000000
+*END
+
+*D_NET t_q\[53\] 3.734261
+*CONN
+*P t_q\[53\] B
+*I _53_:Q B
+*CAP
+1 t_q\[53\]:2 3.700901
+2 t_q\[53\]:2 t_q\[54\]:2 0.002624
+3 t_q\[53\]:2 u_dec/_026_:2 0.002624
+4 t_q\[53\]:2 u_dec/_029_:2 0.002624
+5 t_q\[53\]:2 u_dec/_031_:2 0.002624
+6 t_q\[53\]:2 u_dec/_034_:2 0.002624
+7 t_q\[53\]:2 u_dec/net11:2 0.020240
+*RES
+1 t_q[53] t_q\[53\]:2 168.188000
+2 t_q[53] _53_:Q 0.000000
+*END
+
+*D_NET t_q\[54\] 4.108873
+*CONN
+*P t_q\[54\] B
+*I _54_:Q B
+*CAP
+1 t_q\[54\]:2 4.078700
+2 t_q\[54\]:2 u_dec/_026_:2 0.009839
+3 t_q\[54\]:2 u_dec/_029_:2 0.002624
+4 t_q\[54\]:2 u_dec/net11:2 0.017710
+*RES
+1 t_q[54] t_q\[54\]:2 172.545100
+2 t_q[54] _54_:Q 0.000000
+*END
+
+*D_NET t_q\[55\] 3.583933
+*CONN
+*P t_q\[55\] B
+*I _55_:Q B
+*CAP
+1 t_q\[55\]:2 3.563318
+2 t_q\[55\]:2 t_q\[56\]:2 0.005810
+3 t_q\[55\]:2 t_q\[58\]:2 0.002624
+4 t_q\[55\]:2 u_dec/_029_:2 0.004310
+5 t_q\[55\]:2 u_dec/net11:2 0.007871
+*RES
+1 t_q[55] t_q\[55\]:2 165.344400
+2 t_q[55] _55_:Q 0.000000
+*END
+
+*D_NET t_q\[56\] 1.784309
+*CONN
+*P t_q\[56\] B
+*I _56_:Q B
+*CAP
+1 t_q\[56\]:2 1.778967
+2 t_q\[56\]:2 t_q\[57\]:2 0.002624
+3 t_q\[56\]:2 u_dec/net11:2 0.002718
+*RES
+1 t_q[56] t_q\[56\]:2 146.280500
+2 t_q[56] _56_:Q 0.000000
+*END
+
+*D_NET t_q\[57\] 1.751025
+*CONN
+*P t_q\[57\] B
+*I _57_:Q B
+*CAP
+1 t_q\[57\]:2 1.742264
+2 t_q\[57\]:2 t_q\[58\]:2 0.008761
+*RES
+1 t_q[57] t_q\[57\]:2 144.733000
+2 t_q[57] _57_:Q 0.000000
+*END
+
+*D_NET t_q\[58\] 3.345253
+*CONN
+*P t_q\[58\] B
+*I _58_:Q B
+*CAP
+1 t_q\[58\]:2 3.332765
+2 t_q\[58\]:2 t_q\[59\]:2 0.006244
+3 t_q\[58\]:2 t_q\[60\]:2 0.006244
+*RES
+1 t_q[58] t_q\[58\]:2 161.013800
+2 t_q[58] _58_:Q 0.000000
+*END
+
+*D_NET t_q\[59\] 1.857623
+*CONN
+*P t_q\[59\] B
+*I _59_:Q B
+*CAP
+1 t_q\[59\]:2 1.852375
+2 t_q\[59\]:2 t_q\[60\]:2 0.002624
+3 t_q\[59\]:2 t_q\[62\]:2 0.002624
+*RES
+1 t_q[59] t_q\[59\]:2 146.741100
+2 t_q[59] _59_:Q 0.000000
+*END
+
+*D_NET t_q\[5\] 3.486539
+*CONN
+*P t_q\[5\] B
+*I _05_:Q B
+*CAP
+1 t_q\[5\]:2 3.481197
+2 t_q\[5\]:2 t_q\[7\]:2 0.002624
+3 t_q\[5\]:2 u_dec/net7:2 0.002718
+*RES
+1 t_q[5] t_q\[5\]:2 165.385000
+2 t_q[5] _05_:Q 0.000000
+*END
+
+*D_NET t_q\[60\] 2.291639
+*CONN
+*P t_q\[60\] B
+*I _60_:Q B
+*CAP
+1 t_q\[60\]:2 2.291639
+*RES
+1 t_q[60] t_q\[60\]:2 151.972400
+2 t_q[60] _60_:Q 0.000000
+*END
+
+*D_NET t_q\[61\] 1.492487
+*CONN
+*P t_q\[61\] B
+*I _61_:Q B
+*CAP
+1 t_q\[61\]:2 1.489863
+2 t_q\[61\]:2 t_q\[62\]:2 0.002624
+*RES
+1 t_q[61] t_q\[61\]:2 142.668500
+2 t_q[61] _61_:Q 0.000000
+*END
+
+*D_NET t_q\[62\] 2.004578
+*CONN
+*P t_q\[62\] B
+*I _62_:Q B
+*CAP
+1 t_q\[62\]:2 2.004578
+*RES
+1 t_q[62] t_q\[62\]:2 148.720800
+2 t_q[62] _62_:Q 0.000000
+*END
+
+*D_NET t_q\[6\] 6.764149
+*CONN
+*P t_q\[6\] B
+*I _06_:Q B
+*CAP
+1 t_q\[6\]:2 6.707466
+2 t_q\[6\]:2 t_q\[7\]:2 0.006934
+3 t_q\[6\]:2 t_q\[8\]:2 0.002624
+4 t_q\[6\]:2 t_q\[9\]:2 0.002624
+5 t_q\[6\]:2 u_dec/_001_:2 0.002624
+6 t_q\[6\]:2 u_dec/_009_:2 0.003620
+7 t_q\[6\]:2 u_dec/_031_:2 0.005247
+8 t_q\[6\]:2 u_dec/_034_:2 0.011271
+9 t_q\[6\]:2 u_dec/_037_:2 0.002624
+10 t_q\[6\]:2 u_dec/_038_:2 0.002624
+11 t_q\[6\]:2 u_dec/_039_:2 0.005247
+12 t_q\[6\]:2 u_dec/net7:2 0.011244
+*RES
+1 t_q[6] t_q\[6\]:2 200.677900
+2 t_q[6] _06_:Q 0.000000
+*END
+
+*D_NET t_q\[7\] 6.664511
+*CONN
+*P t_q\[7\] B
+*I _07_:Q B
+*CAP
+1 t_q\[7\]:2 6.624910
+2 t_q\[7\]:2 t_q\[8\]:2 0.005247
+3 t_q\[7\]:2 t_q\[9\]:2 0.006806
+4 t_q\[7\]:2 u_dec/_039_:2 0.005247
+5 t_q\[7\]:2 u_dec/net7:2 0.022301
+*RES
+1 t_q[7] t_q\[7\]:2 198.782600
+2 t_q[7] _07_:Q 0.000000
+*END
+
+*D_NET t_q\[8\] 2.829974
+*CONN
+*P t_q\[8\] B
+*I _08_:Q B
+*CAP
+1 t_q\[8\]:2 2.827350
+2 t_q\[8\]:2 u_dec/_037_:2 0.002624
+*RES
+1 t_q[8] t_q\[8\]:2 158.062800
+2 t_q[8] _08_:Q 0.000000
+*END
+
+*D_NET t_q\[9\] 2.198215
+*CONN
+*P t_q\[9\] B
+*I _09_:Q B
+*CAP
+1 t_q\[9\]:2 2.186201
+2 t_q\[9\]:2 u_dec/_031_:2 0.006672
+3 t_q\[9\]:2 u_dec/net7:2 0.005342
+*RES
+1 t_q[9] t_q\[9\]:2 146.449700
+2 t_q[9] _09_:Q 0.000000
+*END
+
+*D_NET u_dec/_000_ 5.645452
+*CONN
+*I u_dec/_138_:A B
+*I u_dec/_123_:A2 B
+*I u_dec/_099_:A2 B
+*I u_dec/_073_:B B
+*I u_dec/_072_:Y B
+*CAP
+1 u_dec/_000_:2 5.507425
+2 u_dec/_000_:2 u_dec/_001_:2 0.002624
+3 u_dec/_000_:2 u_dec/_002_:2 0.007871
+4 u_dec/_000_:2 u_dec/_004_:2 0.007994
+5 u_dec/_000_:2 u_dec/_006_:2 0.002624
+6 u_dec/_000_:2 u_dec/_014_:2 0.008995
+7 u_dec/_000_:2 u_dec/_025_:2 0.012590
+8 u_dec/_000_:2 u_dec/_026_:2 0.006244
+9 u_dec/_000_:2 u_dec/_027_:2 0.002624
+10 u_dec/_000_:2 u_dec/_028_:2 0.005068
+11 u_dec/_000_:2 u_dec/_029_:2 0.005247
+12 u_dec/_000_:2 u_dec/_030_:2 0.004454
+13 u_dec/_000_:2 u_dec/_031_:2 0.005247
+14 u_dec/_000_:2 u_dec/_033_:2 0.002624
+15 u_dec/_000_:2 u_dec/_034_:2 0.002624
+16 u_dec/_000_:2 u_dec/_035_:2 0.005247
+17 u_dec/_000_:2 u_dec/_036_:2 0.010554
+18 u_dec/_000_:2 u_dec/_037_:2 0.007871
+19 u_dec/_000_:2 u_dec/_038_:2 0.009558
+20 u_dec/_000_:2 u_dec/_039_:2 0.006934
+21 u_dec/_000_:2 u_dec/_040_:2 0.002624
+22 u_dec/_000_:2 u_dec/net10:2 0.007914
+23 u_dec/_000_:2 u_dec/net8:2 0.002624
+24 u_dec/_000_:2 u_dec/net9:2 0.007871
+*RES
+1 u_dec/_000_:1 u_dec/_000_:2 312.046500
+2 u_dec/_000_:1 u_dec/_138_:A 0.000000
+3 u_dec/_000_:1 u_dec/_123_:A2 0.000000
+4 u_dec/_000_:1 u_dec/_099_:A2 0.000000
+5 u_dec/_000_:1 u_dec/_073_:B 0.000000
+6 u_dec/_000_:1 u_dec/_072_:Y 0.000000
+*END
+
+*D_NET u_dec/_001_ 7.351523
+*CONN
+*I u_dec/_139_:A2 B
+*I u_dec/_124_:A3 B
+*I u_dec/_100_:A2 B
+*I u_dec/_075_:C B
+*I u_dec/_074_:Y B
+*CAP
+1 u_dec/_001_:2 7.228332
+2 u_dec/_001_:2 u_dec/_002_:2 0.002624
+3 u_dec/_001_:2 u_dec/_004_:2 0.011619
+4 u_dec/_001_:2 u_dec/_006_:2 0.005247
+5 u_dec/_001_:2 u_dec/_010_:2 0.002624
+6 u_dec/_001_:2 u_dec/_011_:2 0.010698
+7 u_dec/_001_:2 u_dec/_014_:2 0.002624
+8 u_dec/_001_:2 u_dec/_023_:2 0.003186
+9 u_dec/_001_:2 u_dec/_025_:2 0.010763
+10 u_dec/_001_:2 u_dec/_026_:2 0.002624
+11 u_dec/_001_:2 u_dec/_027_:2 0.002624
+12 u_dec/_001_:2 u_dec/_029_:2 0.002624
+13 u_dec/_001_:2 u_dec/_030_:2 0.002624
+14 u_dec/_001_:2 u_dec/_031_:2 0.002624
+15 u_dec/_001_:2 u_dec/_033_:2 0.003837
+16 u_dec/_001_:2 u_dec/_034_:2 0.002624
+17 u_dec/_001_:2 u_dec/_035_:2 0.002624
+18 u_dec/_001_:2 u_dec/_036_:2 0.002624
+19 u_dec/_001_:2 u_dec/_037_:2 0.002624
+20 u_dec/_001_:2 u_dec/_038_:2 0.003437
+21 u_dec/_001_:2 u_dec/_039_:2 0.005247
+22 u_dec/_001_:2 u_dec/_040_:2 0.012181
+23 u_dec/_001_:2 u_dec/net12:2 0.017617
+24 u_dec/_001_:2 u_dec/net7:2 0.005247
+25 u_dec/_001_:2 u_dec/net8:2 0.002624
+*RES
+1 u_dec/_001_:1 u_dec/_001_:2 591.446900
+2 u_dec/_001_:1 u_dec/_139_:A2 0.000000
+3 u_dec/_001_:1 u_dec/_124_:A3 0.000000
+4 u_dec/_001_:1 u_dec/_100_:A2 0.000000
+5 u_dec/_001_:1 u_dec/_075_:C 0.000000
+6 u_dec/_001_:1 u_dec/_074_:Y 0.000000
+*END
+
+*D_NET u_dec/_002_ 4.867295
+*CONN
+*I u_dec/_126_:A2 B
+*I u_dec/_102_:A2 B
+*I u_dec/_078_:B B
+*I u_dec/_077_:Y B
+*CAP
+1 u_dec/_002_:2 4.766635
+2 u_dec/_002_:2 u_dec/_004_:2 0.002718
+3 u_dec/_002_:2 u_dec/_006_:2 0.002624
+4 u_dec/_002_:2 u_dec/_009_:2 0.002624
+5 u_dec/_002_:2 u_dec/_014_:2 0.005247
+6 u_dec/_002_:2 u_dec/_026_:2 0.003620
+7 u_dec/_002_:2 u_dec/_028_:2 0.004899
+8 u_dec/_002_:2 u_dec/_030_:2 0.004310
+9 u_dec/_002_:2 u_dec/_031_:2 0.007871
+10 u_dec/_002_:2 u_dec/_033_:2 0.002624
+11 u_dec/_002_:2 u_dec/_034_:2 0.002624
+12 u_dec/_002_:2 u_dec/_035_:2 0.002624
+13 u_dec/_002_:2 u_dec/_036_:2 0.006244
+14 u_dec/_002_:2 u_dec/_037_:2 0.009558
+15 u_dec/_002_:2 u_dec/_038_:2 0.002624
+16 u_dec/_002_:2 u_dec/_039_:2 0.002624
+17 u_dec/_002_:2 u_dec/_040_:2 0.002624
+18 u_dec/_002_:2 u_dec/net10:2 0.011968
+19 u_dec/_002_:2 u_dec/net8:2 0.006934
+20 u_dec/_002_:2 u_dec/net9:2 0.016299
+*RES
+1 u_dec/_002_:1 u_dec/_002_:2 455.341200
+2 u_dec/_002_:1 u_dec/_126_:A2 0.000000
+3 u_dec/_002_:1 u_dec/_102_:A2 0.000000
+4 u_dec/_002_:1 u_dec/_078_:B 0.000000
+5 u_dec/_002_:1 u_dec/_077_:Y 0.000000
+*END
+
+*D_NET u_dec/_003_ 2.543649
+*CONN
+*I u_dec/_143_:A B
+*I u_dec/_127_:A2 B
+*I u_dec/_103_:A2 B
+*I u_dec/_080_:B B
+*I u_dec/_079_:Y B
+*CAP
+1 u_dec/_003_:2 2.475344
+2 u_dec/_003_:2 u_dec/_004_:2 0.003620
+3 u_dec/_003_:2 u_dec/_009_:2 0.008688
+4 u_dec/_003_:2 u_dec/_010_:2 0.004310
+5 u_dec/_003_:2 u_dec/_012_:2 0.002624
+6 u_dec/_003_:2 u_dec/_014_:2 0.003620
+7 u_dec/_003_:2 u_dec/_015_:2 0.002624
+8 u_dec/_003_:2 u_dec/_017_:2 0.002624
+9 u_dec/_003_:2 u_dec/_018_:2 0.002624
+10 u_dec/_003_:2 u_dec/_019_:2 0.006244
+11 u_dec/_003_:2 u_dec/_022_:2 0.006244
+12 u_dec/_003_:2 u_dec/_027_:2 0.008976
+13 u_dec/_003_:2 u_dec/_028_:2 0.003620
+14 u_dec/_003_:2 u_dec/_033_:2 0.003620
+15 u_dec/_003_:2 u_dec/net8:2 0.008867
+*RES
+1 u_dec/_003_:1 u_dec/_003_:2 332.738200
+2 u_dec/_003_:1 u_dec/_143_:A 0.000000
+3 u_dec/_003_:1 u_dec/_127_:A2 0.000000
+4 u_dec/_003_:1 u_dec/_103_:A2 0.000000
+5 u_dec/_003_:1 u_dec/_080_:B 0.000000
+6 u_dec/_003_:1 u_dec/_079_:Y 0.000000
+*END
+
+*D_NET u_dec/_004_ 6.893951
+*CONN
+*I u_dec/_103_:A1 B
+*I u_dec/_116_:A1 B
+*I u_dec/place10:A B
+*I u_dec/_127_:A1 B
+*I u_dec/_126_:A1 B
+*I u_dec/_124_:A1 B
+*I u_dec/_123_:A1 B
+*I u_dec/_122_:A1 B
+*I u_dec/_081_:Y B
+*CAP
+1 u_dec/_004_:2 6.771098
+2 u_dec/_004_:2 u_dec/_006_:2 0.002624
+3 u_dec/_004_:2 u_dec/_009_:2 0.003620
+4 u_dec/_004_:2 u_dec/_012_:2 0.002624
+5 u_dec/_004_:2 u_dec/_014_:2 0.002624
+6 u_dec/_004_:2 u_dec/_015_:2 0.007900
+7 u_dec/_004_:2 u_dec/_017_:2 0.002624
+8 u_dec/_004_:2 u_dec/_018_:2 0.002624
+9 u_dec/_004_:2 u_dec/_019_:2 0.006244
+10 u_dec/_004_:2 u_dec/_021_:2 0.006301
+11 u_dec/_004_:2 u_dec/_022_:2 0.002624
+12 u_dec/_004_:2 u_dec/_026_:2 0.003620
+13 u_dec/_004_:2 u_dec/_030_:2 0.002624
+14 u_dec/_004_:2 u_dec/_034_:2 0.015086
+15 u_dec/_004_:2 u_dec/_036_:2 0.008867
+16 u_dec/_004_:2 u_dec/_037_:2 0.002718
+17 u_dec/_004_:2 u_dec/_039_:2 0.012362
+18 u_dec/_004_:2 u_dec/_040_:2 0.017526
+19 u_dec/_004_:2 u_dec/net7:2 0.005436
+20 u_dec/_004_:2 u_dec/net8:2 0.014805
+*RES
+1 u_dec/_004_:1 u_dec/_004_:2 366.137300
+2 u_dec/_004_:1 u_dec/_103_:A1 0.000000
+3 u_dec/_004_:1 u_dec/_116_:A1 0.000000
+4 u_dec/_004_:1 u_dec/place10:A 0.000000
+5 u_dec/_004_:1 u_dec/_127_:A1 0.000000
+6 u_dec/_004_:1 u_dec/_126_:A1 0.000000
+7 u_dec/_004_:1 u_dec/_124_:A1 0.000000
+8 u_dec/_004_:1 u_dec/_123_:A1 0.000000
+9 u_dec/_004_:1 u_dec/_122_:A1 0.000000
+10 u_dec/_004_:1 u_dec/_081_:Y 0.000000
+*END
+
+*D_NET u_dec/_006_ 4.206886
+*CONN
+*I u_dec/_088_:A B
+*I u_dec/_093_:A2 B
+*I u_dec/place9:A B
+*I u_dec/place8:A B
+*I u_dec/_115_:B1 B
+*I u_dec/_083_:Y B
+*CAP
+1 u_dec/_006_:2 4.082016
+2 u_dec/_006_:2 u_dec/_009_:2 0.007710
+3 u_dec/_006_:2 u_dec/_010_:2 0.002624
+4 u_dec/_006_:2 u_dec/_014_:2 0.002624
+5 u_dec/_006_:2 u_dec/_025_:2 0.004876
+6 u_dec/_006_:2 u_dec/_026_:2 0.010735
+7 u_dec/_006_:2 u_dec/_027_:2 0.002624
+8 u_dec/_006_:2 u_dec/_028_:2 0.007692
+9 u_dec/_006_:2 u_dec/_029_:2 0.004310
+10 u_dec/_006_:2 u_dec/_031_:2 0.002624
+11 u_dec/_006_:2 u_dec/_033_:2 0.002624
+12 u_dec/_006_:2 u_dec/_035_:2 0.011619
+13 u_dec/_006_:2 u_dec/_036_:2 0.018606
+14 u_dec/_006_:2 u_dec/_038_:2 0.002624
+15 u_dec/_006_:2 u_dec/_039_:2 0.015948
+16 u_dec/_006_:2 u_dec/_040_:2 0.011619
+17 u_dec/_006_:2 u_dec/net8:2 0.007126
+18 u_dec/_006_:2 u_dec/net9:2 0.008885
+*RES
+1 u_dec/_006_:1 u_dec/_006_:2 259.894000
+2 u_dec/_006_:1 u_dec/_088_:A 0.000000
+3 u_dec/_006_:1 u_dec/_093_:A2 0.000000
+4 u_dec/_006_:1 u_dec/place9:A 0.000000
+5 u_dec/_006_:1 u_dec/place8:A 0.000000
+6 u_dec/_006_:1 u_dec/_115_:B1 0.000000
+7 u_dec/_006_:1 u_dec/_083_:Y 0.000000
+*END
+
+*D_NET u_dec/_009_ 4.402934
+*CONN
+*I u_dec/_128_:B B
+*I u_dec/_088_:B B
+*I u_dec/_087_:Y B
+*CAP
+1 u_dec/_009_:2 4.267552
+2 u_dec/_009_:2 u_dec/_010_:2 0.002624
+3 u_dec/_009_:2 u_dec/_012_:2 0.005068
+4 u_dec/_009_:2 u_dec/_014_:2 0.007597
+5 u_dec/_009_:2 u_dec/_015_:2 0.003620
+6 u_dec/_009_:2 u_dec/_019_:2 0.006244
+7 u_dec/_009_:2 u_dec/_021_:2 0.008870
+8 u_dec/_009_:2 u_dec/_022_:2 0.012002
+9 u_dec/_009_:2 u_dec/_026_:2 0.005068
+10 u_dec/_009_:2 u_dec/_027_:2 0.025355
+11 u_dec/_009_:2 u_dec/_028_:2 0.027744
+12 u_dec/_009_:2 u_dec/_030_:2 0.000942
+13 u_dec/_009_:2 u_dec/_031_:2 0.010552
+14 u_dec/_009_:2 u_dec/_033_:2 0.005247
+15 u_dec/_009_:2 u_dec/_034_:2 0.002624
+16 u_dec/_009_:2 u_dec/net8:2 0.011825
+*RES
+1 u_dec/_009_:1 u_dec/_009_:2 380.642900
+2 u_dec/_009_:1 u_dec/_128_:B 0.000000
+3 u_dec/_009_:1 u_dec/_088_:B 0.000000
+4 u_dec/_009_:1 u_dec/_087_:Y 0.000000
+*END
+
+*D_NET u_dec/_010_ 2.729117
+*CONN
+*I u_dec/_101_:A2 B
+*I u_dec/_090_:B B
+*I u_dec/_089_:Y B
+*CAP
+1 u_dec/_010_:2 2.661447
+2 u_dec/_010_:2 u_dec/_019_:2 0.002624
+3 u_dec/_010_:2 u_dec/_021_:2 0.004819
+4 u_dec/_010_:2 u_dec/_022_:2 0.002624
+5 u_dec/_010_:2 u_dec/_023_:2 0.010554
+6 u_dec/_010_:2 u_dec/_026_:2 0.003620
+7 u_dec/_010_:2 u_dec/_027_:2 0.014301
+8 u_dec/_010_:2 u_dec/_028_:2 0.002624
+9 u_dec/_010_:2 u_dec/_033_:2 0.006244
+10 u_dec/_010_:2 u_dec/_034_:2 0.002624
+11 u_dec/_010_:2 u_dec/_036_:2 0.012388
+12 u_dec/_010_:2 u_dec/_040_:2 0.002624
+13 u_dec/_010_:2 u_dec/net9:2 0.002624
+*RES
+1 u_dec/_010_:1 u_dec/_010_:2 201.687200
+2 u_dec/_010_:1 u_dec/_101_:A2 0.000000
+3 u_dec/_010_:1 u_dec/_090_:B 0.000000
+4 u_dec/_010_:1 u_dec/_089_:Y 0.000000
+*END
+
+*D_NET u_dec/_011_ 1.574333
+*CONN
+*I u_dec/_100_:A1 B
+*I u_dec/_098_:A1 B
+*I u_dec/_097_:B B
+*I u_dec/_096_:Y B
+*CAP
+1 u_dec/_011_:2 1.537444
+2 u_dec/_011_:2 u_dec/_022_:2 0.005356
+3 u_dec/_011_:2 u_dec/_025_:2 0.007434
+4 u_dec/_011_:2 u_dec/_037_:2 0.007180
+5 u_dec/_011_:2 u_dec/_040_:2 0.014295
+6 u_dec/_011_:2 u_dec/net12:2 0.002624
+*RES
+1 u_dec/_011_:1 u_dec/_011_:2 215.014700
+2 u_dec/_011_:1 u_dec/_100_:A1 0.000000
+3 u_dec/_011_:1 u_dec/_098_:A1 0.000000
+4 u_dec/_011_:1 u_dec/_097_:B 0.000000
+5 u_dec/_011_:1 u_dec/_096_:Y 0.000000
+*END
+
+*D_NET u_dec/_012_ 3.456681
+*CONN
+*I u_dec/_121_:A B
+*I u_dec/_125_:B1 B
+*I u_dec/_143_:B B
+*I u_dec/place7:A B
+*I u_dec/_133_:B1 B
+*I u_dec/_119_:B1 B
+*I u_dec/_104_:Y B
+*CAP
+1 u_dec/_012_:2 3.386838
+2 u_dec/_012_:2 u_dec/_015_:2 0.005247
+3 u_dec/_012_:2 u_dec/_017_:2 0.005276
+4 u_dec/_012_:2 u_dec/_019_:2 0.014834
+5 u_dec/_012_:2 u_dec/_022_:2 0.004819
+6 u_dec/_012_:2 u_dec/_026_:2 0.000871
+7 u_dec/_012_:2 u_dec/_034_:2 0.017338
+8 u_dec/_012_:2 u_dec/net8:2 0.021458
+*RES
+1 u_dec/_012_:1 u_dec/_012_:2 314.402800
+2 u_dec/_012_:1 u_dec/_121_:A 0.000000
+3 u_dec/_012_:1 u_dec/_125_:B1 0.000000
+4 u_dec/_012_:1 u_dec/_143_:B 0.000000
+5 u_dec/_012_:1 u_dec/place7:A 0.000000
+6 u_dec/_012_:1 u_dec/_133_:B1 0.000000
+7 u_dec/_012_:1 u_dec/_119_:B1 0.000000
+8 u_dec/_012_:1 u_dec/_104_:Y 0.000000
+*END
+
+*D_NET u_dec/_014_ 5.347943
+*CONN
+*I u_dec/_114_:A B
+*I u_dec/_109_:B1 B
+*I u_dec/_108_:A B
+*I u_dec/_107_:Y B
+*CAP
+1 u_dec/_014_:2 5.227696
+2 u_dec/_014_:2 u_dec/_015_:2 0.002624
+3 u_dec/_014_:2 u_dec/_016_:2 0.002624
+4 u_dec/_014_:2 u_dec/_017_:2 0.002624
+5 u_dec/_014_:2 u_dec/_018_:2 0.002624
+6 u_dec/_014_:2 u_dec/_019_:2 0.002624
+7 u_dec/_014_:2 u_dec/_020_:2 0.007900
+8 u_dec/_014_:2 u_dec/_021_:2 0.012453
+9 u_dec/_014_:2 u_dec/_022_:2 0.005247
+10 u_dec/_014_:2 u_dec/_026_:2 0.003620
+11 u_dec/_014_:2 u_dec/_027_:2 0.005356
+12 u_dec/_014_:2 u_dec/_028_:2 0.009099
+13 u_dec/_014_:2 u_dec/_029_:2 0.002624
+14 u_dec/_014_:2 u_dec/_030_:2 0.007871
+15 u_dec/_014_:2 u_dec/_034_:2 0.008867
+16 u_dec/_014_:2 u_dec/_035_:2 0.002624
+17 u_dec/_014_:2 u_dec/_036_:2 0.006244
+18 u_dec/_014_:2 u_dec/_037_:2 0.002624
+19 u_dec/_014_:2 u_dec/_038_:2 0.002624
+20 u_dec/_014_:2 u_dec/_039_:2 0.002624
+21 u_dec/_014_:2 u_dec/_040_:2 0.002624
+22 u_dec/_014_:2 u_dec/net10:2 0.011491
+23 u_dec/_014_:2 u_dec/net8:2 0.006934
+24 u_dec/_014_:2 u_dec/net9:2 0.006301
+*RES
+1 u_dec/_014_:1 u_dec/_014_:2 259.555200
+2 u_dec/_014_:1 u_dec/_114_:A 0.000000
+3 u_dec/_014_:1 u_dec/_109_:B1 0.000000
+4 u_dec/_014_:1 u_dec/_108_:A 0.000000
+5 u_dec/_014_:1 u_dec/_107_:Y 0.000000
+*END
+
+*D_NET u_dec/_015_ 3.067360
+*CONN
+*I u_dec/_115_:A1 B
+*I u_dec/_111_:B B
+*I u_dec/_110_:Y B
+*CAP
+1 u_dec/_015_:2 3.031113
+2 u_dec/_015_:2 u_dec/_019_:2 0.005247
+3 u_dec/_015_:2 u_dec/_021_:2 0.011637
+4 u_dec/_015_:2 u_dec/_026_:2 0.003620
+5 u_dec/_015_:2 u_dec/_030_:2 0.002624
+6 u_dec/_015_:2 u_dec/_034_:2 0.002624
+7 u_dec/_015_:2 u_dec/net8:2 0.010495
+*RES
+1 u_dec/_015_:1 u_dec/_015_:2 180.975300
+2 u_dec/_015_:1 u_dec/_115_:A1 0.000000
+3 u_dec/_015_:1 u_dec/_111_:B 0.000000
+4 u_dec/_015_:1 u_dec/_110_:Y 0.000000
+*END
+
+*D_NET u_dec/_016_ 0.924422
+*CONN
+*I u_dec/_114_:B B
+*I u_dec/_113_:Y B
+*CAP
+1 u_dec/_016_:2 0.901014
+2 u_dec/_016_:2 u_dec/_022_:2 0.002718
+3 u_dec/_016_:2 u_dec/_030_:2 0.011097
+4 u_dec/_016_:2 u_dec/_033_:2 0.009593
+*RES
+1 u_dec/_016_:1 u_dec/_016_:2 353.929300
+2 u_dec/_016_:1 u_dec/_114_:B 0.000000
+3 u_dec/_016_:1 u_dec/_113_:Y 0.000000
+*END
+
+*D_NET u_dec/_017_ 1.220103
+*CONN
+*I u_dec/_119_:A1 B
+*I u_dec/_117_:Y B
+*CAP
+1 u_dec/_017_:2 1.199375
+2 u_dec/_017_:2 u_dec/_019_:2 0.007980
+3 u_dec/_017_:2 u_dec/_022_:2 0.007180
+4 u_dec/_017_:2 u_dec/_033_:2 0.002944
+5 u_dec/_017_:2 u_dec/net8:2 0.002624
+*RES
+1 u_dec/_017_:1 u_dec/_017_:2 202.364900
+2 u_dec/_017_:1 u_dec/_119_:A1 0.000000
+3 u_dec/_017_:1 u_dec/_117_:Y 0.000000
+*END
+
+*D_NET u_dec/_018_ 0.912342
+*CONN
+*I u_dec/_119_:A2 B
+*I u_dec/_118_:Y B
+*CAP
+1 u_dec/_018_:2 0.907094
+2 u_dec/_018_:2 u_dec/_019_:2 0.002624
+3 u_dec/_018_:2 u_dec/net8:2 0.002624
+*RES
+1 u_dec/_018_:1 u_dec/_018_:2 181.557700
+2 u_dec/_018_:1 u_dec/_119_:A2 0.000000
+3 u_dec/_018_:1 u_dec/_118_:Y 0.000000
+*END
+
+*D_NET u_dec/_019_ 3.418108
+*CONN
+*I u_dec/_142_:B B
+*I u_dec/_125_:A2 B
+*I u_dec/_121_:B B
+*I u_dec/_120_:Y B
+*CAP
+1 u_dec/_019_:2 3.388879
+2 u_dec/_019_:2 u_dec/_021_:2 0.002624
+3 u_dec/_019_:2 u_dec/_022_:2 0.005158
+4 u_dec/_019_:2 u_dec/_023_:2 0.004217
+5 u_dec/_019_:2 u_dec/_028_:2 0.006735
+6 u_dec/_019_:2 u_dec/_030_:2 0.002624
+7 u_dec/_019_:2 u_dec/_034_:2 0.002624
+8 u_dec/_019_:2 u_dec/net8:2 0.005247
+*RES
+1 u_dec/_019_:1 u_dec/_019_:2 407.789600
+2 u_dec/_019_:1 u_dec/_142_:B 0.000000
+3 u_dec/_019_:1 u_dec/_125_:A2 0.000000
+4 u_dec/_019_:1 u_dec/_121_:B 0.000000
+5 u_dec/_019_:1 u_dec/_120_:Y 0.000000
+*END
+
+*D_NET u_dec/_020_ 1.136255
+*CONN
+*I u_dec/_142_:A B
+*I u_dec/_141_:Y B
+*CAP
+1 u_dec/_020_:2 1.118322
+2 u_dec/_020_:2 u_dec/_028_:2 0.015309
+3 u_dec/_020_:2 u_dec/_030_:2 0.002624
+*RES
+1 u_dec/_020_:1 u_dec/_020_:2 169.365900
+2 u_dec/_020_:1 u_dec/_142_:A 0.000000
+3 u_dec/_020_:1 u_dec/_141_:Y 0.000000
+*END
+
+*D_NET u_dec/_021_ 4.196078
+*CONN
+*I u_dec/_141_:A B
+*I u_dec/_129_:B B
+*I u_dec/_110_:B B
+*I u_dec/_107_:A2 B
+*I u_dec/_104_:A B
+*I u_dec/_089_:B B
+*I u_dec/_087_:B1 B
+*I u_dec/_081_:A B
+*I u_dec/_043_:A B
+*I u_dec/_041_:X B
+*CAP
+1 u_dec/_021_:2 4.106124
+2 u_dec/_021_:2 u_dec/_022_:2 0.010495
+3 u_dec/_021_:2 u_dec/_023_:2 0.008114
+4 u_dec/_021_:2 u_dec/_027_:2 0.017200
+5 u_dec/_021_:2 u_dec/_028_:2 0.026181
+6 u_dec/_021_:2 u_dec/_030_:2 0.011708
+7 u_dec/_021_:2 u_dec/_033_:2 0.016256
+*RES
+1 u_dec/_021_:1 u_dec/_021_:2 392.509500
+2 u_dec/_021_:1 u_dec/_141_:A 0.000000
+3 u_dec/_021_:1 u_dec/_129_:B 0.000000
+4 u_dec/_021_:1 u_dec/_110_:B 0.000000
+5 u_dec/_021_:1 u_dec/_107_:A2 0.000000
+6 u_dec/_021_:1 u_dec/_104_:A 0.000000
+7 u_dec/_021_:1 u_dec/_089_:B 0.000000
+8 u_dec/_021_:1 u_dec/_087_:B1 0.000000
+9 u_dec/_021_:1 u_dec/_081_:A 0.000000
+10 u_dec/_021_:1 u_dec/_043_:A 0.000000
+11 u_dec/_021_:1 u_dec/_041_:X 0.000000
+*END
+
+*D_NET u_dec/_022_ 5.767287
+*CONN
+*I u_dec/_129_:C B
+*I u_dec/_120_:C B
+*I u_dec/_118_:B1 B
+*I u_dec/_113_:B B
+*I u_dec/_107_:B1 B
+*I u_dec/_104_:B B
+*I u_dec/_096_:B1 B
+*I u_dec/_083_:A B
+*I u_dec/_043_:B B
+*I u_dec/_042_:X B
+*CAP
+1 u_dec/_022_:2 5.692935
+2 u_dec/_022_:2 u_dec/_023_:2 0.012978
+3 u_dec/_022_:2 u_dec/_025_:2 0.002624
+4 u_dec/_022_:2 u_dec/_027_:2 0.014115
+5 u_dec/_022_:2 u_dec/_028_:2 0.014115
+6 u_dec/_022_:2 u_dec/_030_:2 0.017938
+7 u_dec/_022_:2 u_dec/_033_:2 0.008962
+8 u_dec/_022_:2 u_dec/_034_:2 0.003620
+*RES
+1 u_dec/_022_:1 u_dec/_022_:2 388.463800
+2 u_dec/_022_:1 u_dec/_129_:C 0.000000
+3 u_dec/_022_:1 u_dec/_120_:C 0.000000
+4 u_dec/_022_:1 u_dec/_118_:B1 0.000000
+5 u_dec/_022_:1 u_dec/_113_:B 0.000000
+6 u_dec/_022_:1 u_dec/_107_:B1 0.000000
+7 u_dec/_022_:1 u_dec/_104_:B 0.000000
+8 u_dec/_022_:1 u_dec/_096_:B1 0.000000
+9 u_dec/_022_:1 u_dec/_083_:A 0.000000
+10 u_dec/_022_:1 u_dec/_043_:B 0.000000
+11 u_dec/_022_:1 u_dec/_042_:X 0.000000
+*END
+
+*D_NET u_dec/_023_ 1.606074
+*CONN
+*I u_dec/place12:A B
+*I u_dec/_080_:A B
+*I u_dec/_043_:Y B
+*CAP
+1 u_dec/_023_:2 1.562952
+2 u_dec/_023_:2 u_dec/_025_:2 0.003620
+3 u_dec/_023_:2 u_dec/_027_:2 0.008439
+4 u_dec/_023_:2 u_dec/_028_:2 0.009285
+5 u_dec/_023_:2 u_dec/_030_:2 0.003620
+6 u_dec/_023_:2 u_dec/_033_:2 0.018158
+*RES
+1 u_dec/_023_:1 u_dec/_023_:2 156.199500
+2 u_dec/_023_:1 u_dec/place12:A 0.000000
+3 u_dec/_023_:1 u_dec/_080_:A 0.000000
+4 u_dec/_023_:1 u_dec/_043_:Y 0.000000
+*END
+
+*D_NET u_dec/_025_ 4.778758
+*CONN
+*I u_dec/_120_:A B
+*I u_dec/_096_:A1 B
+*I u_dec/_079_:A B
+*I u_dec/_077_:A B
+*I u_dec/_074_:A B
+*I u_dec/_072_:B1 B
+*I u_dec/_070_:B1 B
+*I u_dec/_068_:A B
+*I u_dec/_064_:B1 B
+*I u_dec/_047_:A B
+*I u_dec/_046_:X B
+*CAP
+1 u_dec/_025_:2 4.668444
+2 u_dec/_025_:2 u_dec/_026_:2 0.003620
+3 u_dec/_025_:2 u_dec/_027_:2 0.004310
+4 u_dec/_025_:2 u_dec/_028_:2 0.016855
+5 u_dec/_025_:2 u_dec/_029_:2 0.002624
+6 u_dec/_025_:2 u_dec/_030_:2 0.014336
+7 u_dec/_025_:2 u_dec/_033_:2 0.035292
+8 u_dec/_025_:2 u_dec/_034_:2 0.023719
+9 u_dec/_025_:2 u_dec/_036_:2 0.004310
+10 u_dec/_025_:2 u_dec/_037_:2 0.002624
+11 u_dec/_025_:2 u_dec/_040_:2 0.002624
+*RES
+1 u_dec/_025_:1 u_dec/_025_:2 517.942800
+2 u_dec/_025_:1 u_dec/_120_:A 0.000000
+3 u_dec/_025_:1 u_dec/_096_:A1 0.000000
+4 u_dec/_025_:1 u_dec/_079_:A 0.000000
+5 u_dec/_025_:1 u_dec/_077_:A 0.000000
+6 u_dec/_025_:1 u_dec/_074_:A 0.000000
+7 u_dec/_025_:1 u_dec/_072_:B1 0.000000
+8 u_dec/_025_:1 u_dec/_070_:B1 0.000000
+9 u_dec/_025_:1 u_dec/_068_:A 0.000000
+10 u_dec/_025_:1 u_dec/_064_:B1 0.000000
+11 u_dec/_025_:1 u_dec/_047_:A 0.000000
+12 u_dec/_025_:1 u_dec/_046_:X 0.000000
+*END
+
+*D_NET u_dec/_026_ 5.997869
+*CONN
+*I u_dec/_133_:A1 B
+*I u_dec/_093_:A1 B
+*I u_dec/_063_:A B
+*I u_dec/_048_:A B
+*I u_dec/_047_:Y B
+*CAP
+1 u_dec/_026_:2 5.928767
+2 u_dec/_026_:2 u_dec/_027_:2 0.003620
+3 u_dec/_026_:2 u_dec/_028_:2 0.003620
+4 u_dec/_026_:2 u_dec/_029_:2 0.007871
+5 u_dec/_026_:2 u_dec/_033_:2 0.007240
+6 u_dec/_026_:2 u_dec/_036_:2 0.018522
+7 u_dec/_026_:2 u_dec/_037_:2 0.012487
+8 u_dec/_026_:2 u_dec/_039_:2 0.005247
+9 u_dec/_026_:2 u_dec/_040_:2 0.002624
+10 u_dec/_026_:2 u_dec/net11:2 0.005247
+11 u_dec/_026_:2 u_dec/net12:2 0.002624
+*RES
+1 u_dec/_026_:1 u_dec/_026_:2 243.306500
+2 u_dec/_026_:1 u_dec/_133_:A1 0.000000
+3 u_dec/_026_:1 u_dec/_093_:A1 0.000000
+4 u_dec/_026_:1 u_dec/_063_:A 0.000000
+5 u_dec/_026_:1 u_dec/_048_:A 0.000000
+6 u_dec/_026_:1 u_dec/_047_:Y 0.000000
+*END
+
+*D_NET u_dec/_027_ 5.944188
+*CONN
+*I u_dec/_118_:A1 B
+*I u_dec/_117_:B1 B
+*I u_dec/_110_:A B
+*I u_dec/_107_:A1 B
+*I u_dec/_089_:A B
+*I u_dec/_087_:A1 B
+*I u_dec/_066_:B1 B
+*I u_dec/_060_:B1 B
+*I u_dec/_054_:A B
+*I u_dec/_051_:A B
+*I u_dec/_049_:X B
+*CAP
+1 u_dec/_027_:2 5.841009
+2 u_dec/_027_:2 u_dec/_028_:2 0.038495
+3 u_dec/_027_:2 u_dec/_029_:2 0.009013
+4 u_dec/_027_:2 u_dec/_030_:2 0.011429
+5 u_dec/_027_:2 u_dec/_031_:2 0.009209
+6 u_dec/_027_:2 u_dec/_033_:2 0.022728
+7 u_dec/_027_:2 u_dec/_034_:2 0.002624
+8 u_dec/_027_:2 u_dec/_036_:2 0.003620
+9 u_dec/_027_:2 u_dec/_038_:2 0.003437
+10 u_dec/_027_:2 u_dec/_040_:2 0.002624
+*RES
+1 u_dec/_027_:1 u_dec/_027_:2 456.032400
+2 u_dec/_027_:1 u_dec/_118_:A1 0.000000
+3 u_dec/_027_:1 u_dec/_117_:B1 0.000000
+4 u_dec/_027_:1 u_dec/_110_:A 0.000000
+5 u_dec/_027_:1 u_dec/_107_:A1 0.000000
+6 u_dec/_027_:1 u_dec/_089_:A 0.000000
+7 u_dec/_027_:1 u_dec/_087_:A1 0.000000
+8 u_dec/_027_:1 u_dec/_066_:B1 0.000000
+9 u_dec/_027_:1 u_dec/_060_:B1 0.000000
+10 u_dec/_027_:1 u_dec/_054_:A 0.000000
+11 u_dec/_027_:1 u_dec/_051_:A 0.000000
+12 u_dec/_027_:1 u_dec/_049_:X 0.000000
+*END
+
+*D_NET u_dec/_028_ 6.153445
+*CONN
+*I u_dec/_137_:A1 B
+*I u_dec/_120_:B B
+*I u_dec/_118_:A2 B
+*I u_dec/_107_:A3 B
+*I u_dec/_087_:A2 B
+*I u_dec/_077_:B B
+*I u_dec/_072_:A1 B
+*I u_dec/_060_:C1 B
+*I u_dec/_054_:B B
+*I u_dec/_051_:B B
+*I u_dec/_050_:X B
+*CAP
+1 u_dec/_028_:2 6.093913
+2 u_dec/_028_:2 u_dec/_030_:2 0.020713
+3 u_dec/_028_:2 u_dec/_033_:2 0.023404
+4 u_dec/_028_:2 u_dec/_034_:2 0.006244
+5 u_dec/_028_:2 u_dec/_036_:2 0.009171
+*RES
+1 u_dec/_028_:1 u_dec/_028_:2 557.255400
+2 u_dec/_028_:1 u_dec/_137_:A1 0.000000
+3 u_dec/_028_:1 u_dec/_120_:B 0.000000
+4 u_dec/_028_:1 u_dec/_118_:A2 0.000000
+5 u_dec/_028_:1 u_dec/_107_:A3 0.000000
+6 u_dec/_028_:1 u_dec/_087_:A2 0.000000
+7 u_dec/_028_:1 u_dec/_077_:B 0.000000
+8 u_dec/_028_:1 u_dec/_072_:A1 0.000000
+9 u_dec/_028_:1 u_dec/_060_:C1 0.000000
+10 u_dec/_028_:1 u_dec/_054_:B 0.000000
+11 u_dec/_028_:1 u_dec/_051_:B 0.000000
+12 u_dec/_028_:1 u_dec/_050_:X 0.000000
+*END
+
+*D_NET u_dec/_029_ 7.369042
+*CONN
+*I u_dec/_132_:A B
+*I u_dec/_085_:A2 B
+*I u_dec/_059_:B B
+*I u_dec/_052_:B B
+*I u_dec/_051_:Y B
+*CAP
+1 u_dec/_029_:2 7.283115
+2 u_dec/_029_:2 u_dec/_031_:2 0.002624
+3 u_dec/_029_:2 u_dec/_033_:2 0.002624
+4 u_dec/_029_:2 u_dec/_034_:2 0.020776
+5 u_dec/_029_:2 u_dec/_035_:2 0.005247
+6 u_dec/_029_:2 u_dec/_036_:2 0.005247
+7 u_dec/_029_:2 u_dec/_037_:2 0.005247
+8 u_dec/_029_:2 u_dec/_038_:2 0.002624
+9 u_dec/_029_:2 u_dec/_039_:2 0.002624
+10 u_dec/_029_:2 u_dec/_040_:2 0.002624
+11 u_dec/_029_:2 u_dec/net10:2 0.002624
+12 u_dec/_029_:2 u_dec/net11:2 0.012208
+13 u_dec/_029_:2 u_dec/net12:2 0.018834
+14 u_dec/_029_:2 u_dec/net9:2 0.002624
+*RES
+1 u_dec/_029_:1 u_dec/_029_:2 290.642300
+2 u_dec/_029_:1 u_dec/_132_:A 0.000000
+3 u_dec/_029_:1 u_dec/_085_:A2 0.000000
+4 u_dec/_029_:1 u_dec/_059_:B 0.000000
+5 u_dec/_029_:1 u_dec/_052_:B 0.000000
+6 u_dec/_029_:1 u_dec/_051_:Y 0.000000
+*END
+
+*D_NET u_dec/_030_ 6.128260
+*CONN
+*I u_dec/_141_:B B
+*I u_dec/_137_:A2 B
+*I u_dec/_117_:A1 B
+*I u_dec/_113_:A B
+*I u_dec/_087_:A3 B
+*I u_dec/_077_:C B
+*I u_dec/_072_:A2 B
+*I u_dec/_070_:A1 B
+*I u_dec/_058_:A B
+*I u_dec/_054_:C B
+*I u_dec/_053_:X B
+*CAP
+1 u_dec/_030_:2 6.101572
+2 u_dec/_030_:2 u_dec/_033_:2 0.012062
+3 u_dec/_030_:2 u_dec/_034_:2 0.007692
+4 u_dec/_030_:2 u_dec/_037_:2 0.004310
+5 u_dec/_030_:2 u_dec/_040_:2 0.002624
+*RES
+1 u_dec/_030_:1 u_dec/_030_:2 543.142500
+2 u_dec/_030_:1 u_dec/_141_:B 0.000000
+3 u_dec/_030_:1 u_dec/_137_:A2 0.000000
+4 u_dec/_030_:1 u_dec/_117_:A1 0.000000
+5 u_dec/_030_:1 u_dec/_113_:A 0.000000
+6 u_dec/_030_:1 u_dec/_087_:A3 0.000000
+7 u_dec/_030_:1 u_dec/_077_:C 0.000000
+8 u_dec/_030_:1 u_dec/_072_:A2 0.000000
+9 u_dec/_030_:1 u_dec/_070_:A1 0.000000
+10 u_dec/_030_:1 u_dec/_058_:A 0.000000
+11 u_dec/_030_:1 u_dec/_054_:C 0.000000
+12 u_dec/_030_:1 u_dec/_053_:X 0.000000
+*END
+
+*D_NET u_dec/_031_ 8.000303
+*CONN
+*I u_dec/_130_:A B
+*I u_dec/_112_:A2 B
+*I u_dec/_091_:A2 B
+*I u_dec/_055_:B B
+*I u_dec/_054_:Y B
+*CAP
+1 u_dec/_031_:2 7.919016
+2 u_dec/_031_:2 u_dec/_033_:2 0.002624
+3 u_dec/_031_:2 u_dec/_034_:2 0.027328
+4 u_dec/_031_:2 u_dec/_035_:2 0.007871
+5 u_dec/_031_:2 u_dec/_036_:2 0.006244
+6 u_dec/_031_:2 u_dec/_037_:2 0.005247
+7 u_dec/_031_:2 u_dec/_038_:2 0.002624
+8 u_dec/_031_:2 u_dec/_039_:2 0.002624
+9 u_dec/_031_:2 u_dec/_040_:2 0.002624
+10 u_dec/_031_:2 u_dec/net10:2 0.007028
+11 u_dec/_031_:2 u_dec/net9:2 0.017073
+*RES
+1 u_dec/_031_:1 u_dec/_031_:2 426.508400
+2 u_dec/_031_:1 u_dec/_130_:A 0.000000
+3 u_dec/_031_:1 u_dec/_112_:A2 0.000000
+4 u_dec/_031_:1 u_dec/_091_:A2 0.000000
+5 u_dec/_031_:1 u_dec/_055_:B 0.000000
+6 u_dec/_031_:1 u_dec/_054_:Y 0.000000
+*END
+
+*D_NET u_dec/_033_ 7.026886
+*CONN
+*I u_dec/_137_:A3 B
+*I u_dec/_117_:A2 B
+*I u_dec/_113_:C B
+*I u_dec/_087_:A4 B
+*I u_dec/_074_:C B
+*I u_dec/_070_:A2 B
+*I u_dec/_066_:A3 B
+*I u_dec/_062_:A2 B
+*I u_dec/_060_:A2 B
+*I u_dec/_058_:B B
+*I u_dec/_057_:X B
+*CAP
+1 u_dec/_033_:2 6.969862
+2 u_dec/_033_:2 u_dec/_034_:2 0.007671
+3 u_dec/_033_:2 u_dec/_035_:2 0.030414
+4 u_dec/_033_:2 u_dec/_036_:2 0.003620
+5 u_dec/_033_:2 u_dec/_037_:2 0.003768
+6 u_dec/_033_:2 u_dec/_040_:2 0.011551
+*RES
+1 u_dec/_033_:1 u_dec/_033_:2 557.267700
+2 u_dec/_033_:1 u_dec/_137_:A3 0.000000
+3 u_dec/_033_:1 u_dec/_117_:A2 0.000000
+4 u_dec/_033_:1 u_dec/_113_:C 0.000000
+5 u_dec/_033_:1 u_dec/_087_:A4 0.000000
+6 u_dec/_033_:1 u_dec/_074_:C 0.000000
+7 u_dec/_033_:1 u_dec/_070_:A2 0.000000
+8 u_dec/_033_:1 u_dec/_066_:A3 0.000000
+9 u_dec/_033_:1 u_dec/_062_:A2 0.000000
+10 u_dec/_033_:1 u_dec/_060_:A2 0.000000
+11 u_dec/_033_:1 u_dec/_058_:B 0.000000
+12 u_dec/_033_:1 u_dec/_057_:X 0.000000
+*END
+
+*D_NET u_dec/_034_ 9.946315
+*CONN
+*I u_dec/_140_:A B
+*I u_dec/_125_:A1 B
+*I u_dec/_109_:A2 B
+*I u_dec/_076_:A1 B
+*I u_dec/_059_:C B
+*I u_dec/_058_:Y B
+*CAP
+1 u_dec/_034_:2 9.879757
+2 u_dec/_034_:2 u_dec/_035_:2 0.008867
+3 u_dec/_034_:2 u_dec/_037_:2 0.008867
+4 u_dec/_034_:2 u_dec/_038_:2 0.006244
+5 u_dec/_034_:2 u_dec/_039_:2 0.006301
+6 u_dec/_034_:2 u_dec/net10:2 0.006244
+7 u_dec/_034_:2 u_dec/net12:2 0.009084
+8 u_dec/_034_:2 u_dec/net8:2 0.011570
+9 u_dec/_034_:2 u_dec/net9:2 0.009381
+*RES
+1 u_dec/_034_:1 u_dec/_034_:2 345.888100
+2 u_dec/_034_:1 u_dec/_140_:A 0.000000
+3 u_dec/_034_:1 u_dec/_125_:A1 0.000000
+4 u_dec/_034_:1 u_dec/_109_:A2 0.000000
+5 u_dec/_034_:1 u_dec/_076_:A1 0.000000
+6 u_dec/_034_:1 u_dec/_059_:C 0.000000
+7 u_dec/_034_:1 u_dec/_058_:Y 0.000000
+*END
+
+*D_NET u_dec/_035_ 6.294504
+*CONN
+*I u_dec/_131_:A B
+*I u_dec/_092_:A2 B
+*I u_dec/_061_:B B
+*I u_dec/_060_:Y B
+*CAP
+1 u_dec/_035_:2 6.263019
+2 u_dec/_035_:2 u_dec/_036_:2 0.002624
+3 u_dec/_035_:2 u_dec/_037_:2 0.007871
+4 u_dec/_035_:2 u_dec/_038_:2 0.005247
+5 u_dec/_035_:2 u_dec/_039_:2 0.002624
+6 u_dec/_035_:2 u_dec/_040_:2 0.002624
+7 u_dec/_035_:2 u_dec/net10:2 0.002624
+8 u_dec/_035_:2 u_dec/net11:2 0.005247
+9 u_dec/_035_:2 u_dec/net9:2 0.002624
+*RES
+1 u_dec/_035_:1 u_dec/_035_:2 298.481800
+2 u_dec/_035_:1 u_dec/_131_:A 0.000000
+3 u_dec/_035_:1 u_dec/_092_:A2 0.000000
+4 u_dec/_035_:1 u_dec/_061_:B 0.000000
+5 u_dec/_035_:1 u_dec/_060_:Y 0.000000
+*END
+
+*D_NET u_dec/_036_ 6.111788
+*CONN
+*I u_dec/_133_:A2 B
+*I u_dec/_115_:A2 B
+*I u_dec/_101_:A1 B
+*I u_dec/_093_:A3 B
+*I u_dec/_063_:C B
+*I u_dec/_062_:Y B
+*CAP
+1 u_dec/_036_:2 6.072412
+2 u_dec/_036_:2 u_dec/_037_:2 0.002624
+3 u_dec/_036_:2 u_dec/_038_:2 0.002624
+4 u_dec/_036_:2 u_dec/_039_:2 0.014360
+5 u_dec/_036_:2 u_dec/_040_:2 0.002624
+6 u_dec/_036_:2 u_dec/net12:2 0.002624
+7 u_dec/_036_:2 u_dec/net8:2 0.005247
+8 u_dec/_036_:2 u_dec/net9:2 0.009273
+*RES
+1 u_dec/_036_:1 u_dec/_036_:2 453.216700
+2 u_dec/_036_:1 u_dec/_133_:A2 0.000000
+3 u_dec/_036_:1 u_dec/_115_:A2 0.000000
+4 u_dec/_036_:1 u_dec/_101_:A1 0.000000
+5 u_dec/_036_:1 u_dec/_093_:A3 0.000000
+6 u_dec/_036_:1 u_dec/_063_:C 0.000000
+7 u_dec/_036_:1 u_dec/_062_:Y 0.000000
+*END
+
+*D_NET u_dec/_037_ 9.147929
+*CONN
+*I u_dec/_134_:A B
+*I u_dec/_116_:A2 B
+*I u_dec/_094_:A2 B
+*I u_dec/_065_:B B
+*I u_dec/_064_:Y B
+*CAP
+1 u_dec/_037_:2 9.102933
+2 u_dec/_037_:2 u_dec/_038_:2 0.007871
+3 u_dec/_037_:2 u_dec/_039_:2 0.005247
+4 u_dec/_037_:2 u_dec/_040_:2 0.002624
+5 u_dec/_037_:2 u_dec/net10:2 0.006301
+6 u_dec/_037_:2 u_dec/net7:2 0.002624
+7 u_dec/_037_:2 u_dec/net8:2 0.002624
+8 u_dec/_037_:2 u_dec/net9:2 0.017705
+*RES
+1 u_dec/_037_:1 u_dec/_037_:2 323.166400
+2 u_dec/_037_:1 u_dec/_134_:A 0.000000
+3 u_dec/_037_:1 u_dec/_116_:A2 0.000000
+4 u_dec/_037_:1 u_dec/_094_:A2 0.000000
+5 u_dec/_037_:1 u_dec/_065_:B 0.000000
+6 u_dec/_037_:1 u_dec/_064_:Y 0.000000
+*END
+
+*D_NET u_dec/_038_ 5.122031
+*CONN
+*I u_dec/_135_:A B
+*I u_dec/_095_:A2 B
+*I u_dec/_067_:B B
+*I u_dec/_066_:Y B
+*CAP
+1 u_dec/_038_:2 5.103507
+2 u_dec/_038_:2 u_dec/_039_:2 0.009839
+3 u_dec/_038_:2 u_dec/_040_:2 0.003437
+4 u_dec/_038_:2 u_dec/net10:2 0.002624
+5 u_dec/_038_:2 u_dec/net9:2 0.002624
+*RES
+1 u_dec/_038_:1 u_dec/_038_:2 216.402700
+2 u_dec/_038_:1 u_dec/_135_:A 0.000000
+3 u_dec/_038_:1 u_dec/_095_:A2 0.000000
+4 u_dec/_038_:1 u_dec/_067_:B 0.000000
+5 u_dec/_038_:1 u_dec/_066_:Y 0.000000
+*END
+
+*D_NET u_dec/_039_ 8.374946
+*CONN
+*I u_dec/_140_:B B
+*I u_dec/_139_:A1 B
+*I u_dec/_136_:A B
+*I u_dec/_124_:A2 B
+*I u_dec/_122_:A2 B
+*I u_dec/_076_:A2 B
+*I u_dec/_075_:B B
+*I u_dec/_071_:B B
+*I u_dec/_069_:B B
+*I u_dec/_068_:Y B
+*CAP
+1 u_dec/_039_:2 8.303368
+2 u_dec/_039_:2 u_dec/_040_:2 0.013575
+3 u_dec/_039_:2 u_dec/net12:2 0.010495
+4 u_dec/_039_:2 u_dec/net7:2 0.027829
+5 u_dec/_039_:2 u_dec/net8:2 0.011619
+6 u_dec/_039_:2 u_dec/net9:2 0.008060
+*RES
+1 u_dec/_039_:1 u_dec/_039_:2 508.615800
+2 u_dec/_039_:1 u_dec/_140_:B 0.000000
+3 u_dec/_039_:1 u_dec/_139_:A1 0.000000
+4 u_dec/_039_:1 u_dec/_136_:A 0.000000
+5 u_dec/_039_:1 u_dec/_124_:A2 0.000000
+6 u_dec/_039_:1 u_dec/_122_:A2 0.000000
+7 u_dec/_039_:1 u_dec/_076_:A2 0.000000
+8 u_dec/_039_:1 u_dec/_075_:B 0.000000
+9 u_dec/_039_:1 u_dec/_071_:B 0.000000
+10 u_dec/_039_:1 u_dec/_069_:B 0.000000
+11 u_dec/_039_:1 u_dec/_068_:Y 0.000000
+*END
+
+*D_NET u_dec/_040_ 5.200254
+*CONN
+*I u_dec/_122_:A3 B
+*I u_dec/_098_:A2 B
+*I u_dec/_071_:C B
+*I u_dec/_070_:Y B
+*CAP
+1 u_dec/_040_:2 5.192383
+2 u_dec/_040_:2 u_dec/net12:2 0.002624
+3 u_dec/_040_:2 u_dec/net8:2 0.005247
+*RES
+1 u_dec/_040_:1 u_dec/_040_:2 353.364500
+2 u_dec/_040_:1 u_dec/_122_:A3 0.000000
+3 u_dec/_040_:1 u_dec/_098_:A2 0.000000
+4 u_dec/_040_:1 u_dec/_071_:C 0.000000
+5 u_dec/_040_:1 u_dec/_070_:Y 0.000000
+*END
+
+*D_NET u_dec/net10 5.023703
+*CONN
+*I u_dec/_112_:A1 B
+*I u_dec/_102_:A1 B
+*I u_dec/_099_:A1 B
+*I u_dec/_095_:A1 B
+*I u_dec/_094_:A1 B
+*I u_dec/_092_:A1 B
+*I u_dec/_091_:A1 B
+*I u_dec/_085_:A1 B
+*I u_dec/place10:X B
+*CAP
+1 u_dec/net10:2 4.977643
+2 u_dec/net10:2 u_dec/net8:2 0.009921
+3 u_dec/net10:2 u_dec/net9:2 0.036139
+*RES
+1 u_dec/net10:1 u_dec/net10:2 738.276700
+2 u_dec/net10:1 u_dec/_112_:A1 0.000000
+3 u_dec/net10:1 u_dec/_102_:A1 0.000000
+4 u_dec/net10:1 u_dec/_099_:A1 0.000000
+5 u_dec/net10:1 u_dec/_095_:A1 0.000000
+6 u_dec/net10:1 u_dec/_094_:A1 0.000000
+7 u_dec/net10:1 u_dec/_092_:A1 0.000000
+8 u_dec/net10:1 u_dec/_091_:A1 0.000000
+9 u_dec/net10:1 u_dec/_085_:A1 0.000000
+10 u_dec/net10:1 u_dec/place10:X 0.000000
+*END
+
+*D_NET u_dec/net11 6.069679
+*CONN
+*I u_dec/_069_:A B
+*I u_dec/_067_:A B
+*I u_dec/_065_:A B
+*I u_dec/_063_:B B
+*I u_dec/_061_:A B
+*I u_dec/_059_:A B
+*I u_dec/_055_:A B
+*I u_dec/_052_:A B
+*I u_dec/_048_:B B
+*I u_dec/_045_:A B
+*I u_dec/place11:X B
+*CAP
+1 u_dec/net11:2 6.064432
+2 u_dec/net11:2 u_dec/net12:2 0.005247
+*RES
+1 u_dec/net11:1 u_dec/net11:2 579.729600
+2 u_dec/net11:1 u_dec/_069_:A 0.000000
+3 u_dec/net11:1 u_dec/_067_:A 0.000000
+4 u_dec/net11:1 u_dec/_065_:A 0.000000
+5 u_dec/net11:1 u_dec/_063_:B 0.000000
+6 u_dec/net11:1 u_dec/_061_:A 0.000000
+7 u_dec/net11:1 u_dec/_059_:A 0.000000
+8 u_dec/net11:1 u_dec/_055_:A 0.000000
+9 u_dec/net11:1 u_dec/_052_:A 0.000000
+10 u_dec/net11:1 u_dec/_048_:B 0.000000
+11 u_dec/net11:1 u_dec/_045_:A 0.000000
+12 u_dec/net11:1 u_dec/place11:X 0.000000
+*END
+
+*D_NET u_dec/net12 6.026472
+*CONN
+*I u_dec/_100_:B1 B
+*I u_dec/_098_:B1 B
+*I u_dec/_097_:A B
+*I u_dec/_093_:B1 B
+*I u_dec/place11:A B
+*I u_dec/_078_:A B
+*I u_dec/_076_:B1 B
+*I u_dec/_075_:A B
+*I u_dec/_073_:A B
+*I u_dec/_071_:A B
+*I u_dec/place12:X B
+*CAP
+1 u_dec/net12:2 6.026472
+*RES
+1 u_dec/net12:1 u_dec/net12:2 588.569000
+2 u_dec/net12:1 u_dec/_100_:B1 0.000000
+3 u_dec/net12:1 u_dec/_098_:B1 0.000000
+4 u_dec/net12:1 u_dec/_097_:A 0.000000
+5 u_dec/net12:1 u_dec/_093_:B1 0.000000
+6 u_dec/net12:1 u_dec/place11:A 0.000000
+7 u_dec/net12:1 u_dec/_078_:A 0.000000
+8 u_dec/net12:1 u_dec/_076_:B1 0.000000
+9 u_dec/net12:1 u_dec/_075_:A 0.000000
+10 u_dec/net12:1 u_dec/_073_:A 0.000000
+11 u_dec/net12:1 u_dec/_071_:A 0.000000
+12 u_dec/net12:1 u_dec/place12:X 0.000000
+*END
+
+*D_NET u_dec/net7 5.973865
+*CONN
+*I u_dec/_140_:C B
+*I u_dec/_139_:B1 B
+*I u_dec/_138_:B B
+*I u_dec/_136_:B B
+*I u_dec/_135_:B B
+*I u_dec/_134_:B B
+*I u_dec/_132_:B B
+*I u_dec/_131_:B B
+*I u_dec/_130_:B B
+*I u_dec/_106_:A B
+*I u_dec/place7:X B
+*CAP
+1 u_dec/net7:2 5.973865
+*RES
+1 u_dec/net7:1 u_dec/net7:2 514.755800
+2 u_dec/net7:1 u_dec/_140_:C 0.000000
+3 u_dec/net7:1 u_dec/_139_:B1 0.000000
+4 u_dec/net7:1 u_dec/_138_:B 0.000000
+5 u_dec/net7:1 u_dec/_136_:B 0.000000
+6 u_dec/net7:1 u_dec/_135_:B 0.000000
+7 u_dec/net7:1 u_dec/_134_:B 0.000000
+8 u_dec/net7:1 u_dec/_132_:B 0.000000
+9 u_dec/net7:1 u_dec/_131_:B 0.000000
+10 u_dec/net7:1 u_dec/_130_:B 0.000000
+11 u_dec/net7:1 u_dec/_106_:A 0.000000
+12 u_dec/net7:1 u_dec/place7:X 0.000000
+*END
+
+*D_NET u_dec/net8 8.924722
+*CONN
+*I u_dec/_128_:A B
+*I u_dec/_127_:B1 B
+*I u_dec/_126_:B1 B
+*I u_dec/_124_:B1 B
+*I u_dec/_123_:B1 B
+*I u_dec/_122_:B1 B
+*I u_dec/_116_:B1 B
+*I u_dec/_111_:A B
+*I u_dec/_103_:B1 B
+*I u_dec/_102_:B1 B
+*I u_dec/place8:X B
+*CAP
+1 u_dec/net8:2 8.924722
+*RES
+1 u_dec/net8:1 u_dec/net8:2 571.526900
+2 u_dec/net8:1 u_dec/_128_:A 0.000000
+3 u_dec/net8:1 u_dec/_127_:B1 0.000000
+4 u_dec/net8:1 u_dec/_126_:B1 0.000000
+5 u_dec/net8:1 u_dec/_124_:B1 0.000000
+6 u_dec/net8:1 u_dec/_123_:B1 0.000000
+7 u_dec/net8:1 u_dec/_122_:B1 0.000000
+8 u_dec/net8:1 u_dec/_116_:B1 0.000000
+9 u_dec/net8:1 u_dec/_111_:A 0.000000
+10 u_dec/net8:1 u_dec/_103_:B1 0.000000
+11 u_dec/net8:1 u_dec/_102_:B1 0.000000
+12 u_dec/net8:1 u_dec/place8:X 0.000000
+*END
+
+*D_NET u_dec/net9 5.882081
+*CONN
+*I u_dec/_112_:B1 B
+*I u_dec/_109_:A1 B
+*I u_dec/_101_:B1 B
+*I u_dec/_099_:B1 B
+*I u_dec/_095_:B1 B
+*I u_dec/_094_:B1 B
+*I u_dec/_092_:B1 B
+*I u_dec/_091_:B1 B
+*I u_dec/_090_:A B
+*I u_dec/_085_:B1 B
+*I u_dec/place9:X B
+*CAP
+1 u_dec/net9:2 5.882081
+*RES
+1 u_dec/net9:1 u_dec/net9:2 663.940400
+2 u_dec/net9:1 u_dec/_112_:B1 0.000000
+3 u_dec/net9:1 u_dec/_109_:A1 0.000000
+4 u_dec/net9:1 u_dec/_101_:B1 0.000000
+5 u_dec/net9:1 u_dec/_099_:B1 0.000000
+6 u_dec/net9:1 u_dec/_095_:B1 0.000000
+7 u_dec/net9:1 u_dec/_094_:B1 0.000000
+8 u_dec/net9:1 u_dec/_092_:B1 0.000000
+9 u_dec/net9:1 u_dec/_091_:B1 0.000000
+10 u_dec/net9:1 u_dec/_090_:A 0.000000
+11 u_dec/net9:1 u_dec/_085_:B1 0.000000
+12 u_dec/net9:1 u_dec/place9:X 0.000000
+*END
+

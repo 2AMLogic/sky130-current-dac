@@ -1,0 +1,16 @@
+{
+  "schema": "klt.functional_verification.mutation_proposals/1",
+  "scope": [
+    "../../rtl/thermo_decoder.v"
+  ],
+  "proposals": [
+    {
+      "index": 1,
+      "category": "operator",
+      "file": "../../rtl/thermo_decoder.v",
+      "line": 10,
+      "original_code": "            assign t[i] = (code > i);",
+      "mutated_code": "            assign t[i] = (code > i) && (i != 0);  // mutant: t[0] stuck low"
+    }
+  ]
+}
