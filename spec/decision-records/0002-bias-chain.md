@@ -22,8 +22,8 @@ pinned commits and budgets full scale.
    output (1.207 to 1.233 V, superseding the earlier 1.00 V reading) reaches
    above its 1.224 V limit, and it rates no output load. No second bandgap is
    designed here. The block instead takes **`VREF` as a boundary input**. The
-   source must hold 1.20 V ± 2 % over its use conditions while sinking any DC
-   current up to **2.6 µA**. The divider draws 2.0 µA nominal and up to 2.49 µA
+   source must hold 1.20 V ± 2 % over its use conditions while sourcing any DC
+   current up to **2.6 µA** into the block's `VREF` pin. The divider draws 2.0 µA nominal and up to 2.49 µA
    over PDK corners and temperature. The voltage window is the sibling's own
    target, so a later revision can be adopted without changing the chain (the
    load and supply still have to be met).

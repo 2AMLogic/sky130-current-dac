@@ -23,7 +23,7 @@ R_DIV_UNIT = 120e3  # ohm
 R_EXT = 49.3e3  # ohm, E192 value
 R_TOL, R_TCR, DT_MAX = 0.005, 25e-6, 98.0  # part requirement
 I_LEAK = 100e-9  # A, requirement
-I_VREF_MAX = 2.6e-6  # A, DC sink the VREF source must be rated for
+I_VREF_MAX = 2.6e-6  # A, DC the VREF source must supply into the pin
 E_MIRROR = 0.02  # allocation
 
 # --- sibling figures --------------------------------------------------------
@@ -46,6 +46,8 @@ POLY_CD = {"tt": 0.0, "ss": 5.5e-9, "ff": -5.5e-9}
 # (resistor corner, transistor corner) at the two ends of the combined lib sections
 CHIP_ENDS = (("ll", "ss"), ("hh", "ff"))  # ss_ll, ff_hh
 TEMPS = (-40, 27, 125)
+# every process corner the committed bench must report
+BENCH_PROCESSES = ("tt", "ll", "hh", "ss_ll", "ff_hh")
 W = 1.0  # um
 WEFF = W - 0.001
 MM_BODY, MM_HEAD = 2.060e-2, 6.300e-2  # models_global.spice
@@ -118,13 +120,36 @@ def cases():
     }
 
 
+def bench_values(report):
+    """({name: values}, problems) from a report that must cover every corner."""
+    names = ("r_set", "i_div")
+    seen = {n: [] for n in names}
+    bad = []
+    if report.get("status") != "pass":
+        bad.append(f"report status is {report.get('status')!r}, not 'pass'")
+    corners = report.get("corners", [])
+    wanted = [(p, t) for p in BENCH_PROCESSES for t in TEMPS]
+    for process, temp in wanted:
+        found = [c for c in corners
+                 if (c.get("process"), c.get("temperature_c")) == (process, temp)]
+        if len(found) != 1 or found[0].get("status") != "pass":
+            bad.append(f"corner {process}/{temp} C: need exactly one passing result")
+            continue
+        got = {m.get("name"): m.get("value") for m in found[0].get("measurements", [])}
+        for name in names:
+            if isinstance(got.get(name), (int, float)) and math.isfinite(got[name]):
+                seen[name].append(got[name])
+            else:
+                bad.append(f"corner {process}/{temp} C: no value for {name}")
+    return seen, bad
+
+
 def bench_mismatches():
     """Disagreements between the hand model and the committed ngspice corners."""
     path = pathlib.Path(__file__).with_name("bias-check") / "r_high_po.report.json"
-    seen = {"r_set": [], "i_div": []}
-    for corner in json.loads(path.read_text())["corners"]:
-        for m in corner["measurements"]:
-            seen[m["name"]].append(m["value"])
+    seen, bad = bench_values(json.loads(path.read_text()))
+    if bad:
+        return bad
     r_model = [x * R_EXT for x in onchip_extremes()]
     pairs = [
         ("on-chip R min", min(seen["r_set"]), r_model[0]),

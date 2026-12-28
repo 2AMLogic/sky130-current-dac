@@ -9,7 +9,7 @@
 - **Reproduce**: `python3 spec/bias_budget.py`;
   `python3 spec/bias_budget.py --check` confirms the numbers table in section 6
   matches the script, and that the script's resistor extremes and divider load
-  match the committed ngspice corners in
+  match the committed ngspice corners (all 15 must be present and passing) in
   [`bias-check/r_high_po.report.json`](bias-check/r_high_po.report.json).
 
 Pins read: [`sky130-bandgap@86af3fd`][bg], [`sky130-opamp@29f45cb`][oa],
@@ -44,7 +44,7 @@ found there is **unknown**.
 | B3 | Bandgap 3σ accuracy | the target window | **Schematic** mismatch MC: mean ± 3σ spans 1.164 to 1.238 V ([record][bgmc]) | conflicts |
 | B4 | Bandgap temperature coefficient | inside the ± 2 % term | **Schematic** 142 to 159 ppm/°C ([README][bg]) and **post-layout** 105 to 125 ppm/°C ([record][bgpex]), target < 50 | conflicts |
 | B5 | Bandgap supply | 1.8 V ± 10 % | **Target** 3.3 V ± 10 %; 1.8 V variant not implemented ([README][bg], [report][bgrep] row 5d) | conflicts |
-| B6 | Bandgap load | up to 2.49 µA DC over corners (the divider; 2.0 µA nominal). Require 2.6 µA | No output-load row in the ratified table ([README][bg]) | unknown |
+| B6 | Bandgap load | up to 2.49 µA DC over corners (the divider; 2.0 µA nominal). Require the source to supply up to 2.6 µA into `VREF` | No output-load row in the ratified table ([README][bg]) | unknown |
 | B7 | Bandgap stability with that load | stable | not found | unknown |
 | B8 | Bandgap current draw | a power budget this repo does not have | **Target** Iq < 50 µA ([README][bg]) | unknown |
 | A1 | Op-amp supply and temperature | 1.62 to 1.98 V, −40 to 125 °C | **Target** 1.8 V ± 10 %, −40 to 125 °C ([spec][oaspec] §1) | fits |
@@ -103,8 +103,8 @@ tapped after four, between the reference and ground.
 - **With the post-layout bandgap** the set voltage would be 0.966 to 0.986 V,
   inside both the measured and the target windows.
 - **Load on the reference**: 2.0 µA nominal; 1.60 to 2.49 µA over the VREF
-  window and the PDK corners `ss_ll` to `ff_hh`, −40 to 125 °C. The requirement
-  on the source is 2.6 µA. Not known to be allowed (B6).
+  window and the PDK corners `ss_ll` to `ff_hh`, −40 to 125 °C. The source
+  must be able to supply up to 2.6 µA into the `VREF` pin. Not known to be allowed (B6).
 - **Added error**: ratio mismatch 0.073 % (3σ, from the PDK poly mismatch
   coefficients, equal units). Sheet and temperature terms cancel in the ratio.
   Gradient across the divider is not modelled.
