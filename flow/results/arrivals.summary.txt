@@ -1,0 +1,10 @@
+ss_n40C_1v60 rise: earliest t_q[45] 1.651 ns, latest b_q[2] 1.749 ns, spread 0.098 ns
+ss_n40C_1v60 fall: earliest t_q[56] 1.401 ns, latest t_q[31] 1.436 ns, spread 0.035 ns
+ss_100C_1v60 rise: earliest t_q[45] 1.455 ns, latest b_q[2] 1.527 ns, spread 0.072 ns
+ss_100C_1v60 fall: earliest t_q[56] 1.335 ns, latest b_q[2] 1.379 ns, spread 0.044 ns
+tt_025C_1v80 rise: earliest t_q[45] 0.769 ns, latest b_q[2] 0.814 ns, spread 0.046 ns
+tt_025C_1v80 fall: earliest t_q[56] 0.708 ns, latest b_q[2] 0.731 ns, spread 0.023 ns
+ff_n40C_1v95 rise: earliest t_q[45] 0.508 ns, latest b_q[2] 0.543 ns, spread 0.034 ns
+ff_n40C_1v95 fall: earliest t_q[56] 0.467 ns, latest b_q[2] 0.483 ns, spread 0.016 ns
+ff_100C_1v95 rise: earliest t_q[45] 0.509 ns, latest b_q[2] 0.540 ns, spread 0.031 ns
+ff_100C_1v95 fall: earliest t_q[56] 0.490 ns, latest b_q[2] 0.510 ns, spread 0.020 ns

@@ -1,0 +1,80 @@
+{
+  "schema_version": 4,
+  "engine": "icarus",
+  "hdl_toplevel": "dac_digital",
+  "testbench": "test_dac_digital",
+  "status": "pass",
+  "test_count": 2,
+  "passed_count": 2,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "tests": [
+    {
+      "name": "test_all_codes_and_major_carries",
+      "status": "passed",
+      "sim_time_ns": 10255.0,
+      "real_time_s": 0.09604859352111816
+    },
+    {
+      "name": "test_end_codes",
+      "status": "passed",
+      "sim_time_ns": 45.0,
+      "real_time_s": 0.0005640983581542969
+    }
+  ],
+  "coverage": null,
+  "trace": null,
+  "environment": {
+    "engine": "icarus",
+    "engine_version": "13.0",
+    "tools": [],
+    "cocotb_version": "2.0.1",
+    "results_xml": {
+      "path": "flow/build/fv-rtl/results_icarus.xml",
+      "scope": "repo",
+      "sha256": "sha256:193529643b92d281035fc88390c5b5f7268e84d06a0820b9b854d9a3ddab333a"
+    },
+    "test_log": {
+      "path": "flow/build/fv-rtl/test_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:0d5522295339e0704ca97caff910fc5680fb5981798eb884bc0b8f4d2706c2ad"
+    },
+    "build_log": {
+      "path": "flow/build/fv-rtl/build_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "random_seed": 1798491950,
+    "source_defines": [],
+    "env": {},
+    "parameters": {},
+    "plusargs": [],
+    "initial_state": null,
+    "sdf": null,
+    "sources": [
+      {
+        "path": "rtl/thermo_decoder.v",
+        "scope": "repo",
+        "sha256": "feea0d8aa5ef4d14bfcc85c374f2472a1fbae71756c231cfe72321dfaeb7e058"
+      },
+      {
+        "path": "rtl/dac_digital.v",
+        "scope": "repo",
+        "sha256": "81d3f50951dabb704447ad6381e37c1309b038a7f8430a6436d71abb43390332"
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.10.15.dev615+ga14b44f11295",
+    "klt_git_commit": "a14b44f112950352b0c3ee8b27615917e21b952c",
+    "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@a14b44f112950352b0c3ee8b27615917e21b952c",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "role": "source",
+      "content_hash": "sha256:ccfd298ab722c2f277cf94d3847f6a9ef8301128529e757e228c56a056595cf0"
+    },
+    "request_sha256": "3118fd02139a859c2f435350de7fdebb94adf8b34d2e6b8bb14993be62737c79"
+  }
+}

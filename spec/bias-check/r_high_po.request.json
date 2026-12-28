@@ -1,0 +1,11 @@
+{
+  "netlist": "r_high_po.spice",
+  "models": { "pdk": "sky130A", "lib": "libs.tech/combined/sky130.lib.spice" },
+  "corners": { "process": ["tt", "ll", "hh", "ss_ll", "ff_hh"], "temperature_c": [-40, 27, 125] },
+  "analysis": { "kind": "op", "args": "" },
+  "measurements": [
+    { "name": "r_set", "expr": "v(a)/19.47u", "unit": "ohm" },
+    { "name": "i_div", "expr": "-i(vref)", "unit": "A" }
+  ],
+  "options": { "ngspice_init": ["set numdgt=12"] }
+}
