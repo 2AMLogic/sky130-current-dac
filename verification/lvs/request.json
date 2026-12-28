@@ -1,0 +1,19 @@
+{
+  "schema": "klt.lvs.request/1",
+  "engine": "klayout",
+  "portable_paths": true,
+  "layout": {
+    "netlist": "dac_digital.gate.spice",
+    "top": "dac_digital"
+  },
+  "reference": {
+    "netlist": "../../flow/results/dac_digital.asbuilt.v",
+    "top": "dac_digital",
+    "form": "gate-level-verilog",
+    "library": "sky130_fd_sc_hd",
+    "pdk": "sky130A"
+  },
+  "options": {
+    "power_connectivity": true
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 4,
+  "engine": "icarus",
+  "hdl_toplevel": "dac_digital",
+  "testbench": "test_dac_digital",
+  "status": "pass",
+  "test_count": 2,
+  "passed_count": 2,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "tests": [
+    {
+      "name": "test_all_codes_and_major_carries",
+      "status": "passed",
+      "sim_time_ns": 10255.0,
+      "real_time_s": 0.08266282081604004
+    },
+    {
+      "name": "test_end_codes",
+      "status": "passed",
+      "sim_time_ns": 45.0,
+      "real_time_s": 0.0008270740509033203
+    }
+  ],
+  "coverage": null,
+  "trace": null,
+  "environment": {
+    "engine": "icarus",
+    "engine_version": "13.0",
+    "tools": [],
+    "cocotb_version": "2.0.1",
+    "results_xml": {
+      "path": "flow/build/fv-synth/results_icarus.xml",
+      "scope": "repo",
+      "sha256": "sha256:0e3036b6124bf9ea6c76248de531cc36987b6ad08d4a3a883e4356e5b65bbd59"
+    },
+    "test_log": {
+      "path": "flow/build/fv-synth/test_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:e812eab6f8f2397ec5aba39fb2c9888e745d569b0fdba87c03bc881a392ab81b"
+    },
+    "build_log": {
+      "path": "flow/build/fv-synth/build_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:96ce4438c8ed49a552018649f32e30662d9cbbe96549f2d41a13c66f263f58bb"
+    },
+    "random_seed": 1798491952,
+    "source_defines": [],
+    "env": {},
+    "parameters": {},
+    "plusargs": [],
+    "initial_state": null,
+    "sdf": null,
+    "sources": [
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "7d4b1441d06b0f2b9662befa675a0484d77149e04eb42a5f1fa2d4cfded7b2ce"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "4a183a476baef9abb68d82808d24d8f2907ed7b6cdebff8d03002f45b12e7833"
+      },
+      {
+        "path": "flow/results/dac_digital_synth.v",
+        "scope": "repo",
+        "sha256": "d2fd226ad72a8a6c993ae91d447a074a39eac2389519c2cefae36125d803128c"
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.10.15.dev615+ga14b44f11295",
+    "klt_git_commit": "a14b44f112950352b0c3ee8b27615917e21b952c",
+    "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@a14b44f112950352b0c3ee8b27615917e21b952c",
+    "klayout_version": "0.30.14",
+    "pdk": {
+      "name": "sky130A",
+      "source": "search root: ~/.ciel",
+      "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+      "install": {
+        "sha256": "655ebdc75356ff8fc848a3238e6216453dfa3bbcbd8caa34ae4f3298156abeb8",
+        "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+        "via": "artifact-broker",
+        "synced": "2026-12-26T06:19:48Z"
+      },
+      "store_layout": "manager_family"
+    },
+    "deck": null,
+    "input": {
+      "role": "source",
+      "content_hash": "sha256:d6ba64cf1dfc36b1cbdede7d365d835a616023e4c8af4c60a9d2749ad6f7f102"
+    },
+    "request_sha256": "29453e6d97cfe08987703143f620113262e44ff6952505c1d8b4fb61da8b242d"
+  }
+}

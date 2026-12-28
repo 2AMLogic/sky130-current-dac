@@ -34,13 +34,14 @@ Design stage: spec
      — describing what this repo has produced and recorded evidence for, never
      what it is aiming at. One token; not a range, not a hedge, not prose. -->
 
-**Just opened, specification phase.** Nothing is designed yet, nothing has been
-taped out, and nothing has been measured.
+**Specification phase, with a digital baseline.** The 6 + 4 decoder RTL is
+ported, and it has been synthesized, routed and checked on sky130 under
+provisional pin order and boundary timing ([`flow/README.md`](flow/README.md)).
+Nothing has been taped out or measured.
 
-**What does not exist yet:** no schematic, no RTL, no testbench, no simulation,
-no layout. `sim/harness/` is generic code that has not run this PDK's models yet
-(issue #2). `flow/request-par.json` is a starter request; the netlist it names
-does not exist.
+**What does not exist yet:** no analog schematic, testbench, simulation or
+layout. `sim/harness/` is generic code that has not run this PDK's models yet
+(issue #2).
 
 **Not being built yet, and what it waits on:**
 

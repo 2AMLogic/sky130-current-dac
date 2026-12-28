@@ -26,6 +26,13 @@
     "paragraph gets its own new paragraph too, so a later reader can see",
     "why the pin is where it is without re-deriving it from git blame.",
     "",
+    "Issue #4: pin moved from 06e558f (0.10.14) to a14b44f (0.10.15 dev",
+    "build). 0.10.14 rejects `max_paths` in `klt sta`",
+    "constraints.report_paths, so it cannot report the per-pin arrival",
+    "times that flow/arrivals.py reads. Exercised with the new pin: the",
+    "digital flow in flow/run.sh, and the same one-array `klt gen",
+    "mos_array` + curated `klt drc` check as above.",
+    "",
     "Field reference:",
     "  klt_install            exact commit to install `klt` from -- a",
     "                         `pip`/`uv tool install` VCS URL pinned with",
@@ -49,10 +56,17 @@
     "                         in *this* repo's pin is visible next to",
     "                         klt's)."
   ],
-  "klt_install": "git+https://github.com/2AMLogic/klayout-tools@06e558f074904665748c3c4c62f544a0a5dba083",
+  "klt_install": "git+https://github.com/2AMLogic/klayout-tools@a14b44f112950352b0c3ee8b27615917e21b952c",
   "klt_required_commands": [
-    "drc"
+    "drc",
+    "synthesize",
+    "place-and-route",
+    "sta",
+    "functional-verification",
+    "extract",
+    "lvs",
+    "erc"
   ],
-  "klt_last_verified_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+  "klt_last_verified_commit": "a14b44f112950352b0c3ee8b27615917e21b952c",
   "klayout_package_min": "klayout>=0.30"
 }

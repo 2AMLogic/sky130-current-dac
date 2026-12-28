@@ -1,9 +1,12 @@
 {
   "schema": "klt.place_and_route.request/1",
   "engine": "openroad",
-  "netlist": ".klt/synthesize/sky130-current-dac_synth_tied.v",
+  "netlist": "build/synth/dac_digital_synth.v",
   "hdl_toplevel": "dac_digital",
-  "pdk": { "cell_library": "sky130_fd_sc_hd", "corner": "tt_025C_1v80" },
+  "pdk": {
+    "cell_library": "sky130_fd_sc_hd",
+    "corner": "tt_025C_1v80"
+  },
   "floorplan": {
     "method": "utilization",
     "utilization_pct": 40,
@@ -13,21 +16,137 @@
   },
   "io": {
     "layer_h": "met3",
-    "layer_v": "met2"
+    "layer_v": "met2",
+    "pin_constraints": [
+      {
+        "pins": [
+          "b_q[0]",
+          "b_q[1]",
+          "b_q[2]",
+          "b_q[3]",
+          "t_q[0]",
+          "t_q[1]",
+          "t_q[2]",
+          "t_q[3]",
+          "t_q[4]",
+          "t_q[5]",
+          "t_q[6]",
+          "t_q[7]",
+          "t_q[8]",
+          "t_q[9]",
+          "t_q[10]",
+          "t_q[11]",
+          "t_q[12]",
+          "t_q[13]",
+          "t_q[14]",
+          "t_q[15]",
+          "t_q[16]",
+          "t_q[17]",
+          "t_q[18]",
+          "t_q[19]",
+          "t_q[20]",
+          "t_q[21]",
+          "t_q[22]",
+          "t_q[23]",
+          "t_q[24]",
+          "t_q[25]",
+          "t_q[26]",
+          "t_q[27]",
+          "t_q[28]",
+          "t_q[29]",
+          "t_q[30]",
+          "t_q[31]",
+          "t_q[32]",
+          "t_q[33]",
+          "t_q[34]",
+          "t_q[35]",
+          "t_q[36]",
+          "t_q[37]",
+          "t_q[38]",
+          "t_q[39]",
+          "t_q[40]",
+          "t_q[41]",
+          "t_q[42]",
+          "t_q[43]",
+          "t_q[44]",
+          "t_q[45]",
+          "t_q[46]",
+          "t_q[47]",
+          "t_q[48]",
+          "t_q[49]",
+          "t_q[50]",
+          "t_q[51]",
+          "t_q[52]",
+          "t_q[53]",
+          "t_q[54]",
+          "t_q[55]",
+          "t_q[56]",
+          "t_q[57]",
+          "t_q[58]",
+          "t_q[59]",
+          "t_q[60]",
+          "t_q[61]",
+          "t_q[62]"
+        ],
+        "edge": "south",
+        "ordered": true
+      },
+      {
+        "pins": [
+          "clk",
+          "din[0]",
+          "din[1]",
+          "din[2]",
+          "din[3]",
+          "din[4]",
+          "din[5]",
+          "din[6]",
+          "din[7]",
+          "din[8]",
+          "din[9]"
+        ],
+        "edge": "north",
+        "ordered": true
+      }
+    ]
   },
   "power": {
     "power_net": "VDD",
     "ground_net": "VSS",
     "straps": [
-      { "layer": "met1", "width_um": 0.48, "pitch_um": 5.44, "offset_um": 0, "followpins": true },
-      { "layer": "met4", "width_um": 1.6, "pitch_um": 27.14, "offset_um": 13.57 },
-      { "layer": "met5", "width_um": 1.6, "pitch_um": 27.2, "offset_um": 13.6 }
+      {
+        "layer": "met1",
+        "width_um": 0.48,
+        "pitch_um": 5.44,
+        "offset_um": 0,
+        "followpins": true
+      },
+      {
+        "layer": "met4",
+        "width_um": 1.6,
+        "pitch_um": 27.14,
+        "offset_um": 13.57
+      },
+      {
+        "layer": "met5",
+        "width_um": 1.6,
+        "pitch_um": 27.2,
+        "offset_um": 13.6
+      }
     ]
   },
   "constraints": {
     "clock_port": "clk",
-    "clock_period_ns": 10.0
+    "clock_period_ns": 10.0,
+    "input_delay_ns": 3.0,
+    "output_delay_ns": 3.0,
+    "max_fanout": 10
   },
   "seed": 1,
-  "target_stage": "route"
+  "target_stage": "route",
+  "outputs": {
+    "dir": "build/par"
+  },
+  "post_route_spef": true,
+  "portable_paths": true
 }
