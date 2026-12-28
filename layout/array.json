@@ -1,0 +1,10 @@
+{
+  "_comment": "The one parameter file of layout/gen_array.py. Placeholder cell of 25 um^2 gate area; the sized cell comes from issue #3. Lengths in um.",
+  "top": "array_piece",
+  "w_um": 5.0,
+  "l_um": 5.0,
+  "rows": 4,
+  "cols": 4,
+  "dummy_ring": 1,
+  "model": "sky130_fd_pr__nfet_01v8"
+}

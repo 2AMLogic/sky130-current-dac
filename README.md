@@ -40,8 +40,9 @@ provisional pin order and boundary timing ([`flow/README.md`](flow/README.md)).
 Nothing has been taped out or measured.
 
 **What does not exist yet:** no analog schematic, testbench, simulation or
-layout. `sim/harness/` is generic code that has not run this PDK's models yet
-(issue #2).
+block layout. `layout/` holds only a small placeholder array piece used to try
+the tools; it is not the array and says nothing about linearity. `sim/harness/`
+is generic code that has not run this PDK's models yet (issue #2).
 
 **Not being built yet, and what it waits on:**
 
