@@ -23,6 +23,7 @@ table and from the gf180 sibling proposal:
 | Compliance | OPEN | 0 to 0.15 V below the rail | section 5 headroom table |
 | Full-scale nominal | 2 mA (sibling 2.046 mA) | 2.000 mA, I_ref 19.55 µA | symmetric room to the ±10 % limits |
 | Yield scoring | point estimate (sibling) | ≤ 20 failures in 10 000 | a count that supports ≥ 99.7 % at 95 % confidence |
+| Yield model | ideal cell current sources (sibling) | includes 50 Ω load and finite cell resistance | omitting it hides 1.02 LSB at 12.8 MΩ |
 | Gradient direction | random per sample (sibling) | 8 fixed directions, both signs | a die has one direction |
 | Gate area | OPEN, sibling 53.6 µm² | still OPEN; estimate 40.6 µm² | one probed geometry is not a sizing |
 
@@ -45,6 +46,11 @@ No README row value is relaxed.
   requirements, with no claim that they are met.
 - Row 9 at 1.8 V is unproven; issue #3 may force a different device choice,
   which would need a superseding record.
+- Row 4 needs a unit resistance of at least 26.2 MΩ before mismatch and
+  gradient, about twice the row 9 floor. This is unproven (issue #3).
+- Zero-code current and span are graded by no row.
+- The headroom allocation is at 2.00 µA; it is 12.5 mV short of its 0.10 V
+  source allowance at the 2.151 µA high-current endpoint (issue #3).
 - The full-scale budget depends on a bandgap whose measured post-layout output
   is outside its own target, and on an unbounded amplifier offset (issue #5).
 

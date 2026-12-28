@@ -77,6 +77,18 @@ def impedance() -> None:
         print(f"{sfdr} dBc at {0.45 * fs / 1e6:g} MHz: Zunit >= {z / 1e6:.2f} Mohm, dC <= {c * 1e15:.0f} fF")
 
 
+def loaded_inl(z_unit: float) -> float:
+    """Largest |INL| (LSB, endpoint) of identical cells driving 50 ohm."""
+    g = 50 / z_unit
+    return max(abs(k * (1 + CELLS * g) / (1 + k * g) - k) for k in range(CELLS + 1))
+
+
+def load_inl() -> None:
+    print("\n## INL from load and finite cell resistance alone")
+    for z in (12.8e6, 26.2e6):
+        print(f"Zunit {z / 1e6:g} Mohm: max INL {loaded_inl(z):.3f} LSB")
+
+
 def full_scale() -> None:
     print("\n## Full-scale extremes (allocated limits, linear worst case)")
     ref, div, vos, res, leak, mirror = 0.02, 0.0025, 0.029, (0.005, 0.00245), 0.005, 0.02
@@ -108,5 +120,6 @@ if __name__ == "__main__":
     assert len(d) == 15, "expected 5 process x 3 temperature corners"
     supply_table(d)
     impedance()
+    load_inl()
     full_scale()
     yield_rule()

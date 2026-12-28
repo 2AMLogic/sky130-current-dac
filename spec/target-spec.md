@@ -32,9 +32,9 @@ Fallback and stretch are not graded unless a later record selects them.
 | # | Parameter | Target | Fallback | Stretch | Source and basis | Test condition and pass criterion | Corners |
 |---|---|---|---|---|---|---|---|
 | 1 **RATIFIED** | Resolution (bit) | 10 | 8 | 12, not sized | R, G. [A] | All 1024 codes, rising output from code 0 to 1023 (DNL > −1 LSB) | architecture; checked wherever row 4 is |
-| 2 **RATIFIED** | Update rate (MS/s) | 100 | 50 | 200, not sized | R, G. [A] | Digital timing closes at a 10 ns period with I/O delays set; analog output meets row 5 at this rate | digital library corners (section 3); PVT for analog |
+| 2 **RATIFIED** | Update rate (MS/s) | 100 | 50 | 200, not sized | R, G. [A] | Setup and hold close on the routed design at a 10 ns period with the boundary model below this table; analog output meets row 5 at this rate | digital library corners (section 3); PVT for analog |
 | 3 **RATIFIED** | Segmentation (bit) | 6 unary + 4 binary | 4 + 4 (8-bit) | none | R, G §3. [A]/[C] | 63 elements of 16 units and binary 1, 2, 4, 8 units; 1023 units in total | n/a |
-| 4 **RATIFIED** | INL and DNL (LSB, max absolute) | ≤ 0.5 in ≥ 99.7 % of samples | ≤ 1 | ≤ 0.25, not sized | R, G §4. [A] | Section 6 | PVT, mismatch, gradient |
+| 4 **RATIFIED** | INL and DNL (LSB, max absolute) | ≤ 0.5 in ≥ 99.7 % of samples | ≤ 1 | ≤ 0.25, not sized | R, G §4. [A] | Section 6, including the 50 Ω load and finite cell impedance | PVT, mismatch, gradient |
 | 5 **RATIFIED** | SFDR (dBc) | ≥ 60 | ≥ 50 | ≥ 70, not sized | R, G. [A] | Section 7 | PVT, mismatch |
 | 6 **RATIFIED** | Full-scale current per output (mA) | 2.000 nominal; 1.8 to 2.2 | — | — | R. Nominal and budget: section 8. [A]/[C] | Code 1023 (positive output), code 0 (negative output), 50 Ω to the rail, untrimmed, both extremes of every section 8 term | PVT, external resistor extremes |
 | 7 | Supply (V) and temperature (°C) | 1.62 / 1.80 / 1.98; −40 to 125 | — | — | R. Device choice: section 4. [A] | All rows hold over the range. Every device stays inside its documented voltage limit (section 4, open item) | PVT |
@@ -42,11 +42,17 @@ Fallback and stretch are not graded unless a later record selects them.
 | 9 **RATIFIED** | DC output impedance of one unit cell (MΩ) | ≥ 12.8 | ≥ 4.04 (50 dBc) | ≥ 40.4 (70 dBc) | R, G §5. [C] | Small-signal resistance at the output node of one selected cell, output 0 to 0.15 V below the rail | PVT |
 | 10 | Unit-cell current mismatch, source device alone (% 1σ) | ≤ 0.50 | 8-bit: not derived | 12-bit: not derived | R, G §4. [A] | Seeded Monte Carlo of the source device at the unit current, ≥ 500 draws, threshold mismatch only | worst gm/Id corner, at least ff and ss at −40 °C; `_mm` sections |
 | 11 | Gate area of the source device (µm²) | **OPEN**; first estimate ≥ 40.6 | — | — | R (OPEN). [C] from [S]; section 9 | W × L such that row 10 holds at the drawn W and L | worst gm/Id corner |
-| 12 | Power at full scale, 100 MS/s (mW) | **OPEN**; analog output alone is ≤ 4.36 | OPEN | OPEN | R (OPEN). [C]; section 10 | Section 10 | PVT; maximum is graded |
+| 12 | Power at full scale, 100 MS/s (mW) | **OPEN**; analog output alone is ≤ 4.36 if the two output currents sum to ≤ 2.2 mA (not graded, section 6) | OPEN | OPEN | R (OPEN). [C]; section 10 | Section 10 | PVT; maximum is graded |
 | 13 | Area (mm²) | **OPEN**; source gate area alone ≈ 0.042 | OPEN | OPEN | R (OPEN). [C]; section 10 | Section 10 | n/a |
 
 Related limit derived with row 9, part of row 5 rather than a row of its own:
 code-dependent capacitance per output ≤ 283 fF at 45 MHz [C].
+
+Row 2 boundary model [A], provisional values from issue #4: 3.0 ns input
+delay on each of the 10 `din` inputs and 3.0 ns output delay on each of the 67
+data outputs (63 unary, 4 binary), relative to the rising edge of `clk`, each
+applied to both the setup (max) and hold (min) analysis. A different model
+needs a superseding record.
 
 ## 3. PVT grid and exceptions
 
@@ -154,6 +160,14 @@ Margins per process corner, worst temperature, from `spec/calc.py` [C]:
 | fs | 1.01 | 0.55 | 0.36 |
 | sf | 1.01 | 0.61 | 0.43 |
 
+**Current of these margins.** The Vdsat values are at 2.00 µA. At the 2.2 mA
+row 6 limit a unit carries 2.151 µA. A review repeat of the 15-point probe at
+that current gave a largest `nfet_01v8` source Vdsat of 0.3125 V (ss, 125 °C),
+against 0.3022 V here. The 0.40 V source share then leaves 0.0875 V, **short of
+the assumed 0.10 V**. No committed record covers that current. The stack total
+still has spare in the switch share, but the allocation must be redone and
+verified at 2.151 µA by issue #3.
+
 Limits of this table: the cascode and switch were probed as one 4/0.5 µm
 device with its source 0.45 V above ground, so the body effect of a switch
 source near 0.6 V is slightly understated. Source Vds differs from the probe's
@@ -167,7 +181,18 @@ diode connection. Mismatch and IR drop are not subtracted. It shows that the
   1024 codes. The negative output is graded the same way against (1023 − code).
 - **Endpoint convention**: LSB = (I(1023) − I(0)) / 1023.
   DNL(k) = (I(k) − I(k−1)) / LSB − 1 for k = 1…1023.
-  INL(k) = (I(k) − I(0)) / LSB − k. Offset and gain error are graded by row 6.
+  INL(k) = (I(k) − I(0)) / LSB − k.
+- **Offset and gain**: the endpoint convention removes both. Row 6 grades only
+  the full-current endpoint of each output. **Zero-code current and span
+  (full current minus zero-code current) are graded by no row: open.**
+- **Load and cell impedance**: with S(k) the sum of the unit currents steered
+  to the output at code k, I(k) = S(k) / (1 + 50 Ω × k / Z_u). Z_u is the
+  smallest row 9 resistance of one cell, simulated at the same PVT point over
+  0 to 0.15 V. The negative output uses its own cells and count (1023 − k). A
+  run without this term is a sizing estimate and cannot qualify row 4.
+  With identical cells this term alone gives +1.02 LSB INL at Z_u = 12.8 MΩ,
+  and 0.5 LSB needs Z_u ≥ 26.2 MΩ before any mismatch or gradient [C]. The
+  row 9 bound comes from SFDR and is not sufficient for row 4.
 - **Sample**: one draw of all unit errors for a whole array. It passes if
   max|INL| ≤ 0.5 **and** max|DNL| ≤ 0.5.
 - **Unit errors**: 1023 independent cells. Unary elements are 16 cells, binary
@@ -192,10 +217,10 @@ diode connection. Mismatch and IR drop are not subtracted. It shows that the
   own. Samples are never pooled across conditions. A model run may stand for
   several PVT points only by using the largest σu among them.
 - **Modeled and simulated**: unit current spread and gm/Id are circuit
-  simulation. Array INL and DNL are a model fed by them, with an assumed
-  gradient. Finite output impedance, ground and bias IR drop and extracted
-  gradients are not in the model until post-layout extraction provides them.
-  Every linearity number must say which of these it includes.
+  simulation, as is Z_u. Array INL and DNL are a model fed by them, with an
+  assumed gradient. Ground and bias IR drop and extracted gradients are not in
+  the model until post-layout extraction provides them. Every linearity number
+  must say which of these it includes.
 
 ## 7. SFDR measurement
 
@@ -203,9 +228,15 @@ diode connection. Mismatch and IR drop are not subtracted. It shows that the
   external capacitance, extracted parasitics when they exist.
 - 100 MS/s, single tone, coherent record of 1024 updates: bin 461
   (45.02 MHz) and bin 103 (10.06 MHz). Amplitudes 0 dBFS and −6 dBFS.
-- Transient waveform sampled uniformly at 16 points per update, so glitches and
-  settling count. No window. SFDR = fundamental over the largest other line
-  from above DC to 50 MHz.
+- Spectrum from the simulator's native transient time points, so glitches and
+  settling count. After start-up has settled, take one record of length
+  T = 1024 updates. Line m is at m/T, with amplitude
+  (2/T)·|∫ v(t)·exp(−j2πmt/T) dt|, integrated exactly over the piecewise-linear
+  waveform between native points. No resampling, no window. SFDR = fundamental
+  (m = 461 or 103) over the largest other line, m = 1 to 512 (50 MHz).
+- **Convergence**: repeat with the maximum time step halved and `reltol`
+  divided by 10. The SFDR must change by ≤ 0.5 dB, otherwise refine again. An
+  unconverged run is not a result. The lower of the last two values is graded.
 - Mismatch: all 45 PVT points with one fixed seed, and 10 seeded arrays at the
   worst of those points. Every run meets the limit. This is not a yield claim.
 - All [A]. No block simulation exists, and the cost of this transient on 1023
@@ -271,7 +302,10 @@ amplifier, the reference (3.3 V rail), switch drivers, decoder and registers.
 Excluded: external test equipment. Condition: 100 MS/s, full-scale sine at
 45.02 MHz. Typical at tt, 27 °C, 1.80 V; maximum over PVT.
 
-Known part [C]: output current ≤ 2.2 mA × 1.98 V = 4.36 mW. Digital, driver and
+Known part [C]: output current ≤ 2.2 mA × 1.98 V = 4.36 mW, **on the condition
+that the two load currents sum to ≤ 2.2 mA**. Row 6 bounds each output only at
+its full-current code, and no row grades the residual current of the off side
+(section 6), so this is not a graded bound. Digital, driver and
 bias power are unknown: issue #4 (netlist) and issue #5 (bias). The roll-up and
 the proposed budget are issue #7.
 
@@ -289,6 +323,9 @@ value is issue #7, from a placed layout (issues #3, #4 and #6).
 | 10 | open | yield run under the section 6 gradient rule (#6) and total cell spread (#3) |
 | 11 | open | issue #3 |
 | 12, 13 | open | issue #7 |
+
+Also open, with no row: zero-code current and span (section 6). Adding criteria
+needs a decision record.
 
 Ratifying a requirement does not claim it is achievable. Any later change goes
 through a superseding decision record.
