@@ -1,6 +1,8 @@
 # DR-0001: Initial target specification
 
-- **Status**: proposed
+- **Status**: partially RATIFIED (spec rows 1 to 6, 8 and 9, as requirements);
+  rows 7 and 10 to 13 proposed. Effective when the operator ratifies the PR
+  head and it merges.
 - **Date**: 2026-12-28
 - **Issue**: #1
 - **Decided by**: pending EE review, market review and operator ratification
@@ -39,7 +41,7 @@ No README row value is relaxed.
 
 ## Consequences
 
-- Rows 7, 10, 11, 12 and 13 stay open. Rows 1 to 6, 8 and 9 can be ratified as
+- Rows 7, 10, 11, 12 and 13 stay open. Rows 1 to 6, 8 and 9 are marked RATIFIED as
   requirements, with no claim that they are met.
 - Row 9 at 1.8 V is unproven; issue #3 may force a different device choice,
   which would need a superseding record.

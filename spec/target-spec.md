@@ -1,6 +1,8 @@
 # Target specification
 
-- **Status**: proposed
+- **Status**: partially RATIFIED: rows 1, 2, 3, 4, 5, 6, 8 and 9 only, as
+  requirements. Rows 7, 10, 11, 12 and 13 stay proposed. The marks take effect
+  when the operator ratifies the PR head and it merges.
 - **Date**: 2026-12-28 (issue #1)
 - **Decision record**: [DR-0001](decision-records/0001-target-spec.md)
 - **PDK**: sky130A, open_pdks `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7`,
@@ -29,15 +31,15 @@ Fallback and stretch are not graded unless a later record selects them.
 
 | # | Parameter | Target | Fallback | Stretch | Source and basis | Test condition and pass criterion | Corners |
 |---|---|---|---|---|---|---|---|
-| 1 | Resolution (bit) | 10 | 8 | 12, not sized | R, G. [A] | All 1024 codes, rising output from code 0 to 1023 (DNL > −1 LSB) | architecture; checked wherever row 4 is |
-| 2 | Update rate (MS/s) | 100 | 50 | 200, not sized | R, G. [A] | Digital timing closes at a 10 ns period with I/O delays set; analog output meets row 5 at this rate | digital library corners (section 3); PVT for analog |
-| 3 | Segmentation (bit) | 6 unary + 4 binary | 4 + 4 (8-bit) | none | R, G §3. [A]/[C] | 63 elements of 16 units and binary 1, 2, 4, 8 units; 1023 units in total | n/a |
-| 4 | INL and DNL (LSB, max absolute) | ≤ 0.5 in ≥ 99.7 % of samples | ≤ 1 | ≤ 0.25, not sized | R, G §4. [A] | Section 6 | PVT, mismatch, gradient |
-| 5 | SFDR (dBc) | ≥ 60 | ≥ 50 | ≥ 70, not sized | R, G. [A] | Section 7 | PVT, mismatch |
-| 6 | Full-scale current per output (mA) | 2.000 nominal; 1.8 to 2.2 | — | — | R. Nominal and budget: section 8. [A]/[C] | Code 1023 (positive output), code 0 (negative output), 50 Ω to the rail, untrimmed, both extremes of every section 8 term | PVT, external resistor extremes |
+| 1 **RATIFIED** | Resolution (bit) | 10 | 8 | 12, not sized | R, G. [A] | All 1024 codes, rising output from code 0 to 1023 (DNL > −1 LSB) | architecture; checked wherever row 4 is |
+| 2 **RATIFIED** | Update rate (MS/s) | 100 | 50 | 200, not sized | R, G. [A] | Digital timing closes at a 10 ns period with I/O delays set; analog output meets row 5 at this rate | digital library corners (section 3); PVT for analog |
+| 3 **RATIFIED** | Segmentation (bit) | 6 unary + 4 binary | 4 + 4 (8-bit) | none | R, G §3. [A]/[C] | 63 elements of 16 units and binary 1, 2, 4, 8 units; 1023 units in total | n/a |
+| 4 **RATIFIED** | INL and DNL (LSB, max absolute) | ≤ 0.5 in ≥ 99.7 % of samples | ≤ 1 | ≤ 0.25, not sized | R, G §4. [A] | Section 6 | PVT, mismatch, gradient |
+| 5 **RATIFIED** | SFDR (dBc) | ≥ 60 | ≥ 50 | ≥ 70, not sized | R, G. [A] | Section 7 | PVT, mismatch |
+| 6 **RATIFIED** | Full-scale current per output (mA) | 2.000 nominal; 1.8 to 2.2 | — | — | R. Nominal and budget: section 8. [A]/[C] | Code 1023 (positive output), code 0 (negative output), 50 Ω to the rail, untrimmed, both extremes of every section 8 term | PVT, external resistor extremes |
 | 7 | Supply (V) and temperature (°C) | 1.62 / 1.80 / 1.98; −40 to 125 | — | — | R. Device choice: section 4. [A] | All rows hold over the range. Every device stays inside its documented voltage limit (section 4, open item) | PVT |
-| 8 | Output compliance (V below the load rail) | 0 to 0.15 | — | — | R (OPEN), G value. Re-derived in section 5. [A]/[C] | Every stack device stays saturated with the output 0.15 V below the rail, at 1.62 V | PVT |
-| 9 | DC output impedance of one unit cell (MΩ) | ≥ 12.8 | ≥ 4.04 (50 dBc) | ≥ 40.4 (70 dBc) | R, G §5. [C] | Small-signal resistance at the output node of one selected cell, output 0 to 0.15 V below the rail | PVT |
+| 8 **RATIFIED** | Output compliance (V below the load rail) | 0 to 0.15 | — | — | R (OPEN), G value. Re-derived in section 5. [A]/[C] | Every stack device stays saturated with the output 0.15 V below the rail, at 1.62 V | PVT |
+| 9 **RATIFIED** | DC output impedance of one unit cell (MΩ) | ≥ 12.8 | ≥ 4.04 (50 dBc) | ≥ 40.4 (70 dBc) | R, G §5. [C] | Small-signal resistance at the output node of one selected cell, output 0 to 0.15 V below the rail | PVT |
 | 10 | Unit-cell current mismatch, source device alone (% 1σ) | ≤ 0.50 | 8-bit: not derived | 12-bit: not derived | R, G §4. [A] | Seeded Monte Carlo of the source device at the unit current, ≥ 500 draws, threshold mismatch only | worst gm/Id corner, at least ff and ss at −40 °C; `_mm` sections |
 | 11 | Gate area of the source device (µm²) | **OPEN**; first estimate ≥ 40.6 | — | — | R (OPEN). [C] from [S]; section 9 | W × L such that row 10 holds at the drawn W and L | worst gm/Id corner |
 | 12 | Power at full scale, 100 MS/s (mW) | **OPEN**; analog output alone is ≤ 4.36 | OPEN | OPEN | R (OPEN). [C]; section 10 | Section 10 | PVT; maximum is graded |
@@ -282,7 +284,7 @@ value is issue #7, from a placed layout (issues #3, #4 and #6).
 
 | Rows | State | What is missing |
 |---|---|---|
-| 1, 2, 3, 4, 5, 6, 8, 9 | ready to ratify **as requirements** | evidence that they are met. None exists |
+| 1, 2, 3, 4, 5, 6, 8, 9 | marked RATIFIED **as requirements** | evidence that they are met. None exists |
 | 7 | open | the 1.95 V device limit at 1.98 V (section 4.4), issue #3 |
 | 10 | open | yield run under the section 6 gradient rule (#6) and total cell spread (#3) |
 | 11 | open | issue #3 |
