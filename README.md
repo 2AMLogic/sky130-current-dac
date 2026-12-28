@@ -66,6 +66,10 @@ using sky130, not just this repo.
 
 ## Target specification (DRAFT — engineering to ratify, see issue #1)
 
+The testable version of this table, with its evidence and open items, is
+[`spec/target-spec.md`](spec/target-spec.md). Where they differ, the spec file
+governs once ratified.
+
 | Parameter | Target | Stretch | Source |
 |---|---|---|---|
 | Resolution | 10 bits | 12 bits | [`gf180-current-dac` proposed spec](https://github.com/2AMLogic/gf180-current-dac/blob/3a59d8d4296b3a35c6d0385a7bd5208b2ed54f0f/spec/target-spec.md) (fallback 8 bits) |
