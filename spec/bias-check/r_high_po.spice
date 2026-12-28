@@ -1,0 +1,11 @@
+* res_high_po over process and temperature (circuit body for r_high_po.request.json).
+* x1: the on-chip bias resistor candidate. x2..x6: the five divider units,
+* driven at 1.224 V, the top of the VREF window.
+i1 0 a dc 19.47u
+x1 a 0 0 sky130_fd_pr__res_high_po w=1 l=150.604
+vref ref 0 dc 1.224
+x2 ref n4 0 sky130_fd_pr__res_high_po w=1 l=368.258
+x3 n4 n3 0 sky130_fd_pr__res_high_po w=1 l=368.258
+x4 n3 n2 0 sky130_fd_pr__res_high_po w=1 l=368.258
+x5 n2 n1 0 sky130_fd_pr__res_high_po w=1 l=368.258
+x6 n1 0 0 sky130_fd_pr__res_high_po w=1 l=368.258

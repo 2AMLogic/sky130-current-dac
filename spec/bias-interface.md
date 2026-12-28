@@ -8,7 +8,9 @@
   this block or either sibling.
 - **Reproduce**: `python3 spec/bias_budget.py`;
   `python3 spec/bias_budget.py --check` confirms the numbers table in section 6
-  matches the script.
+  matches the script, and that the script's resistor extremes and divider load
+  match the committed ngspice corners in
+  [`bias-check/r_high_po.report.json`](bias-check/r_high_po.report.json).
 
 Pins read: [`sky130-bandgap@86af3fd`][bg], [`sky130-opamp@29f45cb`][oa],
 [`gf180-current-dac@3a59d8d`][gf]. All three were the tips of `main` on the date
@@ -38,24 +40,41 @@ found there is **unknown**.
 | ID | Item | This chain needs | The sibling publishes | Verdict |
 |---|---|---|---|---|
 | B1 | Bandgap output, target | about 1.2 V | **Target** 1.20 V ± 2 % untrimmed ([README][bg]) | fits (as a target only) |
-| B2 | Bandgap output, post-layout | 1.176 to 1.224 V | **Post-layout** 1.002 to 1.007 V at 27 °C; 0.921 to 1.057 V over −40 to 125 °C ([record][bgpex]) | conflicts |
+| B2 | Bandgap output, post-layout | 1.176 to 1.224 V | **Post-layout** 1.227 to 1.229 V at 27 °C; 1.207 to 1.233 V over −40 to 125 °C, 15 process and supply corners at 3.3 V ([record][bgpex], which supersedes the 1.00 V figures the sibling README still quotes) | conflicts (top is 9 mV high) |
 | B3 | Bandgap 3σ accuracy | the target window | **Schematic** mismatch MC: mean ± 3σ spans 1.164 to 1.238 V ([record][bgmc]) | conflicts |
-| B4 | Bandgap temperature coefficient | inside the ± 2 % term | **Schematic** 142 to 159 ppm/°C and **post-layout** 651 to 797 ppm/°C, target < 50 ([README][bg]) | conflicts |
+| B4 | Bandgap temperature coefficient | inside the ± 2 % term | **Schematic** 142 to 159 ppm/°C ([README][bg]) and **post-layout** 105 to 125 ppm/°C ([record][bgpex]), target < 50 | conflicts |
 | B5 | Bandgap supply | 1.8 V ± 10 % | **Target** 3.3 V ± 10 %; 1.8 V variant not implemented ([README][bg], [report][bgrep] row 5d) | conflicts |
-| B6 | Bandgap load | 2.0 µA DC (the divider) | No output-load row in the ratified table ([README][bg]) | unknown |
+| B6 | Bandgap load | up to 2.49 µA DC over corners (the divider; 2.0 µA nominal). Require 2.6 µA | No output-load row in the ratified table ([README][bg]) | unknown |
 | B7 | Bandgap stability with that load | stable | not found | unknown |
 | B8 | Bandgap current draw | a power budget this repo does not have | **Target** Iq < 50 µA ([README][bg]) | unknown |
 | A1 | Op-amp supply and temperature | 1.62 to 1.98 V, −40 to 125 °C | **Target** 1.8 V ± 10 %, −40 to 125 °C ([spec][oaspec] §1) | fits |
 | A2 | Op-amp input range, undivided | 1.176 to 1.224 V | **Schematic** common-mode window over 45 points: 0.7408 to 1.0853 V ([spec][oaspec], input common-mode row) | conflicts |
 | A3 | Op-amp input range, divided by 4/5 | 0.941 to 0.979 V | same window; also inside the 0.888 to 1.024 V **target** | fits |
 | A4 | Op-amp offset | bounded over supply and temperature | **Schematic** \|mean\| + 3σ 26.59 mV, at 27 °C and 1.8 V only, on the earlier DR-007 widths ([record][oamc]) | unknown |
-| A5 | Op-amp output range | the gate voltage of the pass device | No bias schematic, so the needed voltage is not known | unknown |
+| A5 | Op-amp output range | the gate voltage of the pass device; no bias schematic, so not known | **Schematic** unity-buffer swing 0.254 to 1.203 V at SS, −40 °C, 1.62 V into 2 pF ([spec][oaspec], output swing row) | unknown |
 | A6 | Op-amp bias current | a source for `ibias` | **Takes an external 5 µA**; it does not make its own ([DR-002][oadr2]) | conflicts |
-| A7 | Op-amp stability | stable into a bias line of order 0.5 nF (estimate) | **Schematic** phase margin ≥ 60° stated only into 2 pF ([spec][oaspec]) | unknown |
+| A7 | Op-amp stability | stable in the loop of section 3: output loaded by the pass-device gate, sense node loaded by a pad | **Schematic** phase margin ≥ 60° stated only into 2 pF ([spec][oaspec]) | unknown |
 | A8 | Op-amp PSRR and noise in this loop | no requirement set | benched in unity gain only ([spec][oaspec]) | unknown |
 
-The 0.5 nF in A7 is about 1033 gates of about 54 µm² (the gf180 cell area) at
-about 8 fF/µm². It is an order of magnitude, not an extraction.
+**What the amplifier drives.** The amplifier output drives only the gate of an
+NMOS pass device (plus any compensation). The pass device's source is the sense
+node, on top of `R_set`, and that node is the feedback to the amplifier. Its
+drain current goes through a PMOS mirror into a diode-connected NMOS, whose gate
+is the array bias line. So:
+
+- **Direct output load**: the pass-device gate. Unsized, so unknown.
+- **In the loop**: the sense node, with pad and board capacitance. Unknown.
+- **Outside the loop**: the array bias line, of order 0.5 nF (about 1033 gates
+  of about 54 µm², the gf180 cell area, at about 8 fF/µm²; an order of
+  magnitude, not an extraction). The PMOS mirror separates it from the
+  amplifier. It sets how fast the bias line settles, not what the amplifier
+  drives.
+
+**Output range (A5).** An NMOS pass gate sits at the sense voltage plus its Vgs.
+From 0.96 V, the published 1.203 V upper edge leaves about 0.24 V for Vgs at
+that corner. This may become a conflict once the device is sized. The sibling's
+own diagnostic attributes the unity-buffer edges partly to the input stage, so
+the figure is not a pure output-stage limit.
 
 ### Needs filed on the siblings
 
@@ -63,9 +82,9 @@ about 8 fF/µm². It is an order of magnitude, not an extraction.
 |---|---|
 | B5: run from 1.8 V, or record that it will not | [sky130-bandgap#1000](https://github.com/2AMLogic/sky130-bandgap/issues/1000) |
 | B6: state the DC load `vref` may drive | [sky130-bandgap#1001](https://github.com/2AMLogic/sky130-bandgap/issues/1001) |
-| B2: post-layout output outside its target | [sky130-bandgap#1002](https://github.com/2AMLogic/sky130-bandgap/issues/1002) |
+| B2: publish the current post-layout output | [sky130-bandgap#1002](https://github.com/2AMLogic/sky130-bandgap/issues/1002) |
 | B3: 3σ accuracy (already tracked) | [sky130-bandgap#956](https://github.com/2AMLogic/sky130-bandgap/issues/956) |
-| A7: capacitive load range | [sky130-opamp#613](https://github.com/2AMLogic/sky130-opamp/issues/613) |
+| A7: capacitive load range (filed for a direct 0.5 nF load, which the topology above does not impose) | [sky130-opamp#613](https://github.com/2AMLogic/sky130-opamp/issues/613) |
 | A4: offset over temperature and supply | [sky130-opamp#614](https://github.com/2AMLogic/sky130-opamp/issues/614) |
 
 A6 is not filed: an external `ibias` is the amplifier's interface, and this
@@ -81,9 +100,11 @@ tapped after four, between the reference and ground.
 - **Margin to the measured window**: 200 mV below, 106 mV above. The window is a
   CMRR-degradation criterion (≥ 40 dB) on a schematic netlist, not a
   saturation proof.
-- **With the post-layout bandgap** the set voltage would be 0.737 to 0.846 V,
-  whose low end is 4 mV under the 0.7408 V edge.
-- **Load on the reference**: 2.0 µA at 1.2 V. Not known to be allowed (B6).
+- **With the post-layout bandgap** the set voltage would be 0.966 to 0.986 V,
+  inside both the measured and the target windows.
+- **Load on the reference**: 2.0 µA nominal; 1.60 to 2.49 µA over the VREF
+  window and the PDK corners `ss_ll` to `ff_hh`, −40 to 125 °C. The requirement
+  on the source is 2.6 µA. Not known to be allowed (B6).
 - **Added error**: ratio mismatch 0.073 % (3σ, from the PDK poly mismatch
   coefficients, equal units). Sheet and temperature terms cancel in the ratio.
   Gradient across the divider is not modelled.
@@ -107,20 +128,23 @@ On-chip `res_high_po`, W = 1 µm, L = 150.6 µm, from
 | Effect | Resistance change | Model source |
 |---|---|---|
 | `ll` / `hh` corners, 27 °C | −14.76 % / +13.84 % | `parameters_res_{low,high}.spice`: sheet 277 / 325 / 370 Ω/sq, head factor 0.875 / 1.0 / 1.125 |
+| `ss` / `ff` transistor corner (poly width) | about −1.1 % / +1.1 % on top of `ll` / `hh` | `parameters_fet_{ss,ff}.spice`: `sw_polycd` ±5.5e-9 |
 | `tt`, −40 / 125 °C (from 27 °C) | −2.83 % / +6.11 % | `models_resistors.spice`: body `tc1` 0.514e-3, `tc2` 0.122e-5, `tnom` 30; head has none |
-| Corners and temperature together | −17.17 % / +20.79 % | both |
+| `ss_ll` to `ff_hh`, −40 to 125 °C | −18.07 % / +22.14 % (40.39 to 60.21 kΩ) | all of the above |
 
-The `tt` temperature figures were checked against ngspice-47 with
-[`bias-check/r_high_po.cir`](bias-check/r_high_po.cir): 47 903, 49 300 and
-52 312 Ω at −40, 27 and 125 °C. The older `libs.tech/ngspice/r+c/` corner files
-give ± 12.5 % on the same resistor, which does not change the answer.
+These figures, and the divider load, were checked against ngspice-47 over `tt`,
+`ll`, `hh`, `ss_ll` and `ff_hh` at −40, 27 and 125 °C
+([request](bias-check/r_high_po.request.json),
+[report](bias-check/r_high_po.report.json)). The older `libs.tech/ngspice/r+c/`
+corner files give ± 12.5 % on the same resistor, which does not change the
+answer.
 `res_xhigh_po` is worse: its body coefficient is −2.47e-3 /K.
 
 External part, as the gf180 sibling requires: ± 0.5 % initial and ≤ 25 ppm/K,
 which is −0.74 % / +0.75 % in resistance.
 
-**Off chip.** With the on-chip resistor the budget below gives 1.528 to
-2.582 mA, far outside ± 10 %. A trim could recover it, but no trim circuit or
+**Off chip.** With the on-chip resistor the budget below gives 1.511 to
+2.611 mA, far outside ± 10 %. A trim could recover it, but no trim circuit or
 test flow exists. The cost is that the sense node is on a pad, so pad and board
 leakage add directly to `I_ref`.
 
@@ -145,14 +169,16 @@ several terms are systematic or unbounded.
 |---|---|---|
 | Bandgap **target** ± 2 % | 1.834 to 2.157 mA | inside, on unshown terms |
 | Bandgap **schematic** MC 3σ | 1.815 to 2.181 mA | inside, on unshown terms |
-| Bandgap **post-layout**, resistor re-chosen for 1.0045 V | 1.708 to 2.243 mA | outside |
-| Bandgap **post-layout**, 49.3 kΩ | 1.423 to 1.871 mA | outside |
-| Bandgap target, on-chip resistor | 1.528 to 2.582 mA | outside |
+| Bandgap **post-layout**, resistor re-chosen for 1.228 V | 1.848 to 2.131 mA | inside, on unshown terms |
+| Bandgap **post-layout**, 49.3 kΩ | 1.884 to 2.171 mA | inside, on unshown terms |
+| Bandgap target, on-chip resistor | 1.511 to 2.611 mA | outside |
 
-**Verdict: ± 10 % is not shown.** With the bandgap as measured post-layout it is
-not met. With a reference that meets ± 2 % the arithmetic closes with
-34 µA to spare at the low end, but the offset, leakage and mirror terms are not
-demonstrated.
+**Verdict: ± 10 % is not shown.** With a reference that meets ± 2 % the
+arithmetic closes with 34 µA to spare at the low end. The post-layout bandgap
+figures also land inside (29 µA to spare at the top), although their upper end
+is above the ± 2 % window. Those figures cover process and supply corners and
+temperature, not mismatch. In every case the offset, leakage and mirror terms
+are not demonstrated.
 
 ## 6. Computed numbers
 
@@ -160,10 +186,11 @@ demonstrated.
 |---|---|
 | V_set nominal | 0.960 V |
 | V_set over bandgap target | 0.941 to 0.979 V |
-| V_set over post-layout | 0.737 to 0.846 V |
+| V_set over post-layout | 0.966 to 0.986 V |
 | margin to measured ICMR, low | 200 mV |
 | margin to measured ICMR, high | 106 mV |
-| divider load on reference | 2.0 uA |
+| divider load on reference, nominal | 2.0 uA |
+| divider load over VREF window and corners | 1.60 to 2.49 uA |
 | divider unit length | 368 um |
 | divider ratio 3-sigma | 0.073 % |
 | offset on V_set | 2.77 % |
@@ -174,24 +201,26 @@ demonstrated.
 | on-chip length at W = 1 um | 150.6 um |
 | on-chip corners at 27 C | -14.76 % / +13.84 % |
 | on-chip tt at -40 / 125 C | -2.83 % / +6.11 % |
-| on-chip total spread | -17.17 % / +20.79 % |
+| on-chip total spread | -18.07 % / +22.14 % |
 | full scale, bandgap target | 1.834 to 2.157 mA (inside) |
 | full scale, bandgap schematic 3-sigma | 1.815 to 2.181 mA (inside) |
-| full scale, bandgap post-layout, resistor retuned | 1.708 to 2.243 mA (outside) |
-| full scale, bandgap post-layout, resistor as chosen | 1.423 to 1.871 mA (outside) |
-| full scale, bandgap target, on-chip resistor | 1.528 to 2.582 mA (outside) |
+| full scale, bandgap post-layout, resistor retuned | 1.848 to 2.131 mA (inside) |
+| full scale, bandgap post-layout, resistor as chosen | 1.884 to 2.171 mA (inside) |
+| full scale, bandgap target, on-chip resistor | 1.511 to 2.611 mA (outside) |
 
 ## 7. Open for the bias schematic
 
 - A source for the op-amp's 5 µA `ibias`.
 - Headroom: at 1.62 V, a 0.96 V sense node leaves 0.66 V for the pass device
   and the PMOS mirror above it.
-- Loop stability into the cell bias line (A7).
+- Loop stability with the pass gate and the sense-node pad capacitance (A7),
+  and settling of the cell bias line outside the loop.
+- Pass-device Vgs against the amplifier's output swing (A5).
 - Operation and offset over the whole PVT grid (A4).
 
 [bg]: https://github.com/2AMLogic/sky130-bandgap/blob/86af3fd3258612497cf6efeda30b91d5470cc062/README.md
 [bgrep]: https://github.com/2AMLogic/sky130-bandgap/blob/86af3fd3258612497cf6efeda30b91d5470cc062/design/block-characterization-report.md
-[bgpex]: https://github.com/2AMLogic/sky130-bandgap/blob/86af3fd3258612497cf6efeda30b91d5470cc062/sim/output-voltage-tc-post-layout/records/20261124-181216-d436ab4c.md
+[bgpex]: https://github.com/2AMLogic/sky130-bandgap/blob/86af3fd3258612497cf6efeda30b91d5470cc062/sim/output-voltage-tc-post-layout/records/20261227-191637-333be490.md
 [bgmc]: https://github.com/2AMLogic/sky130-bandgap/blob/86af3fd3258612497cf6efeda30b91d5470cc062/sim/monte-carlo-untrimmed/records/20261219-163028-d45bfd82-dr005-qualification.md
 [oa]: https://github.com/2AMLogic/sky130-opamp/tree/29f45cb18d762f447667613f4071e363fcca6bef
 [oaspec]: https://github.com/2AMLogic/sky130-opamp/blob/29f45cb18d762f447667613f4071e363fcca6bef/spec/target-spec.md
