@@ -47,12 +47,18 @@
     "                         (klayout-tools' own pyproject.toml pins a",
     "                         floor of its own; recorded here so a drift",
     "                         in *this* repo's pin is visible next to",
-    "                         klt's)."
+    "                         klt's).",
+    "",
+    "2026-12-28, issue #6: pin moved from 06e558f to a14b44f, the build layout/verify.py was actually run with (not a claim that 06e558f fails). `extract` and `lvs` added to the required commands. klayout_package_pin is the pip `klayout` that layout/gen_array.py writes the committed GDS with, for byte-exact --check. The PDK decks ran on the host KLayout application 0.30.12, not the 0.30.14 this klt build was tested against."
   ],
-  "klt_install": "git+https://github.com/2AMLogic/klayout-tools@06e558f074904665748c3c4c62f544a0a5dba083",
+  "klt_install": "git+https://github.com/2AMLogic/klayout-tools@a14b44f112950352b0c3ee8b27615917e21b952c",
   "klt_required_commands": [
-    "drc"
+    "drc",
+    "extract",
+    "lvs",
+    "version"
   ],
-  "klt_last_verified_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
-  "klayout_package_min": "klayout>=0.30"
+  "klt_last_verified_commit": "a14b44f112950352b0c3ee8b27615917e21b952c",
+  "klayout_package_min": "klayout>=0.30",
+  "klayout_package_pin": "0.30.14"
 }

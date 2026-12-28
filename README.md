@@ -38,7 +38,8 @@ Design stage: spec
 taped out, and nothing has been measured.
 
 **What does not exist yet:** no schematic, no RTL, no testbench, no simulation,
-no layout. `sim/harness/` is generic code that has not run this PDK's models yet
+no block layout. `layout/` holds only a small placeholder array piece used to
+try the tools; it is not the array and says nothing about linearity. `sim/harness/` is generic code that has not run this PDK's models yet
 (issue #2). `flow/request-par.json` is a starter request; the netlist it names
 does not exist.
 
