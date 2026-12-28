@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "repo": "2AMLogic/sky130-current-dac",
+  "edges": [
+    {
+      "name": "sky130-opamp",
+      "repo": "2AMLogic/sky130-opamp",
+      "kind": "consumes",
+      "commit": "29f45cb18d762f447667613f4071e363fcca6bef",
+      "ref": "main",
+      "pinned_on": "2026-12-28",
+      "decision": "spec/decision-records/0002-bias-chain.md"
+    }
+  ],
+  "stamped": []
+}

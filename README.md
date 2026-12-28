@@ -44,10 +44,13 @@ does not exist.
 
 **Not being built yet, and what it waits on:**
 
-- **The reference voltage and the bias amplifier.** They come from
-  [`sky130-bandgap`](https://github.com/2AMLogic/sky130-bandgap) and [`sky130-opamp`](https://github.com/2AMLogic/sky130-opamp),
-  if their published limits fit (issue #5). This repo does not design a second
-  one of either.
+- **The reference voltage and the bias amplifier.** The proposed
+  [DR-0002](spec/decision-records/0002-bias-chain.md) adopts
+  [`sky130-opamp`](https://github.com/2AMLogic/sky130-opamp) for the loop and
+  declines [`sky130-bandgap`](https://github.com/2AMLogic/sky130-bandgap) at
+  its current state, taking `VREF` as an input. This repo does not design a
+  second one of either. Full scale within ± 10 % is
+  [not shown](spec/bias-interface.md).
 - **The full array.** It waits for a unit cell sized on sky130 data (issue #3).
 - **Any linearity or spectrum claim.** The sibling has none from simulation
   yet; its numbers come from a sizing model.
