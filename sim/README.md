@@ -35,6 +35,13 @@ exactly zero and replays the first mismatch seed. Without the batch backend,
 `--jobs N` runs seed pairs concurrently on a host that permits local
 simulations; keep it at 2 or lower on a shared host.
 
+## Unit cell
+
+[`unit-cell/RECORD.md`](unit-cell/RECORD.md) holds the sizing of the current
+cell (issue #3): gm/Id, headroom, output resistance, capacitance and mismatch.
+`gen.py` composes the decks, `run.py` submits them and `analyze.py` builds the
+record's tables from the committed logs.
+
 ## Batch fleet
 
 With `KLT_SIM_BACKEND=batch`, every grid of more than one point (the PVT

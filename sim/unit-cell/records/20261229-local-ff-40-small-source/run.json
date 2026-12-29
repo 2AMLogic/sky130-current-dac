@@ -1,0 +1,5 @@
+{
+ "phase": "local single-corner probe",
+ "note": "one operating point (ff_mm, -40 C, 1.62 V, 1.7595 uA, seed 1), ngspice-47 on the worker, source 3.4 x 13.6 um; deck.spice is the deck with the PDK root put back to $PDK_ROOT; no plain-section control",
+ "pdk_version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+}
