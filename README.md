@@ -39,10 +39,12 @@ ported, and it has been synthesized, routed and checked on sky130 under
 provisional pin order and boundary timing ([`flow/README.md`](flow/README.md)).
 Nothing has been taped out or measured.
 
-**What does not exist yet:** no analog schematic, testbench, simulation or
-block layout. `layout/` holds only a small placeholder array piece used to try
-the tools; it is not the array and says nothing about linearity. `sim/harness/`
-is generic code that has not run this PDK's models yet (issue #2).
+**Analog bring-up.** The harness runs a cascoded-source smoke bench across
+sky130 process, temperature and supply corners. A separate seeded NFET
+experiment measures how instance multiplicity affects current mismatch.
+Unit-cell sizing and block layout are still pending. `layout/` holds a small
+placeholder array piece used to try the tools. [Simulation records and
+reproduction commands](sim/README.md)
 
 **Not being built yet, and what it waits on:**
 

@@ -1,0 +1,11 @@
+{
+  "name": "Cascoded current source smoke test",
+  "claim": "The pinned sky130 models conduct drain current in a two-NFET cascode at the requested bias.",
+  "netlist": "cascode.spice",
+  "corners": ["mos"],
+  "temperatures_c": [-40, 27, 125],
+  "nominal_supply_v": 1.8,
+  "supply_tolerance": 0.1,
+  "measure": {"id_a": "-i(vdd)"},
+  "checks": {"id_a": {"min": 1e-9, "description": "Conducting branch (A)"}}
+}

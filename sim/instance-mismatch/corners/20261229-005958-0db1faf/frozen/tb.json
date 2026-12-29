@@ -1,0 +1,15 @@
+{
+  "name": "NFET instance mismatch probe",
+  "netlist": "instances.spice",
+  "temperatures_c": [27],
+  "nominal_supply_v": 1.0,
+  "supply_tolerance": 0,
+  "corners": ["tt"],
+  "measure": {
+    "single": "-i(vsingle)",
+    "separate": "-i(vseparate)",
+    "m40": "-i(vm40)",
+    "mult40": "-i(vmult40)"
+  },
+  "evidence": {"record_kind": "characterization", "data_provenance": "Simulated DC drain currents in amperes"}
+}

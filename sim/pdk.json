@@ -1,0 +1,5 @@
+{
+  "name": "sky130",
+  "default_variant": "sky130A",
+  "model_lib": "libs.tech/combined/sky130.lib.spice"
+}

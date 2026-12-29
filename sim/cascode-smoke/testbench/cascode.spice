@@ -1,0 +1,6 @@
+* Two stacked NMOS devices with ideal gate biases. Dimensions are in um.
+Vdd out 0 {vdd_val}
+Vbias bias 0 0.9
+Vcas cas 0 1.45
+Xsink mid bias 0   0 sky130_fd_pr__nfet_01v8 w=2 l=2
+Xcas  out cas  mid 0 sky130_fd_pr__nfet_01v8 w=2 l=2
