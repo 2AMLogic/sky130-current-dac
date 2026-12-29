@@ -64,7 +64,7 @@ def main(argv: list[str]) -> None:
     (bundle / "run.json").write_text(json.dumps({
         "phase": phase, "args": argv[1:], "job_id": job.id,
         "engine_version": f"ngspice-{job.engine_version}",
-        "pdk_version": pdk.version, "git": git,
+        "pdk_version": pdk.version, "git": git, "params": gen.run_params(),
         "deck_sha256": {u: hashlib.sha256(t.encode()).hexdigest()
                         for u, t in sorted(decks.items())},
     }, indent=1) + "\n")

@@ -26,7 +26,7 @@ F_CAP = 45e6
 # tried, measured from the source device's rail.
 CANDIDATES = {
     "n18": {"model": "sky130_fd_pr__nfet_01v8", "pol": "n", "supply": 1.0,
-            "src": (3.4, 13.6), "cas": (2.0, 0.5), "sw": (1.0, 0.18),
+            "src": (3.8, 15.2), "cas": (2.0, 0.5), "sw": (1.0, 0.18),
             "vcas": (1.05, 1.10, 1.15, 1.20)},
     "p18": {"model": "sky130_fd_pr__pfet_01v8", "pol": "p", "supply": 1.0,
             "src": (3.0, 12.0), "cas": (4.0, 0.5), "sw": (2.0, 0.18),
@@ -37,9 +37,9 @@ CANDIDATES = {
 }
 CHOSEN_VCAS = 1.15  # n18, used by the mismatch decks
 MM_CELLS = 1000
-# Recommended n18 source. The 45-point decks use the smaller size in
-# CANDIDATES (same W/L), which the first mismatch run showed to be marginal.
-MM_SRC = (3.8, 15.2)
+# Source/drain diffusion length, um: the PDK Xschem symbols' single-finger
+# default. The model wrappers otherwise default AD, AS, PD and PS to zero.
+DIFF_UM = 0.29
 
 
 def _tag(value: float) -> str:
@@ -47,7 +47,11 @@ def _tag(value: float) -> str:
 
 
 def _mos(name, d, g, s, b, model, wl) -> str:
-    return f"X{name} {d} {g} {s} {b} {model} w={wl[0]} l={wl[1]}"
+    w, l = wl
+    area, perim, squares = w * DIFF_UM, 2 * (w + DIFF_UM), DIFF_UM / w
+    return (f"X{name} {d} {g} {s} {b} {model} w={w} l={l} "
+            f"ad={area:.6g} as={area:.6g} pd={perim:.6g} ps={perim:.6g} "
+            f"nrd={squares:.6g} nrs={squares:.6g}")
 
 
 def _op(name, model, q) -> str:
@@ -163,13 +167,13 @@ def pvt_deck(process: str, temp: int, supply: float) -> str:
 
 
 def mismatch_deck(section: str, temp: int, seed: int, ua: float,
-                  cells: int = MM_CELLS, src=MM_SRC) -> str:
+                  cells: int = MM_CELLS) -> str:
     """``cells`` whole cells and ``cells`` bare source devices, one instance each.
 
     Lowest supply, output at the compliance limit. A bare source's drain is
     held at the source Vds of the replica, so it shows the source's own spread.
     """
-    key, c = "n18", {**CANDIDATES["n18"], "src": src}
+    key, c = "n18", CANDIDATES["n18"]
     vdd, drop, tag = SUPPLIES[0], DROPS[-1], "m"
     body = [f".option seed={seed}", f"V{key} v{key} 0 DC {vdd}",
             *_replica(c, key, tag, ua, CHOSEN_VCAS, vdd),
@@ -186,6 +190,13 @@ def mismatch_deck(section: str, temp: int, seed: int, ua: float,
     _emit(control, "gmid_first", f"abs({_op('b0000', c['model'], 'gm')}/{_op('b0000', c['model'], 'id')})")
     return _deck(f"unit cell mismatch {section} {temp} C seed {seed} {ua} uA",
                  section, temp, body, control)
+
+
+def run_params() -> dict:
+    """What a record freezes so its tables can be labelled without this file."""
+    return {"candidates": {k: {d: list(c[d]) for d in ("src", "cas", "sw")}
+                           for k, c in CANDIDATES.items()},
+            "chosen_vcas": CHOSEN_VCAS, "mm_cells": MM_CELLS, "diff_um": DIFF_UM}
 
 
 def pvt_units() -> dict[str, str]:

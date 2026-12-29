@@ -58,8 +58,14 @@ def submit_decks(decks: dict[str, str], pdk: Pdk, directory: Path,
     """Submit composed decks (id -> text) as one job from ``directory``.
 
     The directory must exist; files the decks include must already be in it.
-    The job is refused unless it ran on the pinned PDK and a permitted ngspice.
+    Nothing is submitted unless the local PDK is the pinned one, and the job is
+    refused unless its worker had that PDK and a permitted ngspice.
     """
+    pins = toolchain.load_pins(SIM_DIR)
+    drifts = toolchain.check(pdk.version, "", "",
+                             {k: v for k, v in pins.items() if k == "pdk_version"})
+    if drifts:
+        raise BatchError(toolchain.format_drifts(drifts))
     entries = []
     for unit_id, text in decks.items():
         (directory / f"{unit_id}.spice").write_text(text)
@@ -85,7 +91,6 @@ def submit_decks(decks: dict[str, str], pdk: Pdk, directory: Path,
     version = env.get("engine_version")
     print(f"batch job {job}: {len(decks)} units, klt exit {proc.returncode}")
     # The local preflight only vouches for this host's ngspice.
-    pins = toolchain.load_pins(SIM_DIR)
     pins = {k: v for k, v in pins.items() if k == "ngspice_min_major"}
     drifts = toolchain.check("", f"ngspice-{version}", "", pins)
     if drifts:
