@@ -1,12 +1,12 @@
 """Run from sim/ with python3 -m unittest discover -s tests."""
 
-import itertools
 import io
+import itertools
 import json
+import unittest
 from contextlib import redirect_stderr
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 from unittest.mock import patch
 
 from harness import cli, corners, runner, testbench, toolchain

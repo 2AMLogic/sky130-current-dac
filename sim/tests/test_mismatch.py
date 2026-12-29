@@ -1,6 +1,8 @@
 import csv
 import io
+import math
 import shutil
+import statistics
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -13,6 +15,33 @@ from harness.runner import PointResult
 
 
 class InstanceMismatch(unittest.TestCase):
+    def test_recorded_instance_comparison(self):
+        """Recompute multiplicity and relative spread from the archived currents."""
+        experiment = Path(__file__).resolve().parents[1] / "instance-mismatch"
+        record_id = "20261229-005958-0db1faf"
+        with (experiment / "corners" / record_id / "currents.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual([(int(r["seed"]), r["corner"]) for r in rows],
+                         [(s, c) for s in range(1, 257) for c in ("tt_mm", "tt")])
+        mm = [r for r in rows if r["corner"] == "tt_mm"]
+        control = [r for r in rows if r["corner"] == "tt"]
+        single = [float(r["single"]) for r in mm]
+        mean_single = statistics.mean(single)
+        cv_single = statistics.stdev(single) / mean_single
+        self.assertGreater(cv_single, 0)
+        for name, current_factor, cv_factor in (
+            ("single", 1, 1), ("separate", 40, 1 / math.sqrt(40)),
+            ("m40", 40, 1), ("mult40", 1, 1 / math.sqrt(40)),
+        ):
+            with self.subTest(branch=name):
+                self.assertEqual(statistics.stdev(float(r[name]) for r in control), 0)
+                currents = [float(r[name]) for r in mm]
+                mean = statistics.mean(currents)
+                self.assertAlmostEqual(mean / mean_single, current_factor,
+                                       delta=0.01 * current_factor)
+                self.assertAlmostEqual(statistics.stdev(currents) / mean / cv_single,
+                                       cv_factor, delta=0.30 * cv_factor)
+
     def test_record_pairs_seeds_and_replays_first_draw(self):
         """Exercise record generation with a deterministic simulator stand-in."""
         def simulate(tb, pdk, point, workdir, **kwargs):

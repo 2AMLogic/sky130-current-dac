@@ -1,0 +1,50 @@
+* Fixed Vgs = Vds = 1 V for every NFET. W and L are in um.
+Vgate gate 0 {vdd_val}
+Vsingle single 0 {vdd_val}
+Vseparate separate 0 {vdd_val}
+Vm40 m40 0 {vdd_val}
+Vmult40 mult40 0 {vdd_val}
+Xsingle single gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+Xm40 m40 gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2 m=40
+Xmult40 mult40 gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2 mult=40
+* Each parallel instance receives its own threshold draw.
+X01 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X02 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X03 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X04 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X05 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X06 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X07 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X08 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X09 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X10 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X11 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X12 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X13 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X14 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X15 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X16 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X17 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X18 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X19 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X20 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X21 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X22 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X23 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X24 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X25 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X26 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X27 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X28 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X29 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X30 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X31 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X32 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X33 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X34 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X35 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X36 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X37 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X38 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X39 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
+X40 separate gate 0 0 sky130_fd_pr__nfet_01v8 w=2 l=2
