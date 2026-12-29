@@ -1,0 +1,502 @@
+OpenROAD 26Q3-1510-g6cb3f2b704 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef, created 14 layers, 25 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef, created 437 library cells
+[INFO ODB-0127] Reading DEF file: /home/ubuntu/GitHub/sky130-current-dac/.loom/worktrees/issue-7/flow/results/dac_digital.def
+[INFO ODB-0128] Design: dac_digital
+[INFO ODB-0130]     Created 80 pins.
+[INFO ODB-0131]     Created 679 components and 3191 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 2612 connections.
+[INFO ODB-0133]     Created 190 nets and 574 connections.
+[INFO ODB-0134] Finished DEF file: /home/ubuntu/GitHub/sky130-current-dac/.loom/worktrees/issue-7/flow/results/dac_digital.def
+===KLT_STA_PORT_CHECK_BEGIN===
+===KLT_STA_PORT_CHECK_END===
+===KLT_STA_SPEF_NET_CHECK_BEGIN===
+192 192
+190 190
+===KLT_STA_SPEF_NET_CHECK_END===
+===KLT_STA_SPEF_MISSING_NETS_BEGIN===
+===KLT_STA_SPEF_MISSING_NETS_END===
+===KLT_STA_SPEF_EXEMPT_NETS_BEGIN===
+2
+===KLT_STA_SPEF_EXEMPT_NETS_END===
+===KLT_STA_DELAY_PRE_BEGIN===
+Startpoint: din[9] (input port clocked by clk)
+Endpoint: _31_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   3.000000    3.000000 ^ input external delay
+   0.000000    3.000000 ^ din[9] (in)
+   0.000000    3.000000 ^ _31_/D (sky130_fd_sc_hd__dfxtp_1)
+               3.000000   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.486927    0.486927   clock network delay (propagated)
+   0.000000    0.486927   clock reconvergence pessimism
+               0.486927 ^ _31_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.074929    0.411997   library hold time
+               0.411997   data required time
+-----------------------------------------------------------------
+               0.411997   data required time
+              -3.000000   data arrival time
+-----------------------------------------------------------------
+               2.588003   slack (MET)
+
+
+Startpoint: din[8] (input port clocked by clk)
+Endpoint: _06_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   3.000000    3.000000 v input external delay
+   0.000000    3.000000 v din[8] (in)
+   0.312111    3.312111 v u_dec/_041_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.867584    4.179695 v u_dec/_129_/X (sky130_fd_sc_hd__or3_1)
+   0.407548    4.587242 v u_dec/_137_/X (sky130_fd_sc_hd__a31o_2)
+   0.000000    4.587242 v _06_/D (sky130_fd_sc_hd__dfxtp_1)
+               4.587242   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.486927   10.486927   clock network delay (propagated)
+   0.000000   10.486927   clock reconvergence pessimism
+              10.486927 ^ _06_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.256718   10.230210   library setup time
+              10.230210   data required time
+-----------------------------------------------------------------
+              10.230210   data required time
+              -4.587242   data arrival time
+-----------------------------------------------------------------
+               5.642968   slack (MET)
+
+
+===KLT_STA_DELAY_PRE_END===
+===KLT_STA_SPEF_READ_BEGIN===
+===KLT_STA_SPEF_READ_END===
+===KLT_STA_DELAY_POST_BEGIN===
+Startpoint: din[9] (input port clocked by clk)
+Endpoint: _31_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   3.000000    3.000000 ^ input external delay
+   0.000000    3.000000 ^ din[9] (in)
+   0.000000    3.000000 ^ _31_/D (sky130_fd_sc_hd__dfxtp_1)
+               3.000000   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.615575    0.615575   clock network delay (propagated)
+   0.000000    0.615575   clock reconvergence pessimism
+               0.615575 ^ _31_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.070472    0.545104   library hold time
+               0.545104   data required time
+-----------------------------------------------------------------
+               0.545104   data required time
+              -3.000000   data arrival time
+-----------------------------------------------------------------
+               2.454896   slack (MET)
+
+
+Startpoint: _65_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: b_q[2] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.609891    0.609891   clock network delay (propagated)
+   0.000000    0.609891 ^ _65_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.917321    1.527212 ^ _65_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.000000    1.527212 ^ b_q[2] (out)
+               1.527212   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (propagated)
+   0.000000   10.000000   clock reconvergence pessimism
+  -3.000000    7.000000   output external delay
+               7.000000   data required time
+-----------------------------------------------------------------
+               7.000000   data required time
+              -1.527212   data arrival time
+-----------------------------------------------------------------
+               5.472788   slack (MET)
+
+
+===KLT_STA_DELAY_POST_END===
+===KLT_STA_PARASITIC_ANNOTATION_BEGIN===
+Found 5 unannotated drivers.
+ clkload0/Y
+ clkload1/Y
+ clkload2/Y
+ clkload3/Y
+ clkload4/Y
+Found 0 partially unannotated drivers.
+===KLT_STA_PARASITIC_ANNOTATION_END===
+===KLT_STA_FLOATING_DRIVERS_BEGIN===
+[WARNING STA-0101] object 'NULL' not found.
+[WARNING STA-0361] net 'NULL' not found.
+KLT_FLOATING_DRIVER clkload0/Y
+[WARNING STA-0101] object 'NULL' not found.
+[WARNING STA-0361] net 'NULL' not found.
+KLT_FLOATING_DRIVER clkload1/Y
+[WARNING STA-0101] object 'NULL' not found.
+[WARNING STA-0361] net 'NULL' not found.
+KLT_FLOATING_DRIVER clkload2/Y
+[WARNING STA-0101] object 'NULL' not found.
+[WARNING STA-0361] net 'NULL' not found.
+KLT_FLOATING_DRIVER clkload3/Y
+[WARNING STA-0101] object 'NULL' not found.
+[WARNING STA-0361] net 'NULL' not found.
+KLT_FLOATING_DRIVER clkload4/Y
+===KLT_STA_FLOATING_DRIVERS_END===
+===KLT_STA_DRIVER_NETS_BEGIN===
+KLT_DRIVER_NET _00_/Q 1 t_q[0]
+KLT_DRIVER_NET _01_/Q 1 t_q[1]
+KLT_DRIVER_NET _02_/Q 1 t_q[2]
+KLT_DRIVER_NET _03_/Q 1 t_q[3]
+KLT_DRIVER_NET _04_/Q 1 t_q[4]
+KLT_DRIVER_NET _05_/Q 1 t_q[5]
+KLT_DRIVER_NET _06_/Q 1 t_q[6]
+KLT_DRIVER_NET _07_/Q 1 t_q[7]
+KLT_DRIVER_NET _08_/Q 1 t_q[8]
+KLT_DRIVER_NET _09_/Q 1 t_q[9]
+KLT_DRIVER_NET _10_/Q 1 t_q[10]
+KLT_DRIVER_NET _11_/Q 1 t_q[11]
+KLT_DRIVER_NET _12_/Q 1 t_q[12]
+KLT_DRIVER_NET _13_/Q 1 t_q[13]
+KLT_DRIVER_NET _14_/Q 1 t_q[14]
+KLT_DRIVER_NET _15_/Q 1 t_q[15]
+KLT_DRIVER_NET _16_/Q 1 t_q[16]
+KLT_DRIVER_NET _17_/Q 1 t_q[17]
+KLT_DRIVER_NET _18_/Q 1 t_q[18]
+KLT_DRIVER_NET _19_/Q 1 t_q[19]
+KLT_DRIVER_NET _20_/Q 1 t_q[20]
+KLT_DRIVER_NET _21_/Q 1 t_q[21]
+KLT_DRIVER_NET _22_/Q 1 t_q[22]
+KLT_DRIVER_NET _23_/Q 1 t_q[23]
+KLT_DRIVER_NET _24_/Q 1 t_q[24]
+KLT_DRIVER_NET _25_/Q 1 t_q[25]
+KLT_DRIVER_NET _26_/Q 1 t_q[26]
+KLT_DRIVER_NET _27_/Q 1 t_q[27]
+KLT_DRIVER_NET _28_/Q 1 t_q[28]
+KLT_DRIVER_NET _29_/Q 1 t_q[29]
+KLT_DRIVER_NET _30_/Q 1 t_q[30]
+KLT_DRIVER_NET _31_/Q 1 t_q[31]
+KLT_DRIVER_NET _32_/Q 1 t_q[32]
+KLT_DRIVER_NET _33_/Q 1 t_q[33]
+KLT_DRIVER_NET _34_/Q 1 t_q[34]
+KLT_DRIVER_NET _35_/Q 1 t_q[35]
+KLT_DRIVER_NET _36_/Q 1 t_q[36]
+KLT_DRIVER_NET _37_/Q 1 t_q[37]
+KLT_DRIVER_NET _38_/Q 1 t_q[38]
+KLT_DRIVER_NET _39_/Q 1 t_q[39]
+KLT_DRIVER_NET _40_/Q 1 t_q[40]
+KLT_DRIVER_NET _41_/Q 1 t_q[41]
+KLT_DRIVER_NET _42_/Q 1 t_q[42]
+KLT_DRIVER_NET _43_/Q 1 t_q[43]
+KLT_DRIVER_NET _44_/Q 1 t_q[44]
+KLT_DRIVER_NET _45_/Q 1 t_q[45]
+KLT_DRIVER_NET _46_/Q 1 t_q[46]
+KLT_DRIVER_NET _47_/Q 1 t_q[47]
+KLT_DRIVER_NET _48_/Q 1 t_q[48]
+KLT_DRIVER_NET _49_/Q 1 t_q[49]
+KLT_DRIVER_NET _50_/Q 1 t_q[50]
+KLT_DRIVER_NET _51_/Q 1 t_q[51]
+KLT_DRIVER_NET _52_/Q 1 t_q[52]
+KLT_DRIVER_NET _53_/Q 1 t_q[53]
+KLT_DRIVER_NET _54_/Q 1 t_q[54]
+KLT_DRIVER_NET _55_/Q 1 t_q[55]
+KLT_DRIVER_NET _56_/Q 1 t_q[56]
+KLT_DRIVER_NET _57_/Q 1 t_q[57]
+KLT_DRIVER_NET _58_/Q 1 t_q[58]
+KLT_DRIVER_NET _59_/Q 1 t_q[59]
+KLT_DRIVER_NET _60_/Q 1 t_q[60]
+KLT_DRIVER_NET _61_/Q 1 t_q[61]
+KLT_DRIVER_NET _62_/Q 1 t_q[62]
+KLT_DRIVER_NET _63_/Q 1 b_q[0]
+KLT_DRIVER_NET _64_/Q 1 b_q[1]
+KLT_DRIVER_NET _65_/Q 1 b_q[2]
+KLT_DRIVER_NET _66_/Q 1 b_q[3]
+KLT_DRIVER_NET clkbuf_0_clk/X 9 clknet_0_clk
+KLT_DRIVER_NET clkbuf_3_0__f_clk/X 10 clknet_3_0__leaf_clk
+KLT_DRIVER_NET clkbuf_3_1__f_clk/X 10 clknet_3_1__leaf_clk
+KLT_DRIVER_NET clkbuf_3_2__f_clk/X 10 clknet_3_2__leaf_clk
+KLT_DRIVER_NET clkbuf_3_3__f_clk/X 10 clknet_3_3__leaf_clk
+KLT_DRIVER_NET clkbuf_3_4__f_clk/X 10 clknet_3_4__leaf_clk
+KLT_DRIVER_NET clkbuf_3_5__f_clk/X 10 clknet_3_5__leaf_clk
+KLT_DRIVER_NET clkbuf_3_6__f_clk/X 10 clknet_3_6__leaf_clk
+KLT_DRIVER_NET clkbuf_3_7__f_clk/X 10 clknet_3_7__leaf_clk
+[WARNING STA-0101] object 'NULL' not found.
+[WARNING STA-0101] object 'NULL' not found.
+[WARNING STA-0101] object 'NULL' not found.
+[WARNING STA-0101] object 'NULL' not found.
+[WARNING STA-0101] object 'NULL' not found.
+KLT_DRIVER_NET u_dec/_041_/X 10 u_dec/_021_
+KLT_DRIVER_NET u_dec/_042_/X 10 u_dec/_022_
+KLT_DRIVER_NET u_dec/_043_/Y 3 u_dec/_023_
+KLT_DRIVER_NET u_dec/_045_/Y 2 t_d[47]
+KLT_DRIVER_NET u_dec/_046_/X 11 u_dec/_025_
+KLT_DRIVER_NET u_dec/_047_/Y 5 u_dec/_026_
+KLT_DRIVER_NET u_dec/_048_/Y 2 t_d[55]
+KLT_DRIVER_NET u_dec/_049_/X 11 u_dec/_027_
+KLT_DRIVER_NET u_dec/_050_/X 11 u_dec/_028_
+KLT_DRIVER_NET u_dec/_051_/Y 5 u_dec/_029_
+KLT_DRIVER_NET u_dec/_052_/Y 2 t_d[59]
+KLT_DRIVER_NET u_dec/_053_/X 11 u_dec/_030_
+KLT_DRIVER_NET u_dec/_054_/Y 5 u_dec/_031_
+KLT_DRIVER_NET u_dec/_055_/Y 2 t_d[61]
+KLT_DRIVER_NET u_dec/_057_/X 11 u_dec/_033_
+KLT_DRIVER_NET u_dec/_058_/Y 6 u_dec/_034_
+KLT_DRIVER_NET u_dec/_059_/Y 2 t_d[62]
+KLT_DRIVER_NET u_dec/_060_/Y 4 u_dec/_035_
+KLT_DRIVER_NET u_dec/_061_/Y 2 t_d[60]
+KLT_DRIVER_NET u_dec/_062_/Y 6 u_dec/_036_
+KLT_DRIVER_NET u_dec/_063_/Y 2 t_d[58]
+KLT_DRIVER_NET u_dec/_064_/Y 5 u_dec/_037_
+KLT_DRIVER_NET u_dec/_065_/Y 2 t_d[57]
+KLT_DRIVER_NET u_dec/_066_/Y 4 u_dec/_038_
+KLT_DRIVER_NET u_dec/_067_/Y 2 t_d[56]
+KLT_DRIVER_NET u_dec/_068_/Y 10 u_dec/_039_
+KLT_DRIVER_NET u_dec/_069_/Y 2 t_d[51]
+KLT_DRIVER_NET u_dec/_070_/Y 4 u_dec/_040_
+KLT_DRIVER_NET u_dec/_071_/Y 2 t_d[54]
+KLT_DRIVER_NET u_dec/_072_/Y 5 u_dec/_000_
+KLT_DRIVER_NET u_dec/_073_/Y 2 t_d[53]
+KLT_DRIVER_NET u_dec/_074_/Y 5 u_dec/_001_
+KLT_DRIVER_NET u_dec/_075_/Y 2 t_d[52]
+KLT_DRIVER_NET u_dec/_076_/Y 2 t_d[50]
+KLT_DRIVER_NET u_dec/_077_/Y 4 u_dec/_002_
+KLT_DRIVER_NET u_dec/_078_/Y 2 t_d[49]
+KLT_DRIVER_NET u_dec/_079_/Y 5 u_dec/_003_
+KLT_DRIVER_NET u_dec/_080_/Y 2 t_d[48]
+KLT_DRIVER_NET u_dec/_081_/Y 9 u_dec/_004_
+KLT_DRIVER_NET u_dec/_083_/Y 6 u_dec/_006_
+KLT_DRIVER_NET u_dec/_085_/Y 2 t_d[43]
+KLT_DRIVER_NET u_dec/_087_/Y 3 u_dec/_009_
+KLT_DRIVER_NET u_dec/_088_/Y 2 t_d[46]
+KLT_DRIVER_NET u_dec/_089_/Y 3 u_dec/_010_
+KLT_DRIVER_NET u_dec/_090_/Y 2 t_d[39]
+KLT_DRIVER_NET u_dec/_091_/Y 2 t_d[45]
+KLT_DRIVER_NET u_dec/_092_/Y 2 t_d[44]
+KLT_DRIVER_NET u_dec/_093_/Y 2 t_d[42]
+KLT_DRIVER_NET u_dec/_094_/Y 2 t_d[41]
+KLT_DRIVER_NET u_dec/_095_/Y 2 t_d[40]
+KLT_DRIVER_NET u_dec/_096_/Y 4 u_dec/_011_
+KLT_DRIVER_NET u_dec/_097_/Y 2 t_d[35]
+KLT_DRIVER_NET u_dec/_098_/Y 2 t_d[38]
+KLT_DRIVER_NET u_dec/_099_/Y 2 t_d[37]
+KLT_DRIVER_NET u_dec/_100_/Y 2 t_d[36]
+KLT_DRIVER_NET u_dec/_101_/Y 2 t_d[34]
+KLT_DRIVER_NET u_dec/_102_/Y 2 t_d[33]
+KLT_DRIVER_NET u_dec/_103_/Y 2 t_d[32]
+KLT_DRIVER_NET u_dec/_104_/Y 7 u_dec/_012_
+KLT_DRIVER_NET u_dec/_106_/Y 2 t_d[15]
+KLT_DRIVER_NET u_dec/_107_/Y 4 u_dec/_014_
+KLT_DRIVER_NET u_dec/_108_/Y 2 t_d[27]
+KLT_DRIVER_NET u_dec/_109_/Y 2 t_d[30]
+KLT_DRIVER_NET u_dec/_110_/Y 3 u_dec/_015_
+KLT_DRIVER_NET u_dec/_111_/Y 2 t_d[23]
+KLT_DRIVER_NET u_dec/_112_/Y 2 t_d[29]
+KLT_DRIVER_NET u_dec/_113_/Y 2 u_dec/_016_
+KLT_DRIVER_NET u_dec/_114_/Y 2 t_d[28]
+KLT_DRIVER_NET u_dec/_115_/Y 2 t_d[26]
+KLT_DRIVER_NET u_dec/_116_/Y 2 t_d[25]
+KLT_DRIVER_NET u_dec/_117_/Y 2 u_dec/_017_
+KLT_DRIVER_NET u_dec/_118_/Y 2 u_dec/_018_
+KLT_DRIVER_NET u_dec/_119_/Y 2 t_d[24]
+KLT_DRIVER_NET u_dec/_120_/Y 4 u_dec/_019_
+KLT_DRIVER_NET u_dec/_121_/Y 2 t_d[19]
+KLT_DRIVER_NET u_dec/_122_/Y 2 t_d[22]
+KLT_DRIVER_NET u_dec/_123_/Y 2 t_d[21]
+KLT_DRIVER_NET u_dec/_124_/Y 2 t_d[20]
+KLT_DRIVER_NET u_dec/_125_/Y 2 t_d[18]
+KLT_DRIVER_NET u_dec/_126_/Y 2 t_d[17]
+KLT_DRIVER_NET u_dec/_127_/Y 2 t_d[16]
+KLT_DRIVER_NET u_dec/_128_/Y 2 t_d[14]
+KLT_DRIVER_NET u_dec/_129_/X 3 t_d[7]
+KLT_DRIVER_NET u_dec/_130_/Y 2 t_d[13]
+KLT_DRIVER_NET u_dec/_131_/Y 2 t_d[12]
+KLT_DRIVER_NET u_dec/_132_/Y 2 t_d[11]
+KLT_DRIVER_NET u_dec/_133_/Y 2 t_d[10]
+KLT_DRIVER_NET u_dec/_134_/Y 2 t_d[9]
+KLT_DRIVER_NET u_dec/_135_/Y 2 t_d[8]
+KLT_DRIVER_NET u_dec/_136_/Y 2 t_d[3]
+KLT_DRIVER_NET u_dec/_137_/X 2 t_d[6]
+KLT_DRIVER_NET u_dec/_138_/Y 2 t_d[5]
+KLT_DRIVER_NET u_dec/_139_/Y 2 t_d[4]
+KLT_DRIVER_NET u_dec/_140_/Y 2 t_d[2]
+KLT_DRIVER_NET u_dec/_141_/Y 2 u_dec/_020_
+KLT_DRIVER_NET u_dec/_142_/Y 2 t_d[1]
+KLT_DRIVER_NET u_dec/_143_/Y 2 t_d[0]
+KLT_DRIVER_NET u_dec/place10/X 9 u_dec/net10
+KLT_DRIVER_NET u_dec/place11/X 11 u_dec/net11
+KLT_DRIVER_NET u_dec/place12/X 11 u_dec/net12
+KLT_DRIVER_NET u_dec/place7/X 11 u_dec/net7
+KLT_DRIVER_NET u_dec/place8/X 11 u_dec/net8
+KLT_DRIVER_NET u_dec/place9/X 11 u_dec/net9
+===KLT_STA_DRIVER_NETS_END===
+===KLT_STA_LOADLESS_INPUTS_BEGIN===
+===KLT_STA_LOADLESS_INPUTS_END===
+===KLT_STA_CLOCK_LATENCY_BEGIN===
+Clock clk
+rise -> rise
+    min     max
+0.000000 0.000000 source latency
+0.607375         network latency _00_/CLK
+        0.615594 network latency _03_/CLK
+---------------
+0.607375 0.615594 latency
+        0.008219 skew
+
+fall -> fall
+    min     max
+0.000000 0.000000 source latency
+0.625832         network latency _00_/CLK
+        0.631725 network latency _03_/CLK
+---------------
+0.625832 0.631725 latency
+        0.005893 skew
+
+
+===KLT_STA_CLOCK_LATENCY_END===
+===KLT_STA_CLOCK_SINK_COUNT_BEGIN===
+KLT_STA_CLOCK_SINK_COUNT 67
+===KLT_STA_CLOCK_SINK_COUNT_END===
+===KLT_STA_POWER_GROUPS_BEGIN===
+{
+  "Sequential": {
+    "internal": 2.83e-04,
+    "switching": 1.29e-04,
+    "leakage": 9.69e-07,
+    "total": 4.13e-04
+  },
+  "Combinational": {
+    "internal": 3.58e-05,
+    "switching": 7.09e-05,
+    "leakage": 2.56e-07,
+    "total": 1.07e-04
+  },
+  "Clock": {
+    "internal": 4.06e-05,
+    "switching": 5.55e-05,
+    "leakage": 8.26e-08,
+    "total": 9.62e-05
+  },
+  "Macro": {
+    "internal": 0.00e+00,
+    "switching": 0.00e+00,
+    "leakage": 0.00e+00,
+    "total": 0.00e+00
+  },
+  "Pad": {
+    "internal": 0.00e+00,
+    "switching": 0.00e+00,
+    "leakage": 0.00e+00,
+    "total": 0.00e+00
+  },
+  "Total": {
+    "internal": 3.59e-04,
+    "switching": 2.56e-04,
+    "leakage": 1.31e-06,
+    "total": 6.16e-04
+  }
+}
+===KLT_STA_POWER_GROUPS_END===
+===KLT_STA_SETUP_VIOLATIONS_BEGIN===
+No paths found.
+
+===KLT_STA_SETUP_VIOLATIONS_END===
+===KLT_STA_HOLD_VIOLATIONS_BEGIN===
+No paths found.
+
+===KLT_STA_HOLD_VIOLATIONS_END===
+===KLT_STA_WORST_PATHS_BEGIN===
+PATH	max	output setup	5.472788000560058e-9	_65_/Q	b_q[2]
+PATH	min	hold	2.454896064207901e-9	din[9]	_31_/D
+===KLT_STA_WORST_PATHS_END===
+===KLT_STA_REGISTER_NETS_BEGIN===
+NET	_65_/Q	b_q[2]
+NET	_31_/D	t_q[31]
+===KLT_STA_REGISTER_NETS_END===
+===KLT_STA_MAX_SLEW_BEGIN===
+KLT_ELECTRICAL_OK
+===KLT_STA_MAX_SLEW_END===
+===KLT_STA_MAX_SLEW_CENSUS_BEGIN===
+KLT_LIMIT_CENSUS population=659 limited=580 unlimited=79 skipped=0
+KLT_LIMIT_UNLIMITED VDD
+KLT_LIMIT_UNLIMITED VSS
+KLT_LIMIT_UNLIMITED b_q[3]
+KLT_LIMIT_UNLIMITED b_q[2]
+KLT_LIMIT_UNLIMITED b_q[1]
+KLT_LIMIT_CENSUS_OK
+===KLT_STA_MAX_SLEW_CENSUS_END===
+===KLT_STA_MAX_CAP_BEGIN===
+KLT_ELECTRICAL_OK
+===KLT_STA_MAX_CAP_END===
+===KLT_STA_MAX_CAP_CENSUS_BEGIN===
+KLT_LIMIT_CENSUS population=659 limited=185 unlimited=10 skipped=464
+KLT_LIMIT_UNLIMITED din[9]
+KLT_LIMIT_UNLIMITED din[8]
+KLT_LIMIT_UNLIMITED din[7]
+KLT_LIMIT_UNLIMITED din[6]
+KLT_LIMIT_UNLIMITED din[5]
+KLT_LIMIT_CENSUS_OK
+===KLT_STA_MAX_CAP_CENSUS_END===
+===KLT_STA_MIN_PULSE_BEGIN===
+KLT_ELECTRICAL_OK
+===KLT_STA_MIN_PULSE_END===
+===KLT_STA_MIN_PULSE_CENSUS_BEGIN===
+KLT_LIMIT_CENSUS population=144 limited=134 unlimited=10 skipped=0
+KLT_LIMIT_UNLIMITED clkload0/Y (low)
+KLT_LIMIT_UNLIMITED clkload0/Y (high)
+KLT_LIMIT_UNLIMITED clkload1/Y (low)
+KLT_LIMIT_UNLIMITED clkload1/Y (high)
+KLT_LIMIT_UNLIMITED clkload2/Y (low)
+KLT_LIMIT_CENSUS_OK
+===KLT_STA_MIN_PULSE_CENSUS_END===
+===KLT_STA_MIN_PERIOD_BEGIN===
+KLT_ELECTRICAL_OK
+===KLT_STA_MIN_PERIOD_END===
+===KLT_STA_MIN_PERIOD_CENSUS_BEGIN===
+KLT_LIMIT_CENSUS population=72 limited=0 unlimited=72 skipped=0
+KLT_LIMIT_UNLIMITED _00_/CLK
+KLT_LIMIT_UNLIMITED _01_/CLK
+KLT_LIMIT_UNLIMITED _02_/CLK
+KLT_LIMIT_UNLIMITED _03_/CLK
+KLT_LIMIT_UNLIMITED _04_/CLK
+KLT_LIMIT_CENSUS_OK
+===KLT_STA_MIN_PERIOD_CENSUS_END===
+===KLT_STA_CONSTRAINT_COMPLETENESS_BEGIN===
+CHECK	input_ports_hex	11
+ITEM	input_ports_hex	636c6b
+ITEM	input_ports_hex	64696e5b305d
+ITEM	input_ports_hex	64696e5b315d
+ITEM	input_ports_hex	64696e5b325d
+ITEM	input_ports_hex	64696e5b335d
+ITEM	input_ports_hex	64696e5b345d
+ITEM	input_ports_hex	64696e5b355d
+ITEM	input_ports_hex	64696e5b365d
+ITEM	input_ports_hex	64696e5b375d
+ITEM	input_ports_hex	64696e5b385d
+ITEM	input_ports_hex	64696e5b395d
+CHECK	unconstrained_endpoints	0
+CHECK	unclocked_registers	0
+===KLT_STA_CONSTRAINT_COMPLETENESS_END===

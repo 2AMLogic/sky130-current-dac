@@ -1,0 +1,12 @@
+{
+ "stimulus": {
+  "updates": 1024,
+  "bin": 461,
+  "period_ns": 10.0
+ },
+ "unit_delay_ns": 0.05,
+ "cycles_counted": 1024,
+ "pins_annotated": 206,
+ "instances": 184,
+ "output_transitions_per_cycle_mean": 0.62888
+}

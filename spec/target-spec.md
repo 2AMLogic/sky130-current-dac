@@ -42,8 +42,8 @@ Fallback and stretch are not graded unless a later record selects them.
 | 9 **RATIFIED** | DC output impedance of one unit cell (MΩ) | ≥ 12.8 | ≥ 4.04 (50 dBc) | ≥ 40.4 (70 dBc) | R, G §5. [C] | Small-signal resistance at the output node of one selected cell, output 0 to 0.15 V below the rail | PVT |
 | 10 | Unit-cell current mismatch, source device alone (% 1σ) | ≤ 0.50 | 8-bit: not derived | 12-bit: not derived | R, G §4. [A] | Seeded Monte Carlo of the source device at the unit current, ≥ 500 draws, threshold mismatch only | worst gm/Id corner, at least ff and ss at −40 °C; `_mm` sections |
 | 11 | Gate area of the source device (µm²) | **OPEN**; first estimate ≥ 40.6 | — | — | R (OPEN). [C] from [S]; section 9 | W × L such that row 10 holds at the drawn W and L | worst gm/Id corner |
-| 12 | Power at full scale, 100 MS/s (mW) | **OPEN**; analog output alone is ≤ 4.36 if the two output currents sum to ≤ 2.2 mA (not graded, section 6) | OPEN | OPEN | R (OPEN). [C]; section 10 | Section 10 | PVT; maximum is graded |
-| 13 | Area (mm²) | **OPEN**; source gate area alone ≈ 0.042 | OPEN | OPEN | R (OPEN). [C]; section 10 | Section 10 | n/a |
+| 12 | Power at full scale, 100 MS/s (mW) | ≤ 15 maximum (proposed) | none | none | R (OPEN). [A]; [DR-0003](decision-records/0003-power-area.md), [roll-up](power-area.md) | Section 10 | PVT; maximum is graded |
+| 13 | Area (mm²) | ≤ 0.35 (proposed) | none | none | R (OPEN). [A]; [DR-0003](decision-records/0003-power-area.md), [estimate](power-area.md) | Section 10 | n/a |
 
 Related limit derived with row 9, part of row 5 rather than a row of its own:
 code-dependent capacitance per output ≤ 283 fF at 45 MHz [C].
@@ -305,14 +305,14 @@ Excluded: external test equipment. Condition: 100 MS/s, full-scale sine at
 Known part [C]: output current ≤ 2.2 mA × 1.98 V = 4.36 mW, **on the condition
 that the two load currents sum to ≤ 2.2 mA**. Row 6 bounds each output only at
 its full-current code, and no row grades the residual current of the off side
-(section 6), so this is not a graded bound. Digital, driver and
-bias power are unknown: issue #4 (netlist) and issue #5 (bias). The roll-up and
-the proposed budget are issue #7.
+(section 6), so this is not a graded bound. The roll-up of every term, most of
+them not simulated, is in [`power-area.md`](power-area.md) (issue #7).
 
 **Area** [A]: the bounding rectangle of the block layout, including array,
 dummies, bias mirror, amplifier, switches, drivers, decoder, routing and guard
 rings. Excluded: pads, ESD, external resistor and loads, and the bandgap. The
-value is issue #7, from a placed layout (issues #3, #4 and #6).
+estimate is in [`power-area.md`](power-area.md) (issue #7). Only part of it is
+placed layout.
 
 ## 11. Readiness
 
@@ -322,7 +322,7 @@ value is issue #7, from a placed layout (issues #3, #4 and #6).
 | 7 | open | the 1.95 V device limit at 1.98 V (section 4.4), issue #3 |
 | 10 | open | yield run under the section 6 gradient rule (#6) and total cell spread (#3) |
 | 11 | open | issue #3 |
-| 12, 13 | open | issue #7 |
+| 12, 13 | proposed (DR-0003) | review and ratification; switch drivers, bias circuit and block layout |
 
 Also open, with no row: zero-code current and span (section 6). Adding criteria
 needs a decision record.
