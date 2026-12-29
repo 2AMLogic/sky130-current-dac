@@ -1,0 +1,32 @@
+* Diode-connected device operating points (no mismatch, no stack).
+* klt sim adds .lib / .control / .end. W and L are in um (.option scale).
+V18 v18 0 DC 1.8
+V33 v33 0 DC 3.3
+In18src v18 dn18src DC 2.0u
+Xn18src dn18src dn18src 0 0 sky130_fd_pr__nfet_01v8 W=2.4 L=9.6
+In18min v18 dn18min DC 1.7595u
+Xn18min dn18min dn18min 0 0 sky130_fd_pr__nfet_01v8 W=2.4 L=9.6
+Vn18cas sn18cas 0 DC 0.45
+In18cas v18 dn18cas DC 2.0u
+Xn18cas dn18cas dn18cas sn18cas 0 sky130_fd_pr__nfet_01v8 W=4.0 L=0.5
+Ip18src dp18src 0 DC 2.0u
+Xp18src dp18src dp18src v18 v18 sky130_fd_pr__pfet_01v8 W=4.2 L=16.9
+Ip18min dp18min 0 DC 1.7595u
+Xp18min dp18min dp18min v18 v18 sky130_fd_pr__pfet_01v8 W=4.2 L=16.9
+Vp18cas v18 sp18cas DC 0.45
+Ip18cas dp18cas 0 DC 2.0u
+Xp18cas dp18cas dp18cas sp18cas v18 sky130_fd_pr__pfet_01v8 W=8.0 L=0.5
+In50src v33 dn50src DC 2.0u
+Xn50src dn50src dn50src 0 0 sky130_fd_pr__nfet_g5v0d10v5 W=7.0 L=20.0
+In50min v33 dn50min DC 1.7595u
+Xn50min dn50min dn50min 0 0 sky130_fd_pr__nfet_g5v0d10v5 W=7.0 L=20.0
+Vn50cas sn50cas 0 DC 0.45
+In50cas v33 dn50cas DC 2.0u
+Xn50cas dn50cas dn50cas sn50cas 0 sky130_fd_pr__nfet_g5v0d10v5 W=4.0 L=0.6
+Ip50src dp50src 0 DC 2.0u
+Xp50src dp50src dp50src v33 v33 sky130_fd_pr__pfet_g5v0d10v5 W=15.0 L=20.0
+Ip50min dp50min 0 DC 1.7595u
+Xp50min dp50min dp50min v33 v33 sky130_fd_pr__pfet_g5v0d10v5 W=15.0 L=20.0
+Vp50cas v33 sp50cas DC 0.45
+Ip50cas dp50cas 0 DC 2.0u
+Xp50cas dp50cas dp50cas sp50cas v33 sky130_fd_pr__pfet_g5v0d10v5 W=8.0 L=0.6

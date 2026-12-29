@@ -1,0 +1,297 @@
+{
+  "netlist": "probe.spice",
+  "engine": "ngspice",
+  "models": {
+    "pdk": "sky130A",
+    "lib": "libs.tech/combined/sky130.lib.spice"
+  },
+  "analysis": {
+    "kind": "op",
+    "args": ""
+  },
+  "measurements": [
+    {
+      "name": "vth_n18src",
+      "expr": "abs(@m.xn18src.msky130_fd_pr__nfet_01v8[vth])",
+      "unit": "V"
+    },
+    {
+      "name": "vgs_n18src",
+      "expr": "abs(@m.xn18src.msky130_fd_pr__nfet_01v8[vgs])",
+      "unit": "V"
+    },
+    {
+      "name": "vdsat_n18src",
+      "expr": "abs(@m.xn18src.msky130_fd_pr__nfet_01v8[vdsat])",
+      "unit": "V"
+    },
+    {
+      "name": "gmid_n18src",
+      "expr": "abs(@m.xn18src.msky130_fd_pr__nfet_01v8[gm]/@m.xn18src.msky130_fd_pr__nfet_01v8[id])",
+      "unit": "1/V"
+    },
+    {
+      "name": "vth_n18min",
+      "expr": "abs(@m.xn18min.msky130_fd_pr__nfet_01v8[vth])",
+      "unit": "V"
+    },
+    {
+      "name": "vgs_n18min",
+      "expr": "abs(@m.xn18min.msky130_fd_pr__nfet_01v8[vgs])",
+      "unit": "V"
+    },
+    {
+      "name": "vdsat_n18min",
+      "expr": "abs(@m.xn18min.msky130_fd_pr__nfet_01v8[vdsat])",
+      "unit": "V"
+    },
+    {
+      "name": "gmid_n18min",
+      "expr": "abs(@m.xn18min.msky130_fd_pr__nfet_01v8[gm]/@m.xn18min.msky130_fd_pr__nfet_01v8[id])",
+      "unit": "1/V"
+    },
+    {
+      "name": "vth_n18cas",
+      "expr": "abs(@m.xn18cas.msky130_fd_pr__nfet_01v8[vth])",
+      "unit": "V"
+    },
+    {
+      "name": "vgs_n18cas",
+      "expr": "abs(@m.xn18cas.msky130_fd_pr__nfet_01v8[vgs])",
+      "unit": "V"
+    },
+    {
+      "name": "vdsat_n18cas",
+      "expr": "abs(@m.xn18cas.msky130_fd_pr__nfet_01v8[vdsat])",
+      "unit": "V"
+    },
+    {
+      "name": "gmid_n18cas",
+      "expr": "abs(@m.xn18cas.msky130_fd_pr__nfet_01v8[gm]/@m.xn18cas.msky130_fd_pr__nfet_01v8[id])",
+      "unit": "1/V"
+    },
+    {
+      "name": "vth_p18src",
+      "expr": "abs(@m.xp18src.msky130_fd_pr__pfet_01v8[vth])",
+      "unit": "V"
+    },
+    {
+      "name": "vgs_p18src",
+      "expr": "abs(@m.xp18src.msky130_fd_pr__pfet_01v8[vgs])",
+      "unit": "V"
+    },
+    {
+      "name": "vdsat_p18src",
+      "expr": "abs(@m.xp18src.msky130_fd_pr__pfet_01v8[vdsat])",
+      "unit": "V"
+    },
+    {
+      "name": "gmid_p18src",
+      "expr": "abs(@m.xp18src.msky130_fd_pr__pfet_01v8[gm]/@m.xp18src.msky130_fd_pr__pfet_01v8[id])",
+      "unit": "1/V"
+    },
+    {
+      "name": "vth_p18min",
+      "expr": "abs(@m.xp18min.msky130_fd_pr__pfet_01v8[vth])",
+      "unit": "V"
+    },
+    {
+      "name": "vgs_p18min",
+      "expr": "abs(@m.xp18min.msky130_fd_pr__pfet_01v8[vgs])",
+      "unit": "V"
+    },
+    {
+      "name": "vdsat_p18min",
+      "expr": "abs(@m.xp18min.msky130_fd_pr__pfet_01v8[vdsat])",
+      "unit": "V"
+    },
+    {
+      "name": "gmid_p18min",
+      "expr": "abs(@m.xp18min.msky130_fd_pr__pfet_01v8[gm]/@m.xp18min.msky130_fd_pr__pfet_01v8[id])",
+      "unit": "1/V"
+    },
+    {
+      "name": "vth_p18cas",
+      "expr": "abs(@m.xp18cas.msky130_fd_pr__pfet_01v8[vth])",
+      "unit": "V"
+    },
+    {
+      "name": "vgs_p18cas",
+      "expr": "abs(@m.xp18cas.msky130_fd_pr__pfet_01v8[vgs])",
+      "unit": "V"
+    },
+    {
+      "name": "vdsat_p18cas",
+      "expr": "abs(@m.xp18cas.msky130_fd_pr__pfet_01v8[vdsat])",
+      "unit": "V"
+    },
+    {
+      "name": "gmid_p18cas",
+      "expr": "abs(@m.xp18cas.msky130_fd_pr__pfet_01v8[gm]/@m.xp18cas.msky130_fd_pr__pfet_01v8[id])",
+      "unit": "1/V"
+    },
+    {
+      "name": "vth_n50src",
+      "expr": "abs(@m.xn50src.msky130_fd_pr__nfet_g5v0d10v5[vth])",
+      "unit": "V"
+    },
+    {
+      "name": "vgs_n50src",
+      "expr": "abs(@m.xn50src.msky130_fd_pr__nfet_g5v0d10v5[vgs])",
+      "unit": "V"
+    },
+    {
+      "name": "vdsat_n50src",
+      "expr": "abs(@m.xn50src.msky130_fd_pr__nfet_g5v0d10v5[vdsat])",
+      "unit": "V"
+    },
+    {
+      "name": "gmid_n50src",
+      "expr": "abs(@m.xn50src.msky130_fd_pr__nfet_g5v0d10v5[gm]/@m.xn50src.msky130_fd_pr__nfet_g5v0d10v5[id])",
+      "unit": "1/V"
+    },
+    {
+      "name": "vth_n50min",
+      "expr": "abs(@m.xn50min.msky130_fd_pr__nfet_g5v0d10v5[vth])",
+      "unit": "V"
+    },
+    {
+      "name": "vgs_n50min",
+      "expr": "abs(@m.xn50min.msky130_fd_pr__nfet_g5v0d10v5[vgs])",
+      "unit": "V"
+    },
+    {
+      "name": "vdsat_n50min",
+      "expr": "abs(@m.xn50min.msky130_fd_pr__nfet_g5v0d10v5[vdsat])",
+      "unit": "V"
+    },
+    {
+      "name": "gmid_n50min",
+      "expr": "abs(@m.xn50min.msky130_fd_pr__nfet_g5v0d10v5[gm]/@m.xn50min.msky130_fd_pr__nfet_g5v0d10v5[id])",
+      "unit": "1/V"
+    },
+    {
+      "name": "vth_n50cas",
+      "expr": "abs(@m.xn50cas.msky130_fd_pr__nfet_g5v0d10v5[vth])",
+      "unit": "V"
+    },
+    {
+      "name": "vgs_n50cas",
+      "expr": "abs(@m.xn50cas.msky130_fd_pr__nfet_g5v0d10v5[vgs])",
+      "unit": "V"
+    },
+    {
+      "name": "vdsat_n50cas",
+      "expr": "abs(@m.xn50cas.msky130_fd_pr__nfet_g5v0d10v5[vdsat])",
+      "unit": "V"
+    },
+    {
+      "name": "gmid_n50cas",
+      "expr": "abs(@m.xn50cas.msky130_fd_pr__nfet_g5v0d10v5[gm]/@m.xn50cas.msky130_fd_pr__nfet_g5v0d10v5[id])",
+      "unit": "1/V"
+    },
+    {
+      "name": "vth_p50src",
+      "expr": "abs(@m.xp50src.msky130_fd_pr__pfet_g5v0d10v5[vth])",
+      "unit": "V"
+    },
+    {
+      "name": "vgs_p50src",
+      "expr": "abs(@m.xp50src.msky130_fd_pr__pfet_g5v0d10v5[vgs])",
+      "unit": "V"
+    },
+    {
+      "name": "vdsat_p50src",
+      "expr": "abs(@m.xp50src.msky130_fd_pr__pfet_g5v0d10v5[vdsat])",
+      "unit": "V"
+    },
+    {
+      "name": "gmid_p50src",
+      "expr": "abs(@m.xp50src.msky130_fd_pr__pfet_g5v0d10v5[gm]/@m.xp50src.msky130_fd_pr__pfet_g5v0d10v5[id])",
+      "unit": "1/V"
+    },
+    {
+      "name": "vth_p50min",
+      "expr": "abs(@m.xp50min.msky130_fd_pr__pfet_g5v0d10v5[vth])",
+      "unit": "V"
+    },
+    {
+      "name": "vgs_p50min",
+      "expr": "abs(@m.xp50min.msky130_fd_pr__pfet_g5v0d10v5[vgs])",
+      "unit": "V"
+    },
+    {
+      "name": "vdsat_p50min",
+      "expr": "abs(@m.xp50min.msky130_fd_pr__pfet_g5v0d10v5[vdsat])",
+      "unit": "V"
+    },
+    {
+      "name": "gmid_p50min",
+      "expr": "abs(@m.xp50min.msky130_fd_pr__pfet_g5v0d10v5[gm]/@m.xp50min.msky130_fd_pr__pfet_g5v0d10v5[id])",
+      "unit": "1/V"
+    },
+    {
+      "name": "vth_p50cas",
+      "expr": "abs(@m.xp50cas.msky130_fd_pr__pfet_g5v0d10v5[vth])",
+      "unit": "V"
+    },
+    {
+      "name": "vgs_p50cas",
+      "expr": "abs(@m.xp50cas.msky130_fd_pr__pfet_g5v0d10v5[vgs])",
+      "unit": "V"
+    },
+    {
+      "name": "vdsat_p50cas",
+      "expr": "abs(@m.xp50cas.msky130_fd_pr__pfet_g5v0d10v5[vdsat])",
+      "unit": "V"
+    },
+    {
+      "name": "gmid_p50cas",
+      "expr": "abs(@m.xp50cas.msky130_fd_pr__pfet_g5v0d10v5[gm]/@m.xp50cas.msky130_fd_pr__pfet_g5v0d10v5[id])",
+      "unit": "1/V"
+    }
+  ],
+  "options": {
+    "timeout_s": 600,
+    "keep_artifacts": false
+  },
+  "corners": {
+    "process": [
+      {
+        "name": "tt",
+        "sections": [
+          "tt"
+        ]
+      },
+      {
+        "name": "ff",
+        "sections": [
+          "ff"
+        ]
+      },
+      {
+        "name": "ss",
+        "sections": [
+          "ss"
+        ]
+      },
+      {
+        "name": "fs",
+        "sections": [
+          "fs"
+        ]
+      },
+      {
+        "name": "sf",
+        "sections": [
+          "sf"
+        ]
+      }
+    ],
+    "temperature_c": [
+      -40,
+      27,
+      125
+    ]
+  }
+}
