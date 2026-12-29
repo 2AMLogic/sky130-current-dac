@@ -90,8 +90,8 @@ governs once ratified.
 | Output impedance of one LSB cell (DC) | ≥ 12.8 MΩ | — | same spec §5; follows from 60 dBc, 50 Ω and 1023 cells, not from the process |
 | Current mismatch of one cell | ≤ 0.50 % (1 σ), source device alone, worst corner | — | same spec §4 |
 | Gate area of one cell | OPEN. Sibling value 53.6 µm² | — | same spec; re-derive from sky130 mismatch data (issue #3) |
-| Power at full scale, 100 MS/s | OPEN. Sibling budget 30 mW maximum at 3.3 V | OPEN | same spec |
-| Area | OPEN | OPEN | no sibling target exists |
+| Power at full scale, 100 MS/s | ≤ 15 mW maximum, proposed ([DR-0003](spec/decision-records/0003-power-area.md)); sibling budget 30 mW at 3.3 V | — | [`spec/power-area.md`](spec/power-area.md) |
+| Area | ≤ 0.35 mm², proposed ([DR-0003](spec/decision-records/0003-power-area.md)) | — | [`spec/power-area.md`](spec/power-area.md); no sibling target exists |
 
 `OPEN` means no value is proposed yet. A sibling value is quoted to show what
 has to be re-derived; it is not a target of this repo. The sibling's spec is
