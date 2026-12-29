@@ -43,7 +43,7 @@ class Record(unittest.TestCase):
         before = analyze.generated()
         resized = {**gen.CANDIDATES, "n18": {**gen.CANDIDATES["n18"], "src": (9.0, 36.0)}}
         with TemporaryDirectory() as tmp, patch.object(gen, "CANDIDATES", resized):
-            for name in (analyze.PVT_RECORD, analyze.MM_RECORD, "20261229-local-ff-40-small-source"):
+            for name in (analyze.RUN_RECORD, "20261229-local-ff-40-small-source"):
                 shutil.copytree(analyze.RECORDS / name, Path(tmp) / name)
             (Path(tmp) / "20991231-000000-all-decoy").mkdir()
             with patch.object(analyze, "RECORDS", Path(tmp)):
@@ -52,11 +52,20 @@ class Record(unittest.TestCase):
     def test_a_generator_that_did_not_make_the_decks_is_refused(self):
         with TemporaryDirectory() as tmp:
             bundle = Path(tmp) / "record"
-            shutil.copytree(analyze.RECORDS / analyze.PVT_RECORD, bundle)
+            shutil.copytree(analyze.RECORDS / analyze.RUN_RECORD, bundle)
             frozen = bundle / "gen.py.frozen"
-            frozen.write_text(frozen.read_text().replace("(3.4, 13.6)", "(3.4, 13.7)"))
+            text = frozen.read_text()
+            self.assertIn("(3.8, 15.2)", text)
+            frozen.write_text(text.replace("(3.8, 15.2)", "(3.8, 15.3)"))
             with self.assertRaisesRegex(SystemExit, "does not reproduce"):
-                analyze.load_generator(bundle, analyze.pvt_decks)
+                analyze.load_generator(bundle, analyze.run_decks)
+
+    def test_a_replay_that_differs_or_is_absent_is_refused(self):
+        first, again = "mm_ff_mm_-40_i1760", "replay_mm_ff_mm_-40_i1760"
+        analyze.replay_check({first: {"a": 1.0}, again: {"a": 1.0}})
+        for units in ({first: {"a": 1.0}, again: {"a": 1.1}}, {first: {"a": 1.0}}):
+            with self.assertRaisesRegex(SystemExit, "replay"):
+                analyze.replay_check(units)
 
     def test_area_floor_includes_the_model_geometry_factor(self):
         self.assertAlmostEqual(analyze.vth_factor("n18", 3.4, 13.6), 1.03386, places=5)
