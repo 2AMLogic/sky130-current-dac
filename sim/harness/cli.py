@@ -95,6 +95,7 @@ from .report import (
     write_netlist_snapshot,
     write_record,
 )
+from .batch import BatchError
 from .runner import NgspiceMissing, absolute_path, ngspice_version, run_grid
 from .testbench import discover, freeze, load
 
@@ -402,6 +403,7 @@ def _simulate_and_record(
               and analysis["n_ok"] == len(results))
         return 0 if ok else 1
 
+    ngspice = next((r.engine for r in results if r.engine), ngspice)
     wall_seconds = (_dt.datetime.now(_dt.timezone.utc) - started).total_seconds()
     record = build_record(
         tb, pdk, points, results, ngspice, SIM_DIR.parent, record_id,
@@ -680,7 +682,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    return args.func(args)
+    try:
+        return args.func(args)
+    except BatchError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

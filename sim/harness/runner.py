@@ -31,6 +31,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from collections.abc import Callable
 
+from . import batch
 from .corners import PvtPoint, check_unique_artifact_ids
 from .pdk import Pdk
 from .testbench import (
@@ -100,6 +101,8 @@ def compose_deck(
     point: PvtPoint,
     num_threads: int = 0,
     extra_subckts: ExtraSubckts | None = None,
+    model_lib_ref: str | None = None,
+    include_ref: str | None = None,
 ) -> str:
     """Build the complete, self-contained ngspice deck for one PVT point.
 
@@ -113,6 +116,8 @@ def compose_deck(
     contended host.
 
     ``extra_subckts`` -- see the module docstring's EXTENSION POINT.
+    ``model_lib_ref`` / ``include_ref`` replace this host's absolute model
+    library and fragment paths in a deck that runs elsewhere (see batch.py).
 
     Composition refuses competing definitions of the harness-owned PVT
     parameters from either side: a ``params`` collision or a fragment
@@ -144,7 +149,7 @@ def compose_deck(
     if pdk.design_include is not None:
         lines.append(f'.include "{absolute_path(pdk.design_include)}"')
     for section in point.corner.sections:
-        lines.append(f'.lib "{absolute_path(pdk.model_lib)}" {section}')
+        lines.append(f'.lib "{model_lib_ref or absolute_path(pdk.model_lib)}" {section}')
 
     if extra_subckts is not None:
         lines += ["", *extra_subckts(pdk)]
@@ -159,7 +164,7 @@ def compose_deck(
     lines += [
         "",
         "* ---- testbench ------------------------------------------------------",
-        f'.include "{absolute_path(tb.include_path)}"',
+        f'.include "{include_ref or absolute_path(tb.include_path)}"',
         "",
         "* ---- measurement ----------------------------------------------------",
         ".control",
@@ -187,6 +192,8 @@ class PointResult:
     deck: str = ""
     log: str = ""
     message: str = ""
+    #: Set when the simulator was not this host's (see batch.py).
+    engine: str = field(default="", compare=False)
     #: Absolute locations of the files named by ``deck`` / ``log`` (which stay
     #: bare basenames for backward compatibility). Not serialised as-is;
     #: :meth:`as_dict` turns them into ``base``-relative references.
@@ -323,7 +330,18 @@ def run_point(
         )
     elapsed = time.monotonic() - started
     log_path.write_text(output)
+    return grade_output(tb, point, output, returncode, elapsed, refs)
 
+
+def grade_output(
+    tb: Testbench,
+    point: PvtPoint,
+    output: str,
+    returncode: int | None,
+    elapsed: float,
+    refs: dict,
+) -> PointResult:
+    """Turn one finished ngspice process's output into a :class:`PointResult`."""
     measurements = parse_measurements(output)
     missing = [name for name in tb.measure if name not in measurements]
     first_error = next(
@@ -385,13 +403,25 @@ def run_grid(
     num_threads: int = 0,
     extra_subckts: ExtraSubckts | None = None,
 ) -> list[PointResult]:
-    """Run every PVT point; results come back in grid order regardless of jobs."""
+    """Run every PVT point; results come back in grid order regardless of jobs.
+
+    With ``KLT_SIM_BACKEND=batch`` a grid of more than one point goes to the
+    batch fleet (``jobs`` and ``num_threads`` then do not apply); a single
+    point stays a local debug probe.
+    """
     # Refuse before any worker starts: points sharing an id would overwrite
     # each other's deck/log in the shared workdir and evidence directory.
     check_unique_artifact_ids(points)
     # Resolve once, up front, so every worker agrees on the same directories.
     workdir = absolute_path(workdir)
     log_dir = None if log_dir is None else absolute_path(log_dir)
+    if len(points) > 1 and batch.selected():
+        units = [batch.Unit(p.corner_id, tb, p, workdir, log_dir) for p in points]
+        results = batch.run_units(units, pdk, workdir / "batch", timeout_s, extra_subckts)
+        if on_result is not None:
+            for result in results:
+                on_result(result)
+        return results
     results: list[PointResult | None] = [None] * len(points)
 
     def _one(index_point):

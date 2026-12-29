@@ -7,6 +7,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 
+from . import batch
 from .corners import PvtPoint, resolve_corners
 from .report import (
     RAW_EVIDENCE_COMMITTED,
@@ -19,14 +20,53 @@ from .runner import run_point
 from .testbench import freeze
 
 
-def draw(tb, pdk, point, seed, workdir, log_dir=None):
+def seeded(tb, seed):
     # ngspice evaluates the device's AGAUSS during deck loading. The seed
     # belongs in the deck options, before the operating-point analysis.
-    seeded = replace(tb, options=(*tb.options, f"seed={seed}"))
-    result = run_point(seeded, pdk, point, workdir, log_dir=log_dir, num_threads=1)
+    return replace(tb, options=(*tb.options, f"seed={seed}"))
+
+
+def row(result, seed):
     if result.status != "ok":
-        raise ValueError(f"{point.corner.name}, seed {seed}: {result.message} ({result.log_path})")
-    return {"seed": seed, "corner": point.corner.name, **result.measurements}
+        raise ValueError(f"{result.point.corner.name}, seed {seed}: "
+                         f"{result.message} ({result.log_path})")
+    return {"seed": seed, "corner": result.point.corner.name, **result.measurements}
+
+
+def draw(tb, pdk, point, seed, workdir, log_dir=None):
+    return row(run_point(seeded(tb, seed), pdk, point, workdir,
+                         log_dir=log_dir, num_threads=1), seed)
+
+
+def simulate(tb, pdk, points, seeds, workdir, bundle, jobs):
+    """Rows for every (seed, point) pair, plus a replay of the first draw.
+
+    One example deck/log per arm (the first seed) is retained in ``bundle``
+    next to the CSV and frozen inputs; every other draw changes only the seed.
+    """
+    first_seed = seeds[0]
+    if batch.selected():
+        units = [batch.Unit(f"{p.corner_id}-s{seed}", seeded(tb, seed), p,
+                            workdir / str(seed), bundle if seed == first_seed else None)
+                 for seed in seeds for p in points]
+        units.append(batch.Unit("replay", seeded(tb, first_seed), points[0],
+                                workdir / "replay", None))
+        results = batch.run_units(units, pdk, workdir / "batch")
+        engine = results[0].engine
+        rows = [row(r, int(u.tb.options[-1].removeprefix("seed=")))
+                for u, r in zip(units, results)]
+        return rows[:-1], rows[-1], engine
+
+    def pair(seed):
+        log_dir = bundle if seed == first_seed else None
+        return [draw(tb, pdk, p, seed, workdir / str(seed), log_dir) for p in points]
+
+    workers = ThreadPoolExecutor(max_workers=jobs)
+    try:
+        rows = [r for pair_rows in workers.map(pair, seeds) for r in pair_rows]
+    finally:
+        workers.shutdown(cancel_futures=True)
+    return rows, draw(tb, pdk, points[0], first_seed, workdir / "replay"), ""
 
 
 def summary(rows, names):
@@ -79,20 +119,8 @@ def run(tb, pdk, ngspice, workdir, first_seed, draws, jobs, record,
         record_id, bundle = reserve_record_id(repo, experiment, git=git)
     freeze(tb, (bundle or workdir) / "frozen")
 
-    def pair(seed):
-        directory = workdir / str(seed)
-        # Retain one example deck/log per arm next to the CSV and frozen
-        # inputs. Every other draw changes only the seed.
-        log_dir = bundle if seed == first_seed else None
-        return [draw(tb, pdk, p, seed, directory, log_dir) for p in points]
-
     seeds = range(first_seed, first_seed + draws)
-    workers = ThreadPoolExecutor(max_workers=jobs)
-    try:
-        rows = [row for pair_rows in workers.map(pair, seeds) for row in pair_rows]
-    finally:
-        workers.shutdown(cancel_futures=True)
-    replay = draw(tb, pdk, points[0], first_seed, workdir / "replay")
+    rows, replay, engine = simulate(tb, pdk, points, seeds, workdir, bundle, jobs)
     if replay != rows[0]:
         raise ValueError(f"tt_mm seed {first_seed} did not reproduce its original currents")
 
@@ -132,7 +160,7 @@ are within 30% of the single-device CV or of that CV divided by √40.
 {files}
 
 - Models: `{pdk.variant}/{pdk.model_lib_rel}`, `{pdk.version}`
-- Simulator: {ngspice}
+- Simulator: {engine or ngspice}
 - Python: {sys.version.split()[0]}
 - Source commit: `{git['commit']}` (working tree dirty: {git['dirty']})
 """

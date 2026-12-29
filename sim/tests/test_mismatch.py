@@ -1,6 +1,7 @@
 import csv
 import io
 import math
+import os
 import shutil
 import statistics
 import unittest
@@ -15,6 +16,11 @@ from harness.runner import PointResult
 
 
 class InstanceMismatch(unittest.TestCase):
+    def setUp(self):
+        local = patch.dict(os.environ, {"KLT_SIM_BACKEND": ""})
+        local.start()
+        self.addCleanup(local.stop)
+
     def test_recorded_instance_comparison(self):
         """Recompute multiplicity and relative spread from the archived currents."""
         experiment = Path(__file__).resolve().parents[1] / "instance-mismatch"

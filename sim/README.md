@@ -31,8 +31,17 @@ python3 -m harness.cli mismatch --seed 1 --draws 256 --record
 The probe holds Vgs and Vds at 1 V and temperature at 27 °C for four branches
 of 2 µm × 2 µm NFETs. Each ngspice process reads a deck with one seed. The
 harness pairs the `tt_mm` and `tt` draws, checks the plain-corner spread is
-exactly zero and replays the first mismatch seed. Use `--jobs N` to run seed
-pairs concurrently on a host that permits local simulations.
+exactly zero and replays the first mismatch seed. Without the batch backend,
+`--jobs N` runs seed pairs concurrently on a host that permits local
+simulations; keep it at 2 or lower on a shared host.
+
+## Batch fleet
+
+With `KLT_SIM_BACKEND=batch`, every grid of more than one point (the PVT
+sweep, both self-test grids and the mismatch draws) is submitted through
+`klt sim` as a list of the harness's own decks, waiting up to 600 s for fleet
+capacity. The job must run on the pinned PDK revision and a permitted ngspice;
+there is no local fallback. A single point still runs locally.
 
 Under `tt_mm`, 40 explicit instances averaged to 0.128% relative spread
 at 870.26 µA total. With `m=40`, relative spread stayed near the

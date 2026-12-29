@@ -18,6 +18,10 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Test bias budget
         run: python3 -m unittest discover -s spec -v
+      # cocotb 2.0.1 does not build on the runner image's newest Python.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
       - name: Test digital RTL
         run: |
           sudo apt-get update
