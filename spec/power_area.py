@@ -68,11 +68,16 @@ def sta_report() -> dict:
     return report
 
 
+def corner_volts(corner: str) -> float:
+    return int(corner.rsplit("_", 1)[1].replace("v", "")) / 100
+
+
 def digital_mw() -> tuple[float, float, str]:
     corners = {c["corner"]: c["estimated_power_mw"] for c in sta_report()["corners"]}
-    worst = max(corners, key=corners.get)
-    volts = int(worst.rsplit("_", 1)[1].replace("v", "")) / 100
-    return corners["tt_025C_1v80"], corners[worst] * (VDD_MAX / volts) ** 2, worst
+    # Scale before comparing: a low-voltage corner is scaled up the most.
+    scaled = {name: mw * (VDD_MAX / corner_volts(name)) ** 2 for name, mw in corners.items()}
+    worst = max(scaled, key=scaled.get)
+    return corners["tt_025C_1v80"], scaled[worst], worst
 
 
 def current_term(name, label, rail, v_typ, i_typ_ua, v_max, i_max_ua, corner, source):
@@ -119,7 +124,7 @@ def power_terms() -> list[dict]:
          "corner": "no driver exists", "source": "sim/unit-cell/gen.py, model card"},
         {"name": "Decoder, registers, clock tree", "label": "simulated (gate level)",
          "rail": "VDD", "typ": dig_typ, "max": dig_max,
-         "typ_vi": "1.80 V, `klt sta`", "max_vi": f"`{worst}` × (1.98 / 1.95)²",
+         "typ_vi": "1.80 V, `klt sta`", "max_vi": f"`{worst}` × ({VDD_MAX:.2f} / {corner_volts(worst):.2f})²",
          "corner": f"typ tt_025C_1v80; max {worst}, voltage scaled",
          "source": "power-area-check/sta.report.json"},
     ]

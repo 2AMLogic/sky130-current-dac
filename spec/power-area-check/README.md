@@ -18,5 +18,9 @@ zero violations, or an STA report whose `provenance.request_sha256` matches the
 new request. Otherwise the script exits nonzero and the committed set stays.
 `array.py --fault drc` is the negative control. `power_area.py` also refuses a
 power report that does not match `sta.request.json`. Commit changed results
-only with the reason. [`../power-area.md`](../power-area.md) says what they do
+only with the reason.
+
+The record of an STA run is the report and its `provenance`. The tool logs, TCL
+and per-corner metrics that `klt` writes under `.klt/` are scratch and are not
+committed. [`../power-area.md`](../power-area.md) says what they do
 and do not show.

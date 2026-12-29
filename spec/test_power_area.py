@@ -39,6 +39,20 @@ class PowerArea(unittest.TestCase):
                 pa.digital_mw()
 
 
+class DigitalCorner(unittest.TestCase):
+    def test_maximum_is_chosen_after_voltage_scaling(self):
+        # The raw maximum (1v95) is not the largest once all are at 1.98 V.
+        report = {"corners": [
+            {"corner": "tt_025C_1v80", "estimated_power_mw": 0.8},
+            {"corner": "ss_100C_1v60", "estimated_power_mw": 0.7},
+            {"corner": "ff_100C_1v95", "estimated_power_mw": 0.9},
+        ]}
+        with mock.patch.object(pa, "sta_report", lambda: report):
+            typ, top, worst = pa.digital_mw()
+        self.assertEqual((typ, worst), (0.8, "ss_100C_1v60"))
+        self.assertAlmostEqual(top, 0.7 * (1.98 / 1.60) ** 2)
+
+
 class Evidence(unittest.TestCase):
     def test_only_a_successful_clean_drc_is_accepted(self):
         clean = json.dumps({"status": "clean", "violation_count": 0})

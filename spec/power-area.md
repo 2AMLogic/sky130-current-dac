@@ -74,8 +74,8 @@ Estimate **0.248 mm²**, of which 0.119 mm² is measured rectangles. Proposed bu
   pin by pin to the routed DEF and SPEF at five Liberty corners. It includes a
   0.02 pF stand-in load on each output. Wire parasitics are nominal only. **No
   `sky130_fd_sc_hd` set covers 125 °C at these voltages, and the highest is
-  1.95 V**: the maximum is the largest of the five corners scaled by V², not a
-  run at 125 °C or 1.98 V. The earlier 0.429 mW in
+  1.95 V**: each of the five corners is scaled by V² to 1.98 V and the maximum is
+  the largest scaled value, not a run at 125 °C or 1.98 V. The earlier 0.429 mW in
   `flow/results/par.report.json` used default activity and estimated wires.
   **Glitch counts are approximate**: every cell has the same delay, wire delay
   is ignored and pulses shorter than 0.05 ns are dropped. This is not an

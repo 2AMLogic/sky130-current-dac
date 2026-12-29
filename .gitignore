@@ -112,3 +112,5 @@ sim/pdk.local.json
 # layout/verify.py scratch
 .verify-build/
 spec/.sta-stage/
+# klt per-run tool artifacts (logs, TCL, metrics); the reports are the record
+.klt/
