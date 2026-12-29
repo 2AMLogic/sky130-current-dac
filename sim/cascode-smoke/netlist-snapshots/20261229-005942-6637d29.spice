@@ -1,0 +1,9 @@
+* Frozen netlist snapshot for record 20261229-005942-6637d29
+* sha256     : 6c982bc1f77112fe38dac5a2cf2ce2e822a014ba67292b67371c16fde438c4f3
+* This is a verbatim copy taken at record time. Do not edit.
+* Two stacked NMOS devices with ideal gate biases. Dimensions are in um.
+Vdd out 0 {vdd_val}
+Vbias bias 0 0.9
+Vcas cas 0 1.45
+Xsink mid bias 0   0 sky130_fd_pr__nfet_01v8 w=2 l=2
+Xcas  out cas  mid 0 sky130_fd_pr__nfet_01v8 w=2 l=2
