@@ -71,23 +71,24 @@ result. Where the agents hit friction with the open-source tooling — most ofte
 filed as a public issue against the tool itself, so the fix benefits everyone
 using sky130, not just this repo.
 
-## Target specification (DRAFT — engineering to ratify, see issue #1)
+## Target specification (partially ratified; nothing shown to be met)
 
 The testable version of this table, with its evidence and open items, is
 [`spec/target-spec.md`](spec/target-spec.md). Where they differ, the spec file
-governs once ratified.
+governs. It marks rows 1 to 6, 8 and 9 as ratified requirements; the other rows
+are still proposed.
 
 | Parameter | Target | Stretch | Source |
 |---|---|---|---|
 | Resolution | 10 bits | 12 bits | [`gf180-current-dac` proposed spec](https://github.com/2AMLogic/gf180-current-dac/blob/3a59d8d4296b3a35c6d0385a7bd5208b2ed54f0f/spec/target-spec.md) (fallback 8 bits) |
-| Update rate | 100 MS/s | 200 MS/s | same (fallback 50 MS/s) |
+| Update rate | 100 MS/s; below comparable parts ([note N2](spec/target-spec.md#2-parameter-table)) | 200 MS/s | same (fallback 50 MS/s) |
 | Segmentation | 6 bits unary + 4 bits binary | — | same; architecture choice, does not depend on the process |
 | INL and DNL, simulated with mismatch | ≤ 0.5 LSB in ≥ 99.7 % of samples | ≤ 0.25 LSB | same (fallback ≤ 1 LSB) |
 | SFDR near 0.45 × update rate, simulated | ≥ 60 dBc | ≥ 70 dBc | same (fallback ≥ 50 dBc) |
-| Full-scale current | 2 mA ± 10 % per output, into 50 Ω | — | same |
-| Supply | 1.8 V ± 10 % (1.62–1.98 V), −40 °C to 125 °C | — | Same as `sky130-opamp`. The sibling runs at 3.3 V; issue #1 must confirm 1.8 V or choose 3.3 V devices |
-| Output compliance | OPEN. Sibling value: within 0.15 V of the load rail | — | same spec; re-derive with the stack at 1.62 V |
-| Output impedance of one LSB cell (DC) | ≥ 12.8 MΩ | — | same spec §5; follows from 60 dBc, 50 Ω and 1023 cells, not from the process |
+| Full-scale current | 2.000 mA nominal (1.8–2.2 mA) per output, into 50 Ω; bottom of the comparable parts' 2–20 mA range | — | same |
+| Supply | 1.8 V ± 10 % (1.62–1.98 V), −40 °C to 125 °C | — | Same as `sky130-opamp`. The sibling runs at 3.3 V; [spec §4](spec/target-spec.md#4-device-polarity-and-supply) chooses 1.8 V devices. The supply row is still proposed |
+| Output compliance | 0 to 0.15 V below the load rail; assumes 2 mA into 50 Ω, not a general compliance rating | — | same value; re-derived at 1.62 V ([spec §5](spec/target-spec.md#5-headroom-and-compliance)) |
+| Output impedance of one LSB cell (DC) | ≥ 12.8 MΩ, SFDR floor only; INL/DNL requires at least 26.2 MΩ before mismatch and gradient (fallback ≥ 4.04 MΩ) | ≥ 40.4 MΩ | same spec §5; the floor follows from 60 dBc, 50 Ω and 1023 cells, not from the process |
 | Current mismatch of one cell | ≤ 0.50 % (1 σ), source device alone, worst corner | — | same spec §4 |
 | Gate area of one cell | OPEN. Sibling value 53.6 µm² | — | same spec; re-derive from sky130 mismatch data (issue #3) |
 | Power at full scale, 100 MS/s | ≤ 15 mW maximum, proposed ([DR-0003](spec/decision-records/0003-power-area.md)); sibling budget 30 mW at 3.3 V | — | [`spec/power-area.md`](spec/power-area.md) |
@@ -97,8 +98,9 @@ governs once ratified.
 has to be re-derived; it is not a target of this repo. The sibling's spec is
 itself proposed, not ratified.
 
-Issue #1 takes this target spec through review. A separate EE reviewer and a
-separate market reviewer, neither the author of the PR or of the design, read centrally pinned
+A change to a ratified row goes through a decision record and review. A
+separate EE reviewer and a separate market reviewer, neither the author of the
+PR or of the design, read centrally pinned
 instructions and record their reviews against the PR's current head; the
 operator then ratifies, and the `2am/ratification` status turns green. The
 review instructions are not stored in this repo, and a new push to the PR
