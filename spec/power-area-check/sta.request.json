@@ -669,8 +669,8 @@
     "pins": [
      "u_dec/_048_/Y"
     ],
-    "activity": 0.45898,
-    "duty": 0.22949
+    "activity": 0.48047,
+    "duty": 0.2278
    },
    {
     "pins": [
@@ -711,8 +711,8 @@
     "pins": [
      "u_dec/_052_/Y"
     ],
-    "activity": 0.32227,
-    "duty": 0.16113
+    "activity": 0.37109,
+    "duty": 0.15977
    },
    {
     "pins": [
@@ -739,8 +739,8 @@
     "pins": [
      "u_dec/_055_/Y"
     ],
-    "activity": 0.22461,
-    "duty": 0.1123
+    "activity": 0.24805,
+    "duty": 0.1113
    },
    {
     "pins": [
@@ -767,8 +767,8 @@
     "pins": [
      "u_dec/_059_/Y"
     ],
-    "activity": 0.1582,
-    "duty": 0.0791
+    "activity": 0.16992,
+    "duty": 0.07837
    },
    {
     "pins": [
@@ -781,15 +781,15 @@
     "pins": [
      "u_dec/_060_/Y"
     ],
-    "activity": 0.4707,
-    "duty": 0.76465
+    "activity": 0.51172,
+    "duty": 0.76477
    },
    {
     "pins": [
      "u_dec/_061_/Y"
     ],
-    "activity": 0.27539,
-    "duty": 0.1377
+    "activity": 0.3125,
+    "duty": 0.13637
    },
    {
     "pins": [
@@ -809,15 +809,15 @@
     "pins": [
      "u_dec/_062_/Y"
     ],
-    "activity": 0.61133,
-    "duty": 0.3916
+    "activity": 0.6875,
+    "duty": 0.39155
    },
    {
     "pins": [
      "u_dec/_063_/Y"
     ],
-    "activity": 0.36133,
-    "duty": 0.18066
+    "activity": 0.41602,
+    "duty": 0.17872
    },
    {
     "pins": [
@@ -837,15 +837,15 @@
     "pins": [
      "u_dec/_064_/Y"
     ],
-    "activity": 0.49805,
-    "duty": 0.60254
+    "activity": 0.51562,
+    "duty": 0.60302
    },
    {
     "pins": [
      "u_dec/_065_/Y"
     ],
-    "activity": 0.39648,
-    "duty": 0.19824
+    "activity": 0.44922,
+    "duty": 0.19615
    },
    {
     "pins": [
@@ -865,15 +865,15 @@
     "pins": [
      "u_dec/_066_/Y"
     ],
-    "activity": 0.45508,
-    "duty": 0.55371
+    "activity": 0.50977,
+    "duty": 0.55386
    },
    {
     "pins": [
      "u_dec/_067_/Y"
     ],
-    "activity": 0.42773,
-    "duty": 0.21387
+    "activity": 0.47852,
+    "duty": 0.21202
    },
    {
     "pins": [
@@ -887,14 +887,14 @@
      "u_dec/_068_/Y"
     ],
     "activity": 0.55664,
-    "duty": 0.2959
+    "duty": 0.29534
    },
    {
     "pins": [
      "u_dec/_069_/Y"
     ],
-    "activity": 0.56836,
-    "duty": 0.28418
+    "activity": 0.66602,
+    "duty": 0.28284
    },
    {
     "pins": [
@@ -907,8 +907,8 @@
     "pins": [
      "u_dec/_071_/Y"
     ],
-    "activity": 0.49023,
-    "duty": 0.24512
+    "activity": 0.56055,
+    "duty": 0.2443
    },
    {
     "pins": [
@@ -921,8 +921,8 @@
     "pins": [
      "u_dec/_073_/Y"
     ],
-    "activity": 0.51758,
-    "duty": 0.25879
+    "activity": 0.58594,
+    "duty": 0.258
    },
    {
     "pins": [
@@ -935,22 +935,22 @@
     "pins": [
      "u_dec/_074_/Y"
     ],
-    "activity": 0.30273,
-    "duty": 0.16504
+    "activity": 0.34766,
+    "duty": 0.16476
    },
    {
     "pins": [
      "u_dec/_075_/Y"
     ],
-    "activity": 0.54492,
-    "duty": 0.27246
+    "activity": 0.64648,
+    "duty": 0.27174
    },
    {
     "pins": [
      "u_dec/_076_/Y"
     ],
-    "activity": 0.5957,
-    "duty": 0.29785
+    "activity": 0.69336,
+    "duty": 0.29727
    },
    {
     "pins": [
@@ -963,8 +963,8 @@
     "pins": [
      "u_dec/_078_/Y"
     ],
-    "activity": 0.61914,
-    "duty": 0.30957
+    "activity": 0.66602,
+    "duty": 0.30907
    },
    {
     "pins": [
@@ -991,15 +991,15 @@
     "pins": [
      "u_dec/_079_/Y"
     ],
-    "activity": 0.22852,
-    "duty": 0.11426
+    "activity": 0.25391,
+    "duty": 0.1139
    },
    {
     "pins": [
      "u_dec/_080_/Y"
     ],
-    "activity": 0.64258,
-    "duty": 0.32129
+    "activity": 0.65234,
+    "duty": 0.32128
    },
    {
     "pins": [
@@ -1019,8 +1019,8 @@
     "pins": [
      "u_dec/_085_/Y"
     ],
-    "activity": 0.75586,
-    "duty": 0.37793
+    "activity": 0.82617,
+    "duty": 0.37792
    },
    {
     "pins": [
@@ -1047,43 +1047,43 @@
     "pins": [
      "u_dec/_090_/Y"
     ],
-    "activity": 0.83789,
-    "duty": 0.41895
+    "activity": 0.91992,
+    "duty": 0.418
    },
    {
     "pins": [
      "u_dec/_091_/Y"
     ],
-    "activity": 0.71289,
-    "duty": 0.35645
+    "activity": 0.75586,
+    "duty": 0.35644
    },
    {
     "pins": [
      "u_dec/_092_/Y"
     ],
-    "activity": 0.73242,
+    "activity": 0.80859,
     "duty": 0.36621
    },
    {
     "pins": [
      "u_dec/_093_/Y"
     ],
-    "activity": 0.77539,
-    "duty": 0.3877
+    "activity": 0.81836,
+    "duty": 0.38856
    },
    {
     "pins": [
      "u_dec/_094_/Y"
     ],
-    "activity": 0.79883,
-    "duty": 0.39941
+    "activity": 0.83203,
+    "duty": 0.39938
    },
    {
     "pins": [
      "u_dec/_095_/Y"
     ],
-    "activity": 0.81836,
-    "duty": 0.40918
+    "activity": 0.85352,
+    "duty": 0.4092
    },
    {
     "pins": [
@@ -1096,57 +1096,57 @@
     "pins": [
      "u_dec/_096_/Y"
     ],
-    "activity": 0.80273,
+    "activity": 0.90625,
     "duty": 0.58887
    },
    {
     "pins": [
      "u_dec/_097_/Y"
     ],
-    "activity": 0.90039,
-    "duty": 0.45996
+    "activity": 0.92383,
+    "duty": 0.46137
    },
    {
     "pins": [
      "u_dec/_098_/Y"
     ],
-    "activity": 0.86133,
-    "duty": 0.43066
+    "activity": 0.87109,
+    "duty": 0.43188
    },
    {
     "pins": [
      "u_dec/_099_/Y"
     ],
-    "activity": 0.88086,
-    "duty": 0.44043
+    "activity": 0.88281,
+    "duty": 0.44042
    },
    {
     "pins": [
      "u_dec/_100_/Y"
     ],
-    "activity": 0.90039,
-    "duty": 0.4502
+    "activity": 0.91211,
+    "duty": 0.45154
    },
    {
     "pins": [
      "u_dec/_101_/Y"
     ],
-    "activity": 0.90039,
-    "duty": 0.46973
+    "activity": 0.96875,
+    "duty": 0.46911
    },
    {
     "pins": [
      "u_dec/_102_/Y"
     ],
-    "activity": 0.90039,
+    "activity": 0.92188,
     "duty": 0.47949
    },
    {
     "pins": [
      "u_dec/_103_/Y"
     ],
-    "activity": 0.90039,
-    "duty": 0.48926
+    "activity": 0.93164,
+    "duty": 0.4889
    },
    {
     "pins": [
@@ -1180,8 +1180,8 @@
     "pins": [
      "u_dec/_109_/Y"
     ],
-    "activity": 0.90039,
-    "duty": 0.51074
+    "activity": 0.91016,
+    "duty": 0.50937
    },
    {
     "pins": [
@@ -1194,15 +1194,15 @@
     "pins": [
      "u_dec/_111_/Y"
     ],
-    "activity": 0.83789,
-    "duty": 0.58105
+    "activity": 0.91797,
+    "duty": 0.582
    },
    {
     "pins": [
      "u_dec/_112_/Y"
     ],
-    "activity": 0.90039,
-    "duty": 0.52051
+    "activity": 0.91992,
+    "duty": 0.52052
    },
    {
     "pins": [
@@ -1222,15 +1222,15 @@
     "pins": [
      "u_dec/_115_/Y"
     ],
-    "activity": 0.90039,
-    "duty": 0.5498
+    "activity": 0.91016,
+    "duty": 0.54982
    },
    {
     "pins": [
      "u_dec/_116_/Y"
     ],
-    "activity": 0.88086,
-    "duty": 0.55957
+    "activity": 0.94727,
+    "duty": 0.56043
    },
    {
     "pins": [
@@ -1271,22 +1271,22 @@
     "pins": [
      "u_dec/_122_/Y"
     ],
-    "activity": 0.81836,
-    "duty": 0.59082
+    "activity": 0.91992,
+    "duty": 0.59183
    },
    {
     "pins": [
      "u_dec/_123_/Y"
     ],
-    "activity": 0.79883,
-    "duty": 0.60059
+    "activity": 0.90039,
+    "duty": 0.60163
    },
    {
     "pins": [
      "u_dec/_124_/Y"
     ],
-    "activity": 0.77539,
-    "duty": 0.6123
+    "activity": 0.92578,
+    "duty": 0.61338
    },
    {
     "pins": [
@@ -1299,22 +1299,22 @@
     "pins": [
      "u_dec/_126_/Y"
     ],
-    "activity": 0.71289,
-    "duty": 0.64355
+    "activity": 0.84766,
+    "duty": 0.64463
    },
    {
     "pins": [
      "u_dec/_127_/Y"
     ],
-    "activity": 0.68945,
-    "duty": 0.65527
+    "activity": 0.83594,
+    "duty": 0.65638
    },
    {
     "pins": [
      "u_dec/_128_/Y"
     ],
-    "activity": 0.64258,
-    "duty": 0.67871
+    "activity": 0.77734,
+    "duty": 0.67979
    },
    {
     "pins": [
@@ -1327,85 +1327,85 @@
     "pins": [
      "u_dec/_129_/X"
     ],
-    "activity": 0.45898,
-    "duty": 0.77051
+    "activity": 0.48047,
+    "duty": 0.77135
    },
    {
     "pins": [
      "u_dec/_130_/Y"
     ],
-    "activity": 0.61914,
-    "duty": 0.69043
+    "activity": 0.66602,
+    "duty": 0.69093
    },
    {
     "pins": [
      "u_dec/_131_/Y"
     ],
-    "activity": 0.5957,
-    "duty": 0.70215
+    "activity": 0.69336,
+    "duty": 0.70276
    },
    {
     "pins": [
      "u_dec/_132_/Y"
     ],
-    "activity": 0.56836,
-    "duty": 0.71582
+    "activity": 0.66602,
+    "duty": 0.71649
    },
    {
     "pins": [
      "u_dec/_133_/Y"
     ],
-    "activity": 0.54492,
-    "duty": 0.72754
+    "activity": 0.62305,
+    "duty": 0.72752
    },
    {
     "pins": [
      "u_dec/_134_/Y"
     ],
-    "activity": 0.51758,
-    "duty": 0.74121
+    "activity": 0.58594,
+    "duty": 0.74201
    },
    {
     "pins": [
      "u_dec/_135_/Y"
     ],
-    "activity": 0.49023,
-    "duty": 0.75488
+    "activity": 0.53711,
+    "duty": 0.75572
    },
    {
     "pins": [
      "u_dec/_136_/Y"
     ],
-    "activity": 0.32227,
-    "duty": 0.83887
+    "activity": 0.37109,
+    "duty": 0.84007
    },
    {
     "pins": [
      "u_dec/_137_/X"
     ],
-    "activity": 0.42773,
-    "duty": 0.78613
+    "activity": 0.44922,
+    "duty": 0.78698
    },
    {
     "pins": [
      "u_dec/_138_/Y"
     ],
-    "activity": 0.39648,
-    "duty": 0.80176
+    "activity": 0.43164,
+    "duty": 0.80256
    },
    {
     "pins": [
      "u_dec/_139_/Y"
     ],
-    "activity": 0.36133,
-    "duty": 0.81934
+    "activity": 0.41602,
+    "duty": 0.82053
    },
    {
     "pins": [
      "u_dec/_140_/Y"
     ],
-    "activity": 0.27539,
-    "duty": 0.8623
+    "activity": 0.32422,
+    "duty": 0.86335
    },
    {
     "pins": [
@@ -1425,8 +1425,8 @@
     "pins": [
      "u_dec/_143_/Y"
     ],
-    "activity": 0.1582,
-    "duty": 0.9209
+    "activity": 0.18164,
+    "duty": 0.92124
    },
    {
     "pins": [

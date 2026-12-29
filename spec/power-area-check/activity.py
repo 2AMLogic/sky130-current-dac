@@ -3,7 +3,7 @@
 
     python3 spec/power-area-check/activity.py        # about a minute
 
-Simulates the as-built netlist (Icarus, unit-delay cell models) with a
+Simulates the as-built netlist (Icarus, a unit delay on every cell) with a
 full-scale sine at bin 461 of 1024 updates at 100 MS/s, counts the toggles on
 every net, and hands them to `klt sta` per instance pin on the routed DEF and
 SPEF at each Liberty corner of flow/request-sta.json. Writes activity.json,
@@ -18,15 +18,19 @@ import math
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 NETLIST = ROOT / "flow/results/dac_digital.asbuilt.v"
+STAGE = HERE.parent / ".sta-stage"
 CYCLES, BIN, PERIOD_NS = 1024, 461, 10.0
-UNIT_DELAY_NS = 0.05  # per cell, so decoder glitches are counted
+UNIT_DELAY_NS = 0.05  # per cell, so decoder glitches are counted (see delayed())
 OUTPUT_PINS = {"X", "Y", "Q"}
+sys.path.insert(0, str(HERE))
+from evidence import matching_sta, publish  # noqa: E402
 
 
 def codes() -> list[int]:
@@ -51,6 +55,27 @@ def instances() -> list[tuple[str, dict[str, str]]]:
     return out
 
 
+def delayed(netlist: str) -> str:
+    """The netlist with UNIT_DELAY_NS on every combinational cell output.
+
+    The functional cell models apply `UNIT_DELAY` to flip-flops only; their
+    gates switch in zero time, which hides glitches.
+    """
+    added: list[tuple[str, str]] = []  # (cell output, net)
+
+    def one(m: re.Match) -> str:
+        tmp = f"delay_tmp_{len(added)}"
+        added.append((tmp, m[2].strip()))
+        return f".{m[1]}({tmp})"
+
+    body = re.sub(r"\.([XY])\(([^()]*)\)", one, netlist)
+    wires = "".join(f" wire {tmp};\n" for tmp, _ in added)
+    assigns = "".join(f" assign #{UNIT_DELAY_NS} {net} = {tmp};\n" for tmp, net in added)
+    first = re.search(r"^ *sky130_fd_sc_hd__", body, re.M).start()
+    head, end, tail = body[first:].rpartition("endmodule")
+    return body[:first] + wires + head + assigns + end + tail
+
+
 def norm(net: str) -> str:
     return net.replace("\\", "").replace(" ", "")
 
@@ -58,6 +83,7 @@ def norm(net: str) -> str:
 def simulate(work: Path) -> Path:
     stim = "\n".join(f"{c:03x}" for c in codes())
     (work / "stim.hex").write_text(stim + "\n")
+    (work / "netlist.v").write_text(delayed(NETLIST.read_text()))
     # Two passes of the record: the first is warm-up, the second is dumped.
     (work / "tb.v").write_text(f"""`timescale 1ns/1ps
 module tb;
@@ -78,7 +104,7 @@ endmodule
 """)
     lib = pdk_root() / "sky130A/libs.ref/sky130_fd_sc_hd/verilog"
     subprocess.run(["iverilog", "-g2012", "-DFUNCTIONAL", f"-DUNIT_DELAY=#{UNIT_DELAY_NS}",
-                    "-o", "tb.vvp", "tb.v", str(NETLIST), str(lib / "primitives.v"),
+                    "-o", "tb.vvp", "tb.v", "netlist.v", str(lib / "primitives.v"),
                     str(lib / "sky130_fd_sc_hd.v")], cwd=work, check=True)
     subprocess.run(["vvp", "tb.vvp"], cwd=work, check=True, stdout=subprocess.DEVNULL)
     return work / "dump.vcd"
@@ -161,20 +187,27 @@ def main() -> None:
     request["spef"] = "../../flow/results/dac_digital.spef"
     request["constraints"].pop("report_ports")
     request["constraints"]["power_activity_pins"] = pins
-    (HERE / "sta.request.json").write_text(json.dumps(request, indent=1) + "\n")
-    report = subprocess.run(["klt", "sta", str(HERE / "sta.request.json"), "--pdk", "sky130A",
-                             "--format", "json"],
-                            cwd=ROOT, capture_output=True, text=True)
-    if report.returncode:
-        raise SystemExit(report.stdout + report.stderr)
-    (HERE / "sta.report.json").write_text(report.stdout)
-    (HERE / "activity.json").write_text(json.dumps({
+    request_text = json.dumps(request, indent=1) + "\n"
+    summary = json.dumps({
         "stimulus": {"updates": CYCLES, "bin": BIN, "period_ns": PERIOD_NS},
         "unit_delay_ns": UNIT_DELAY_NS, "cycles_counted": cycles,
         "pins_annotated": len(pins), "instances": len(cells),
         "output_transitions_per_cycle_mean": round(sum(q) / len(q), 5),
-    }, indent=1) + "\n")
-    print((HERE / "activity.json").read_text())
+    }, indent=1) + "\n"
+    # STA runs on a staged request, at the same depth as this directory so its
+    # relative paths hold. The committed set changes only if the run succeeds.
+    # The stage sits beside this directory so the request's relative paths hold.
+    # Git ignores it, so the report carries no paths to its tool logs.
+    STAGE.mkdir(exist_ok=True)
+    staged = STAGE / "sta.request.json"
+    staged.write_text(request_text)
+    sta = subprocess.run(["klt", "sta", str(staged), "--pdk", "sky130A", "--format", "json"],
+                         cwd=ROOT, capture_output=True, text=True)
+    sys.stderr.write(sta.stderr)
+    report = matching_sta(sta.returncode, sta.stdout, request)
+    publish(HERE, {"sta.request.json": request_text, "sta.report.json": report,
+                   "activity.json": summary})
+    print(summary)
 
 
 if __name__ == "__main__":

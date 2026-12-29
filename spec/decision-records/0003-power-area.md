@@ -17,7 +17,7 @@ drivers, bias circuit or block layout.
 ## Decision
 
 1. **Row 12**: at most **15 mW**, maximum over PVT, at the section 10
-   condition. No typical value is graded. The rolled-up maximum is 9.86 mW and
+   condition. No typical value is graded. The rolled-up maximum is 9.87 mW and
    the typical 6.45 mW; 4.32 mW of the maximum is assumed terms, of which the
    switch drivers are 4.06 mW.
 2. **Row 13**: at most **0.35 mm²**, the bounding rectangle of section 10. The

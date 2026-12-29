@@ -34,14 +34,14 @@ the sizing evidence at this size and may revise it.
 | Bias: resistor (sense) branch | calculated | VDD | 1.800 V × 19.47 µA | 0.035 | 1.980 V × 21.51 µA | 0.043 | max: I at 2.2 mA full scale | bias-interface.md §4 |
 | Bias: PMOS mirror into array diode | calculated | VDD | 1.800 V × 19.47 µA | 0.035 | 1.980 V × 21.51 µA | 0.043 | as above | bias-interface.md §3 |
 | Bias: cascode gate voltage | assumed | VDD | 1.800 V × 20 µA | 0.036 | 1.980 V × 40 µA | 0.079 | no circuit exists | sim/unit-cell/RECORD.md |
-| Amplifier, incl. its 5 µA `ibias` | simulated (sibling) | VDD | 1.800 V × 65 µA | 0.117 | 1.980 V × 66.68 µA | 0.132 | typ: sibling figure at 1.8 V; max: SF 125 °C 1.98 V | `sky130-opamp@29f45cb` spec §2 |
+| Amplifier, incl. its 5 µA `ibias` | simulated (sibling) | VDD | 1.800 V × 65.74 µA | 0.118 | 1.980 V × 66.68 µA | 0.132 | typ: TT 27 °C 1.8 V; max: SF 125 °C 1.98 V | `sky130-opamp@29f45cb`: typ record `20261011-194651-046fe81-86146b`, max spec §2 |
 | `VREF` divider | calculated | `VREF` pin | 1.200 V × 2 µA | 0.002 | 1.224 V × 2.49 µA | 0.003 | max: VREF top, PDK resistor corners | bias-interface.md §3 |
 | Reference source (reserve) | assumed | 3.3 V | 3.300 V × 50 µA | 0.165 | 3.630 V × 50 µA | 0.181 | sibling Iq target | `sky130-bandgap@86af3fd` README |
 | Switch drivers, 67 lines | assumed | VDD | 650.3 × 4 × 1.99 fF × (1.80 V)² × 100 MHz | 1.676 | 650.3 × 8 × 1.99 fF × (1.98 V)² × 100 MHz | 4.055 | no driver exists | sim/unit-cell/gen.py, model card |
-| Decoder, registers, clock tree | simulated (gate level) | VDD | 1.80 V, `klt sta` | 0.779 | `ff_100C_1v95` × (1.98 / 1.95)² | 0.971 | typ tt_025C_1v80; max ff_100C_1v95, voltage scaled | power-area-check/sta.report.json |
-| **Total** | | | | **6.45** | | **9.86** | | |
+| Decoder, registers, clock tree | simulated (gate level) | VDD | 1.80 V, `klt sta` | 0.784 | `ff_100C_1v95` × (1.98 / 1.95)² | 0.977 | typ tt_025C_1v80; max ff_100C_1v95, voltage scaled | power-area-check/sta.report.json |
+| **Total** | | | | **6.45** | | **9.87** | | |
 
-Proposed maximum budget **15 mW**: 5.14 mW above the rolled-up maximum (1.52 ×). Assumed terms are 4.32 mW of that maximum.
+Proposed maximum budget **15 mW**: 5.13 mW above the rolled-up maximum (1.52 ×). Assumed terms are 4.32 mW of that maximum.
 
 ### Area
 
@@ -69,13 +69,17 @@ Estimate **0.248 mm²**, of which 0.119 mm² is measured rectangles. Proposed bu
   bounds each output only at its full-current code, and no row grades the off
   side (spec section 6).
 - **Digital** is gate-level switching activity (Icarus, as-built netlist, cell
-  models with a 0.05 ns unit delay, so glitch counts are approximate) applied
+  models, with 0.05 ns on every cell output: the models delay only the
+  flip-flops, so `activity.py` adds the delay to the gates) applied
   pin by pin to the routed DEF and SPEF at five Liberty corners. It includes a
   0.02 pF stand-in load on each output. Wire parasitics are nominal only. **No
   `sky130_fd_sc_hd` set covers 125 °C at these voltages, and the highest is
   1.95 V**: the maximum is the largest of the five corners scaled by V², not a
   run at 125 °C or 1.98 V. The earlier 0.429 mW in
   `flow/results/par.report.json` used default activity and estimated wires.
+  **Glitch counts are approximate**: every cell has the same delay, wire delay
+  is ignored and pulses shorter than 0.05 ns are dropped. This is not an
+  SDF-annotated run, and its glitch power is not a bound.
 - **Switch drivers** do not exist. The gate capacitance (Cox × W × L plus
   overlap) is calculated; the factor of 4 (typical) or 8 (maximum) for wiring
   and the driver's own capacitance is a guess. The count of switched cells is

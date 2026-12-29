@@ -111,3 +111,4 @@ sim/pdk.local.json
 
 # layout/verify.py scratch
 .verify-build/
+spec/.sta-stage/

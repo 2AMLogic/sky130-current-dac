@@ -70,53 +70,53 @@
       "content_hash": "sha256:ffe7ae9f85a44bcb517b0299f47907b8a2aeb1ed200b48ad4cd79e296403da4e",
       "role": "layout"
     },
-    "request_sha256": "a7f57d03afedbc9fd3bfad8f80e25471803af7593d28be19b6c2023f482e8ea5"
+    "request_sha256": "080ad9d010fda29426472945a5589e72a58b13f87df2ba9100a7a669172adfc1"
   },
   "corners": [
     {
       "corner": "ss_n40C_1v60",
       "engine_log": {
-        "invocation_id": "b1e80a1c58694e1d91e8c4999c62bf80",
+        "invocation_id": "e707aa7730614901ae9b505538bfe254",
         "script_name": "sta_dac_digital__ss_n40C_1v60.tcl",
         "script_path": {
-          "path": "spec/power-area-check/.klt/sta/sta_dac_digital__ss_n40C_1v60.tcl",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
-        "script_sha256": "ed601ccf42735da075037ef311c0c628256c027af2fe2aef87a2c789418b2768",
+        "script_sha256": "850b229b476c5dc84fbcb747a79510eb11564fd27e204faab31403d480bfeba5",
         "metrics_path": {
-          "path": "spec/power-area-check/.klt/sta/dac_digital__ss_n40C_1v60_metrics.json",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "argv": [
           "openroad",
           "-no_init",
           "-exit",
           "-metrics",
-          "spec/power-area-check/.klt/sta/dac_digital__ss_n40C_1v60_metrics.json",
-          "spec/power-area-check/.klt/sta/sta_dac_digital__ss_n40C_1v60.tcl"
+          "<external>",
+          "<external>"
         ],
         "env_overrides": {
-          "KLT_OPENROAD_INVOCATION_ID": "b1e80a1c58694e1d91e8c4999c62bf80",
-          "KLT_OPENROAD_CIDFILE": "spec/power-area-check/.klt/sta/openroad-logs/b1e80a1c58694e1d91e8c4999c62bf80/container.cid"
+          "KLT_OPENROAD_INVOCATION_ID": "e707aa7730614901ae9b505538bfe254",
+          "KLT_OPENROAD_CIDFILE": "<external>"
         },
         "outcome": "exited",
         "returncode": 0,
         "container_id": null,
         "directory": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/b1e80a1c58694e1d91e8c4999c62bf80",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "stdout_path": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/b1e80a1c58694e1d91e8c4999c62bf80/stdout.log",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "stderr_path": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/b1e80a1c58694e1d91e8c4999c62bf80/stderr.log",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "metadata_path": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/b1e80a1c58694e1d91e8c4999c62bf80/invocation.json",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "retention_errors": []
       },
@@ -215,7 +215,7 @@
         ]
       },
       "clock_skew_ns": 0,
-      "estimated_power_mw": 0.5979,
+      "estimated_power_mw": 0.6013,
       "power_basis": {
         "activity_source": "pins",
         "activity": null,
@@ -434,22 +434,22 @@
         }
       },
       "power_breakdown_mw": {
-        "internal": 0.348899,
-        "switching": 0.249034,
-        "leakage": 1.48544e-07,
-        "total": 0.597934,
+        "internal": 0.350659,
+        "switching": 0.250633,
+        "leakage": 1.48541e-07,
+        "total": 0.601293,
         "by_group": {
           "sequential": {
-            "internal": 0.278,
+            "internal": 0.279,
             "switching": 0.129,
             "leakage": 9.07e-08,
-            "total": 0.407
+            "total": 0.408
           },
           "combinational": {
-            "internal": 0.0327,
-            "switching": 0.0676,
+            "internal": 0.0339,
+            "switching": 0.0692,
             "leakage": 4.47e-08,
-            "total": 0.1
+            "total": 0.103
           },
           "clock": {
             "internal": 0.0382,
@@ -625,47 +625,47 @@
     {
       "corner": "ss_100C_1v60",
       "engine_log": {
-        "invocation_id": "1dc586a6a5f243ecaebdb1cc3e5b225d",
+        "invocation_id": "d1935497745646778f2ca8ac891e3b94",
         "script_name": "sta_dac_digital__ss_100C_1v60.tcl",
         "script_path": {
-          "path": "spec/power-area-check/.klt/sta/sta_dac_digital__ss_100C_1v60.tcl",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
-        "script_sha256": "26da9aed58ddd385fe440caa41d8607c6b5fb6c954331a809f8245d3757a7e0b",
+        "script_sha256": "e13ca994439a0b713f6d58c70f192c77aa99b6401717a1ba2dcb5feb30c8d5ca",
         "metrics_path": {
-          "path": "spec/power-area-check/.klt/sta/dac_digital__ss_100C_1v60_metrics.json",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "argv": [
           "openroad",
           "-no_init",
           "-exit",
           "-metrics",
-          "spec/power-area-check/.klt/sta/dac_digital__ss_100C_1v60_metrics.json",
-          "spec/power-area-check/.klt/sta/sta_dac_digital__ss_100C_1v60.tcl"
+          "<external>",
+          "<external>"
         ],
         "env_overrides": {
-          "KLT_OPENROAD_INVOCATION_ID": "1dc586a6a5f243ecaebdb1cc3e5b225d",
-          "KLT_OPENROAD_CIDFILE": "spec/power-area-check/.klt/sta/openroad-logs/1dc586a6a5f243ecaebdb1cc3e5b225d/container.cid"
+          "KLT_OPENROAD_INVOCATION_ID": "d1935497745646778f2ca8ac891e3b94",
+          "KLT_OPENROAD_CIDFILE": "<external>"
         },
         "outcome": "exited",
         "returncode": 0,
         "container_id": null,
         "directory": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/1dc586a6a5f243ecaebdb1cc3e5b225d",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "stdout_path": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/1dc586a6a5f243ecaebdb1cc3e5b225d/stdout.log",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "stderr_path": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/1dc586a6a5f243ecaebdb1cc3e5b225d/stderr.log",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "metadata_path": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/1dc586a6a5f243ecaebdb1cc3e5b225d/invocation.json",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "retention_errors": []
       },
@@ -764,7 +764,7 @@
         ]
       },
       "clock_skew_ns": 0,
-      "estimated_power_mw": 0.616,
+      "estimated_power_mw": 0.6195,
       "power_basis": {
         "activity_source": "pins",
         "activity": null,
@@ -983,10 +983,10 @@
         }
       },
       "power_breakdown_mw": {
-        "internal": 0.359072,
-        "switching": 0.255614,
-        "leakage": 0.00130713,
-        "total": 0.615993,
+        "internal": 0.360915,
+        "switching": 0.257293,
+        "leakage": 0.0013071,
+        "total": 0.619515,
         "by_group": {
           "sequential": {
             "internal": 0.283,
@@ -995,10 +995,10 @@
             "total": 0.413
           },
           "combinational": {
-            "internal": 0.0358,
-            "switching": 0.0709,
+            "internal": 0.0372,
+            "switching": 0.0726,
             "leakage": 0.000256,
-            "total": 0.107
+            "total": 0.11
           },
           "clock": {
             "internal": 0.0406,
@@ -1174,47 +1174,47 @@
     {
       "corner": "tt_025C_1v80",
       "engine_log": {
-        "invocation_id": "5a73317c78914933b92e9c5369e6146e",
+        "invocation_id": "9417d102fb7b49aca7b9b5ff552af600",
         "script_name": "sta_dac_digital__tt_025C_1v80.tcl",
         "script_path": {
-          "path": "spec/power-area-check/.klt/sta/sta_dac_digital__tt_025C_1v80.tcl",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
-        "script_sha256": "b79968bce3da10d8713dce8a6b71533fa5ff956d609028badbb8c47b9c7689cf",
+        "script_sha256": "90df22c769c02ef27ddf9ef755bd751a167c26a6ad6d7fc279f93fa38c6f0ad2",
         "metrics_path": {
-          "path": "spec/power-area-check/.klt/sta/dac_digital__tt_025C_1v80_metrics.json",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "argv": [
           "openroad",
           "-no_init",
           "-exit",
           "-metrics",
-          "spec/power-area-check/.klt/sta/dac_digital__tt_025C_1v80_metrics.json",
-          "spec/power-area-check/.klt/sta/sta_dac_digital__tt_025C_1v80.tcl"
+          "<external>",
+          "<external>"
         ],
         "env_overrides": {
-          "KLT_OPENROAD_INVOCATION_ID": "5a73317c78914933b92e9c5369e6146e",
-          "KLT_OPENROAD_CIDFILE": "spec/power-area-check/.klt/sta/openroad-logs/5a73317c78914933b92e9c5369e6146e/container.cid"
+          "KLT_OPENROAD_INVOCATION_ID": "9417d102fb7b49aca7b9b5ff552af600",
+          "KLT_OPENROAD_CIDFILE": "<external>"
         },
         "outcome": "exited",
         "returncode": 0,
         "container_id": null,
         "directory": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/5a73317c78914933b92e9c5369e6146e",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "stdout_path": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/5a73317c78914933b92e9c5369e6146e/stdout.log",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "stderr_path": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/5a73317c78914933b92e9c5369e6146e/stderr.log",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "metadata_path": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/5a73317c78914933b92e9c5369e6146e/invocation.json",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "retention_errors": []
       },
@@ -1313,7 +1313,7 @@
         ]
       },
       "clock_skew_ns": 0,
-      "estimated_power_mw": 0.7794,
+      "estimated_power_mw": 0.7839,
       "power_basis": {
         "activity_source": "pins",
         "activity": null,
@@ -1532,22 +1532,22 @@
         }
       },
       "power_breakdown_mw": {
-        "internal": 0.451504,
-        "switching": 0.327926,
-        "leakage": 8.2827e-07,
-        "total": 0.779431,
+        "internal": 0.453833,
+        "switching": 0.330087,
+        "leakage": 8.28259e-07,
+        "total": 0.783921,
         "by_group": {
           "sequential": {
             "internal": 0.36,
             "switching": 0.164,
             "leakage": 5.61e-07,
-            "total": 0.523
+            "total": 0.524
           },
           "combinational": {
-            "internal": 0.0435,
-            "switching": 0.0906,
+            "internal": 0.0452,
+            "switching": 0.0927,
             "leakage": 1.97e-07,
-            "total": 0.134
+            "total": 0.138
           },
           "clock": {
             "internal": 0.0482,
@@ -1723,47 +1723,47 @@
     {
       "corner": "ff_n40C_1v95",
       "engine_log": {
-        "invocation_id": "54bd7332ea304c7f995b1303fedcf46a",
+        "invocation_id": "5f2a6f272aed468ea90641664cddf6f6",
         "script_name": "sta_dac_digital__ff_n40C_1v95.tcl",
         "script_path": {
-          "path": "spec/power-area-check/.klt/sta/sta_dac_digital__ff_n40C_1v95.tcl",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
-        "script_sha256": "0cb89d9eb1e78fea58bacb993459fdab973c618e5b3e1f33c7ec56d27a2f96f7",
+        "script_sha256": "247234572643b77fc7d40d7a7a9157889ce1c1d36be412974f027406436ccdec",
         "metrics_path": {
-          "path": "spec/power-area-check/.klt/sta/dac_digital__ff_n40C_1v95_metrics.json",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "argv": [
           "openroad",
           "-no_init",
           "-exit",
           "-metrics",
-          "spec/power-area-check/.klt/sta/dac_digital__ff_n40C_1v95_metrics.json",
-          "spec/power-area-check/.klt/sta/sta_dac_digital__ff_n40C_1v95.tcl"
+          "<external>",
+          "<external>"
         ],
         "env_overrides": {
-          "KLT_OPENROAD_INVOCATION_ID": "54bd7332ea304c7f995b1303fedcf46a",
-          "KLT_OPENROAD_CIDFILE": "spec/power-area-check/.klt/sta/openroad-logs/54bd7332ea304c7f995b1303fedcf46a/container.cid"
+          "KLT_OPENROAD_INVOCATION_ID": "5f2a6f272aed468ea90641664cddf6f6",
+          "KLT_OPENROAD_CIDFILE": "<external>"
         },
         "outcome": "exited",
         "returncode": 0,
         "container_id": null,
         "directory": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/54bd7332ea304c7f995b1303fedcf46a",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "stdout_path": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/54bd7332ea304c7f995b1303fedcf46a/stdout.log",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "stderr_path": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/54bd7332ea304c7f995b1303fedcf46a/stderr.log",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "metadata_path": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/54bd7332ea304c7f995b1303fedcf46a/invocation.json",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "retention_errors": []
       },
@@ -1862,7 +1862,7 @@
         ]
       },
       "clock_skew_ns": 0,
-      "estimated_power_mw": 0.9029,
+      "estimated_power_mw": 0.908,
       "power_basis": {
         "activity_source": "pins",
         "activity": null,
@@ -2081,22 +2081,22 @@
         }
       },
       "power_breakdown_mw": {
-        "internal": 0.515116,
-        "switching": 0.387807,
-        "leakage": 1.51733e-06,
-        "total": 0.902924,
+        "internal": 0.517574,
+        "switching": 0.390406,
+        "leakage": 1.51731e-06,
+        "total": 0.907982,
         "by_group": {
           "sequential": {
-            "internal": 0.415,
+            "internal": 0.416,
             "switching": 0.192,
             "leakage": 9.72e-07,
             "total": 0.607
           },
           "combinational": {
-            "internal": 0.0464,
-            "switching": 0.108,
+            "internal": 0.0481,
+            "switching": 0.11,
             "leakage": 3.9e-07,
-            "total": 0.154
+            "total": 0.158
           },
           "clock": {
             "internal": 0.054,
@@ -2272,47 +2272,47 @@
     {
       "corner": "ff_100C_1v95",
       "engine_log": {
-        "invocation_id": "c1f945e33f6745ad8e07d8e87c50ecf4",
+        "invocation_id": "39e3a78769ca442394727096fed4d0e5",
         "script_name": "sta_dac_digital__ff_100C_1v95.tcl",
         "script_path": {
-          "path": "spec/power-area-check/.klt/sta/sta_dac_digital__ff_100C_1v95.tcl",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
-        "script_sha256": "8acc6c756985897cf3a37aae4686d05c7699f29da5639132ec921a026835ab3b",
+        "script_sha256": "170ddd9ccc89447b9d27f5bb9a996f02f84770d7abe1ec59e9476e3623de47b6",
         "metrics_path": {
-          "path": "spec/power-area-check/.klt/sta/dac_digital__ff_100C_1v95_metrics.json",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "argv": [
           "openroad",
           "-no_init",
           "-exit",
           "-metrics",
-          "spec/power-area-check/.klt/sta/dac_digital__ff_100C_1v95_metrics.json",
-          "spec/power-area-check/.klt/sta/sta_dac_digital__ff_100C_1v95.tcl"
+          "<external>",
+          "<external>"
         ],
         "env_overrides": {
-          "KLT_OPENROAD_INVOCATION_ID": "c1f945e33f6745ad8e07d8e87c50ecf4",
-          "KLT_OPENROAD_CIDFILE": "spec/power-area-check/.klt/sta/openroad-logs/c1f945e33f6745ad8e07d8e87c50ecf4/container.cid"
+          "KLT_OPENROAD_INVOCATION_ID": "39e3a78769ca442394727096fed4d0e5",
+          "KLT_OPENROAD_CIDFILE": "<external>"
         },
         "outcome": "exited",
         "returncode": 0,
         "container_id": null,
         "directory": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/c1f945e33f6745ad8e07d8e87c50ecf4",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "stdout_path": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/c1f945e33f6745ad8e07d8e87c50ecf4/stdout.log",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "stderr_path": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/c1f945e33f6745ad8e07d8e87c50ecf4/stderr.log",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "metadata_path": {
-          "path": "spec/power-area-check/.klt/sta/openroad-logs/c1f945e33f6745ad8e07d8e87c50ecf4/invocation.json",
-          "scope": "repo"
+          "path": null,
+          "scope": "external"
         },
         "retention_errors": []
       },
@@ -2411,7 +2411,7 @@
         ]
       },
       "clock_skew_ns": 0,
-      "estimated_power_mw": 0.9417,
+      "estimated_power_mw": 0.9473,
       "power_basis": {
         "activity_source": "pins",
         "activity": null,
@@ -2630,22 +2630,22 @@
         }
       },
       "power_breakdown_mw": {
-        "internal": 0.547315,
-        "switching": 0.391887,
-        "leakage": 0.00246701,
-        "total": 0.941669,
+        "internal": 0.550264,
+        "switching": 0.394533,
+        "leakage": 0.00246694,
+        "total": 0.947263,
         "by_group": {
           "sequential": {
-            "internal": 0.431,
+            "internal": 0.432,
             "switching": 0.192,
             "leakage": 0.00182,
-            "total": 0.625
+            "total": 0.626
           },
           "combinational": {
-            "internal": 0.0558,
-            "switching": 0.11,
+            "internal": 0.0578,
+            "switching": 0.112,
             "leakage": 0.000488,
-            "total": 0.166
+            "total": 0.171
           },
           "clock": {
             "internal": 0.0603,

@@ -1,8 +1,13 @@
 """The power and area roll-up matches its document and fits the proposed budgets."""
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 import power_area as pa
+import evidence  # on the path once power_area is imported
 
 
 class PowerArea(unittest.TestCase):
@@ -23,6 +28,39 @@ class PowerArea(unittest.TestCase):
         spec = (pa.HERE / "target-spec.md").read_text()
         self.assertIn(f"≤ {pa.POWER_BUDGET_MW:g} maximum", spec)
         self.assertIn(f"≤ {pa.AREA_BUDGET_MM2:g}", spec)
+
+    def test_report_for_another_request_is_rejected(self):
+        request = pa.load("sta.request.json")
+        request["constraints"]["clock_period_ns"] = 9.0
+        real = pa.load
+        with mock.patch.object(pa, "load",
+                               lambda n: request if n == "sta.request.json" else real(n)):
+            with self.assertRaises(ValueError):
+                pa.digital_mw()
+
+
+class Evidence(unittest.TestCase):
+    def test_only_a_successful_clean_drc_is_accepted(self):
+        clean = json.dumps({"status": "clean", "violation_count": 0})
+        dirty = json.dumps({"status": "violations", "violation_count": 1})
+        self.assertEqual(evidence.clean_drc(0, clean), clean)
+        for code, out in ((3, dirty), (0, dirty), (1, clean), (0, ""), (0, "{}")):
+            with self.assertRaises(SystemExit):
+                evidence.clean_drc(code, out)
+
+    def test_only_a_successful_sta_on_this_request_is_accepted(self):
+        request = {"a": 1}
+        digest = evidence.request_sha256(request)
+        ok = json.dumps({"status": "ok", "provenance": {"request_sha256": digest}})
+        self.assertEqual(evidence.matching_sta(0, ok, request), ok)
+        for code, out, req in ((1, ok, request), (0, "", request), (0, ok, {"a": 2})):
+            with self.assertRaises(SystemExit):
+                evidence.matching_sta(code, out, req)
+
+    def test_publish_replaces_the_whole_set(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            evidence.publish(Path(tmp), {"a": "1", "b": "2"})
+            self.assertEqual(sorted(p.name for p in Path(tmp).iterdir()), ["a", "b"])
 
 
 if __name__ == "__main__":
