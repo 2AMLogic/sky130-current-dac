@@ -1,7 +1,6 @@
 """Command-line entry point wiring the generic core together.
 
-GENERIC CORE. Three subcommands, each a thin driver over the modules next to
-this file:
+Each subcommand drives the modules next to this file:
 
     list      discover(sim/) and print every experiment with a testbench
     run       load a testbench, select its corners (--corners if given, else
@@ -29,6 +28,8 @@ this file:
               preflight as ``run`` (after corner/PDK resolution, before any
               workspace or grid); --allow-toolchain-drift overrides drift
               with a printed warning but never malformed pins.
+    mismatch  compare total NFET current across seeded draws of the
+              instance-mismatch bench at tt_mm and tt. See sim/README.md.
 
 Scratch workspaces: every ``run`` / ``selftest`` invocation simulates in its
 own freshly created directory under the scratch parent -- ``--workdir`` when
@@ -59,6 +60,7 @@ import tempfile
 from pathlib import Path
 
 from . import HARNESS_VERSION
+from . import mismatch
 from . import toolchain as toolchain_mod
 from .corners import (
     Corner,
@@ -239,12 +241,6 @@ def _toolchain_preflight(
     ``warn_on_override`` prints the drift when it is overridden (for
     commands with no saved Environment section to record it in).
     """
-    try:
-        ngspice = ngspice_version()
-    except NgspiceMissing as exc:
-        print(str(exc), file=sys.stderr)
-        return 1
-
     try:  # a malformed pin file must not read as a satisfied toolchain
         pins = toolchain_mod.load_pins(SIM_DIR)
     except toolchain_mod.PinsError as exc:
@@ -252,7 +248,20 @@ def _toolchain_preflight(
               "Fix sim/toolchain.json (or remove the bad key); nothing was simulated.",
               file=sys.stderr)
         return 1
-    drifts = toolchain_mod.check(pdk.version, ngspice, sys.version.split()[0], pins)
+    # The model identity is on disk. Refuse an incompatible install even
+    # when ngspice is missing, without invoking its version probe.
+    python = sys.version.split()[0]
+    host_pins = {k: v for k, v in pins.items() if k != "ngspice_min_major"}
+    drifts = toolchain_mod.check(pdk.version, "", python, host_pins)
+    if drifts and not allow_drift:
+        print(toolchain_mod.format_drifts(drifts), file=sys.stderr)
+        return 3
+    try:
+        ngspice = ngspice_version()
+    except NgspiceMissing as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    drifts = toolchain_mod.check(pdk.version, ngspice, python, pins)
     if drifts and not allow_drift:
         print(toolchain_mod.format_drifts(drifts), file=sys.stderr)
         return 3
@@ -300,6 +309,9 @@ def cmd_run(args: argparse.Namespace) -> int:
 
     temperatures = tb.temperatures_c
     supplies = supply_points(tb.nominal_supply_v, tb.supply_tolerance)
+    if args.nominal_vt:
+        temperatures = (27.0,)
+        supplies = [tb.nominal_supply_v]
     points = build_grid(corners, temperatures, supplies)
     try:  # before any record/bundle is reserved or worker launched
         check_unique_artifact_ids(points)
@@ -579,6 +591,28 @@ def _int_at_least(minimum: int):
     return parse
 
 
+def cmd_mismatch(args: argparse.Namespace) -> int:
+    if args.seed + args.draws - 1 > 2**31 - 1:
+        print("error: last seed exceeds ngspice's signed integer range", file=sys.stderr)
+        return 2
+    pdk = _resolve_pdk()
+    if pdk is None:
+        return 1
+    pre = _toolchain_preflight(pdk, allow_drift=False)
+    if isinstance(pre, int):
+        return pre
+    try:
+        tb = load(SIM_DIR / "instance-mismatch")
+        workdir = _allocate_workspace(tb.experiment_dir / "_build", "mismatch")
+        if workdir is None:
+            return 1
+        mismatch.run(tb, pdk, pre[0], workdir, args.seed, args.draws, args.jobs, args.record)
+    except (OSError, ValueError, NgspiceMissing) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="sim-harness", description=__doc__)
     parser.add_argument("--version", action="version", version=f"sim-harness-core {HARNESS_VERSION}")
@@ -594,6 +628,8 @@ def build_parser() -> argparse.ArgumentParser:
                             "manifest's 'corners' (default: the manifest's selection)")
     p_run.add_argument("--jobs", type=_int_at_least(1), default=1)
     p_run.add_argument("--num-threads", type=_int_at_least(0), default=0)
+    p_run.add_argument("--nominal-vt", action="store_true",
+                       help="run the selected process corners at 27 C and nominal supply")
     p_run.add_argument("--workdir", default="",
                        help="parent directory for this run's own scratch workspace "
                             "(default: sim/<slug>/_build/)")
@@ -623,6 +659,13 @@ def build_parser() -> argparse.ArgumentParser:
                             help="proceed despite toolchain drift (printed as a warning; "
                                  "malformed pins still fail)")
     p_selftest.set_defaults(func=cmd_selftest)
+
+    p_mc = sub.add_parser("mismatch", help="compare NFET multiplicity at tt_mm and tt")
+    p_mc.add_argument("--seed", type=_int_at_least(1), default=1, help="first ngspice seed")
+    p_mc.add_argument("--draws", type=_int_at_least(2), default=256, help="draws per corner")
+    p_mc.add_argument("--jobs", type=_int_at_least(1), default=1)
+    p_mc.add_argument("--record", action="store_true", help="append a record and per-seed currents")
+    p_mc.set_defaults(func=cmd_mismatch)
 
     return parser
 

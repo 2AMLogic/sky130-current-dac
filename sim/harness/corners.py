@@ -105,6 +105,12 @@ def register_corner(
         CORNER_SETS[set_name] = CORNER_SETS.get(set_name, ()) + (name,)
 
 
+# The combined sky130 library supplies a local-mismatch section for each
+# MOS corner. Keep statistical draws out of the deterministic MOS sweep.
+for _name in CORNER_SETS["mos"]:
+    register_corner(f"{_name}_mm", (f"{_name}_mm",), f"{_name} with local mismatch")
+
+
 def register_corner_set(name: str, corner_names: tuple[str, ...]) -> None:
     """Extension point: name a group of (already-registered) corners."""
     unknown = [c for c in corner_names if c not in CORNERS]
