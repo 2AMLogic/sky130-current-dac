@@ -26,6 +26,9 @@ becomes `(code > i) && (i != 0)`, which sticks `t[0]` low. Recorded verdict in
 `functional/mutation.report.json`: `killed_count: 1`, `survived_count: 0`,
 killed by `test_all_codes_and_major_carries`.
 
+The pull-request workflow runs the RTL row's sources and testbench with cocotb
+alone (`functional/run_rtl.py`); that run is a check, not a recorded verdict.
+
 ## Routed netlist checks (issue #4)
 
 - `lvs/`: `klt extract` with standard cells abstracted, then `klt lvs` against

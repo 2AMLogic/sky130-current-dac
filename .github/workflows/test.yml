@@ -18,3 +18,10 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Test bias budget
         run: python3 -m unittest discover -s spec -v
+      - name: Test digital RTL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+          python3 -m venv "$RUNNER_TEMP/rtl-venv"
+          "$RUNNER_TEMP/rtl-venv/bin/pip" install cocotb==2.0.1
+          "$RUNNER_TEMP/rtl-venv/bin/python" verification/functional/run_rtl.py "$RUNNER_TEMP/rtl-build"

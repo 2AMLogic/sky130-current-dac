@@ -315,11 +315,17 @@ def axis_sensitivity(results: list[PointResult], measure_names: list[str]) -> di
     ok = [r for r in results if r.status == "ok"]
     points = [(r.point.as_dict(), r.measurements) for r in ok]
 
+    statistical = {r.point.corner.name for r in ok if r.point.corner.mismatch_of}
+
     out: dict[str, dict] = {}
     for name in measure_names:
         per_axis: dict[str, dict] = {}
-        rows = [(p, m[name]) for p, m in points if name in m]
+        all_rows = [(p, m[name]) for p, m in points if name in m]
         for axis in AXES:
+            # A mismatch draw differs from its process corner by chance, not
+            # by process: it must not count as sweeping the process axis.
+            rows = ([r for r in all_rows if r[0]["corner"] not in statistical]
+                    if axis == "process" else all_rows)
             levels = {_AXIS_LEVEL[axis](p) for p, _ in rows}
             groups: dict[tuple, list[float]] = defaultdict(list)
             for point, value in rows:
@@ -612,6 +618,7 @@ def matrix_conformance(tb: Testbench, points) -> dict:
     temps = {round(p.temp_c, 6) for p in points}
     supplies = {round(p.vdd, 6) for p in points}
     process = {p.corner.name for p in points}
+    underlying = {p.corner.process for p in points}
 
     required_temps = {round(t, 6) for t in DEFAULT_TEMPERATURES_C}
     nominal = tb.nominal_supply_v
@@ -630,9 +637,9 @@ def matrix_conformance(tb: Testbench, points) -> dict:
         missing.append(
             "supply: missing " + ", ".join(f"{v:.2f} V" for v in sorted(required_supplies - supplies))
         )
-    if len(process) < MIN_PROCESS_CORNERS:
+    if len(underlying) < MIN_PROCESS_CORNERS:
         missing.append(
-            f"process: only {len(process)} corner(s) ({', '.join(sorted(process))}); "
+            f"process: only {len(underlying)} corner(s) ({', '.join(sorted(underlying))}); "
             f"at least {MIN_PROCESS_CORNERS} expected"
         )
 

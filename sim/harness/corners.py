@@ -38,7 +38,7 @@ as-is). Two ways to extend:
 from __future__ import annotations
 
 import itertools
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 # Default PVT axes. A block's own CLAUDE.md / spec should state its PVT
 # requirement explicitly; these are reasonable open-PDK defaults to start
@@ -57,11 +57,23 @@ FAMILIES: tuple[str, ...] = ("mos",)
 @dataclass(frozen=True)
 class Corner:
     """A named process corner: an ordered list of model ``.lib`` sections,
-    one per entry in :data:`FAMILIES`."""
+    one per entry in :data:`FAMILIES`.
+
+    ``mismatch_of`` names the process corner a local-mismatch variant draws
+    from. Turning mismatch on is a statistical mode, not another process, so
+    matrix coverage counts :attr:`process` and process-axis sensitivity
+    (the self-test included) ignores these variants.
+    """
 
     name: str
     sections: tuple[str, ...]
     description: str = ""
+    mismatch_of: str = ""
+
+    @property
+    def process(self) -> str:
+        """The process corner this one simulates, whatever its mode."""
+        return self.mismatch_of or self.name
 
 
 #: The classic five MOS corners. Section names match FAMILIES = ("mos",);
@@ -86,7 +98,8 @@ DEFAULT_CORNER_SET = "mos"
 
 
 def register_corner(
-    name: str, sections: tuple[str, ...], description: str = "", *, sets: tuple[str, ...] = ()
+    name: str, sections: tuple[str, ...], description: str = "", *, sets: tuple[str, ...] = (),
+    mismatch_of: str = "",
 ) -> None:
     """Extension point: add a block-specific corner (and optionally the
     corner set(s) it belongs to) on top of the generic core.
@@ -100,7 +113,7 @@ def register_corner(
             f"corner {name!r}: {len(sections)} section(s) given, "
             f"expected one per family {FAMILIES!r}"
         )
-    CORNERS[name] = Corner(name=name, sections=sections, description=description)
+    CORNERS[name] = Corner(name, sections, description, mismatch_of)
     for set_name in sets:
         CORNER_SETS[set_name] = CORNER_SETS.get(set_name, ()) + (name,)
 
@@ -108,7 +121,8 @@ def register_corner(
 # The combined sky130 library supplies a local-mismatch section for each
 # MOS corner. Keep statistical draws out of the deterministic MOS sweep.
 for _name in CORNER_SETS["mos"]:
-    register_corner(f"{_name}_mm", (f"{_name}_mm",), f"{_name} with local mismatch")
+    register_corner(f"{_name}_mm", (f"{_name}_mm",), f"{_name} with local mismatch",
+                    mismatch_of=_name)
 
 
 def register_corner_set(name: str, corner_names: tuple[str, ...]) -> None:
@@ -216,7 +230,7 @@ def sabotage(corner_list: list[Corner]) -> list[Corner]:
     """
     typical = CORNERS["tt"].sections
     return [
-        Corner(name=corner.name, sections=typical, description=f"SABOTAGED ({corner.description})")
+        replace(corner, sections=typical, description=f"SABOTAGED ({corner.description})")
         for corner in corner_list
     ]
 

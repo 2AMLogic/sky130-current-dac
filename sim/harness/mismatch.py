@@ -8,7 +8,13 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 
 from .corners import PvtPoint, resolve_corners
-from .report import finalize_bundle, git_provenance, reserve_record_id
+from .report import (
+    RAW_EVIDENCE_COMMITTED,
+    RAW_EVIDENCE_LOCAL,
+    finalize_bundle,
+    git_provenance,
+    reserve_record_id,
+)
 from .runner import run_point
 from .testbench import freeze
 
@@ -61,7 +67,8 @@ def summary(rows, names):
     return "\n".join(lines)
 
 
-def run(tb, pdk, ngspice, workdir, first_seed, draws, jobs, record):
+def run(tb, pdk, ngspice, workdir, first_seed, draws, jobs, record,
+        raw_evidence=RAW_EVIDENCE_COMMITTED):
     points = [PvtPoint(c, tb.temperatures_c[0], tb.nominal_supply_v)
               for c in resolve_corners(["tt_mm", "tt"])]
     experiment = tb.experiment_dir
@@ -101,6 +108,14 @@ def run(tb, pdk, ngspice, workdir, first_seed, draws, jobs, record):
     records = experiment / "records"
     records.mkdir(exist_ok=True)
     path = records / f"{record_id}.md"
+    if raw_evidence == RAW_EVIDENCE_LOCAL:
+        files = (f"The per-seed currents, first-seed decks, logs and frozen inputs are local only,\n"
+                 f"not committed. They stay on the machine that ran this record, under\n"
+                 f"`sim/{experiment.name}/corners/{record_id}/`.")
+    else:
+        files = (f"The [per-seed currents in amperes](../corners/{record_id}/currents.csv),\n"
+                 f"[first-seed decks, logs and frozen inputs](../corners/{record_id}/) "
+                 "accompany this record.")
     text = f"""# NFET instance mismatch
 
 At {points[0].temp_c:g} °C, Vgs = Vds = {points[0].vdd:g} V and W = L = 2 µm,
@@ -114,8 +129,7 @@ are within 30% of the single-device CV or of that CV divided by √40.
 
 {table}
 
-The [per-seed currents in amperes](../corners/{record_id}/currents.csv),
-[first-seed decks, logs and frozen inputs](../corners/{record_id}/) accompany this record.
+{files}
 
 - Models: `{pdk.variant}/{pdk.model_lib_rel}`, `{pdk.version}`
 - Simulator: {ngspice}

@@ -4,12 +4,12 @@ import math
 import shutil
 import statistics
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from harness import mismatch, testbench
+from harness import cli, mismatch, testbench
 from harness.pdk import Pdk
 from harness.runner import PointResult
 
@@ -74,6 +74,39 @@ class InstanceMismatch(unittest.TestCase):
                                  [(s, c) for s in (19, 20, 21) for c in ("tt_mm", "tt")])
                 self.assertEqual([float(r["single"]) for r in rows],
                                  [1.19, 1.0, 1.2, 1.0, 1.21, 1.0])
+
+    def test_record_honors_local_evidence_policy(self):
+        def simulate(tb, pdk, point, workdir, **kwargs):
+            seed = int(tb.options[-1].removeprefix("seed="))
+            current = 1.0 if point.corner.name == "tt" else 1 + seed / 100
+            return PointResult(point, "ok", {k: current for k in tb.measure})
+
+        with TemporaryDirectory() as tmp:
+            bench = Path(tmp) / "sim" / "instance-mismatch"
+            source = Path(__file__).resolve().parents[1] / bench.name / "testbench"
+            shutil.copytree(source, bench / "testbench")
+            pdk = Pdk("sky130", Path(tmp), "sky130A", "test", "models")
+            with (patch.object(mismatch, "run_point", side_effect=simulate),
+                  redirect_stdout(io.StringIO())):
+                mismatch.run(testbench.load(bench), pdk, "ngspice-47", bench / "_build",
+                             1, 2, 1, record=True, raw_evidence="local")
+            (record,) = (bench / "records").glob("*.md")
+            text = record.read_text()
+            self.assertIn("local only", text)
+            self.assertNotIn("](../corners/", text)
+
+    def test_bad_evidence_policy_refused_before_reserving(self):
+        with TemporaryDirectory() as tmp:
+            (Path(tmp) / "evidence.json").write_text('{"raw_evidence": "typo"}')
+            with (patch.object(cli, "SIM_DIR", Path(tmp)),
+                  patch.object(cli, "_resolve_pdk"),
+                  patch.object(cli, "_toolchain_preflight", return_value=("ngspice-47", {})),
+                  patch.object(mismatch, "run") as run,
+                  redirect_stderr(io.StringIO()) as diagnostic):
+                self.assertEqual(cli.main(["mismatch", "--draws", "2", "--record"]), 1)
+            self.assertIn("raw_evidence", diagnostic.getvalue())
+            run.assert_not_called()
+            self.assertEqual([p.name for p in Path(tmp).iterdir()], ["evidence.json"])
 
     def test_control_must_be_exactly_constant_and_mismatch_must_move(self):
         for mismatch_arm, control, error in (

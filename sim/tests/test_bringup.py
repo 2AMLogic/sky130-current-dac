@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from harness import cli, corners, runner, testbench, toolchain
+from harness import cli, corners, report, runner, testbench, toolchain
 from harness.pdk import Pdk
 
 SIM = Path(__file__).resolve().parents[1]
@@ -40,6 +40,37 @@ class Bringup(unittest.TestCase):
                 self.assertIn("different-revision", diagnostic.getvalue())
                 version.assert_not_called()
                 grid.assert_not_called()
+
+    def test_mismatch_mode_is_not_another_process(self):
+        """Enabling mismatch alone satisfies neither coverage nor the self-test."""
+        tb = testbench.load(SMOKE)
+        for name in ("tt", "ff", "ss", "fs", "sf"):
+            variant = f"{name}_mm"
+            other = "ff" if name != "ff" else "ss"
+            with self.subTest(corner=variant):
+                points = corners.build_grid(
+                    corners.resolve_corners([name, variant, other]), tb.temperatures_c,
+                    corners.supply_points(tb.nominal_supply_v, tb.supply_tolerance),
+                )
+                matrix = report.matrix_conformance(tb, points)
+                self.assertFalse(matrix["full"])
+                self.assertIn("only 2 corner(s)", "; ".join(matrix["missing"]))
+
+                # A draw moves the current, but not along the process axis.
+                results = [
+                    runner.PointResult(p, "ok", {"id_a": 2.0 if p.corner.mismatch_of else 1.0})
+                    for p in points if p.corner.name != other
+                ]
+                axis = report.axis_sensitivity(results, ["id_a"])["id_a"]["process"]
+                self.assertEqual(axis["levels"], 1)
+                self.assertIsNone(axis["max_pct"])
+
+                with (patch.object(cli, "_resolve_pdk") as resolve,
+                      redirect_stderr(io.StringIO()) as diagnostic):
+                    self.assertEqual(cli.main(
+                        ["selftest", str(SMOKE), "--corners", f"{name},{variant}"]), 2)
+                self.assertIn("mismatch variants do not count", diagnostic.getvalue())
+                resolve.assert_not_called()
 
     def test_full_matrix_composes(self):
         tb = testbench.load(SMOKE)

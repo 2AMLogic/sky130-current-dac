@@ -205,7 +205,9 @@ with a one-line `error:` and a nonzero exit (2 for a bad selection, 1 for a
 malformed manifest) *before* the PDK is resolved, any simulator worker
 starts, or any evidence is written. `selftest` additionally needs at least
 two corners with different model sections, since one corner cannot show that
-corner switching takes effect.
+corner switching takes effect. Local-mismatch variants (`*_mm`) are a
+statistical mode, not further process corners: they count toward neither this
+requirement, the matrix's three process corners, nor process-axis sensitivity.
 
 ### Toolchain preflight (`run` and `selftest`)
 

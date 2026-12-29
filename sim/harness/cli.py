@@ -497,9 +497,10 @@ def cmd_selftest(args: argparse.Namespace) -> int:
     normal = _select_corners(args, tb)
     if normal is None:
         return 2
-    if len({corner.sections for corner in normal}) < 2:
+    if len({corner.sections for corner in normal if not corner.mismatch_of}) < 2:
         names = ", ".join(corner.name for corner in normal)
-        print(f"error: selftest needs at least two corners with different model sections "
+        print(f"error: selftest needs at least two process corners (mismatch variants "
+              f"do not count) with different model sections "
               f"to show corner switching takes effect; selection resolves to: {names}",
               file=sys.stderr)
         return 2
@@ -602,11 +603,17 @@ def cmd_mismatch(args: argparse.Namespace) -> int:
     if isinstance(pre, int):
         return pre
     try:
+        raw_evidence = load_raw_evidence(SIM_DIR)
+    except EvidencePolicyError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    try:
         tb = load(SIM_DIR / "instance-mismatch")
         workdir = _allocate_workspace(tb.experiment_dir / "_build", "mismatch")
         if workdir is None:
             return 1
-        mismatch.run(tb, pdk, pre[0], workdir, args.seed, args.draws, args.jobs, args.record)
+        mismatch.run(tb, pdk, pre[0], workdir, args.seed, args.draws, args.jobs, args.record,
+                     raw_evidence=raw_evidence)
     except (OSError, ValueError, NgspiceMissing) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
