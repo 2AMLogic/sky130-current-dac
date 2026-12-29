@@ -20,6 +20,9 @@ import tarfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# A 1000-cell mismatch deck peaks at 4.9 GiB (ngspice-47, measured), so a pool
+# sized from cores alone is killed for memory.
+MEM_PER_DECK_MB = 5500
 sys.path[:0] = [str(HERE.parent), str(HERE)]
 
 import gen  # noqa: E402
@@ -46,7 +49,8 @@ def main(argv: list[str]) -> None:
     record_id = f"{stamp}-{phase}-{git['commit'][:7]}"
     work = HERE.parent / "build" / f"unit-cell-{record_id}"
     work.mkdir(parents=True)
-    job = batch.submit_decks(decks, pdk, work, timeout_s=900)
+    job = batch.submit_decks(decks, pdk, work, timeout_s=900,
+                             mem_per_worker_mb=MEM_PER_DECK_MB)
     bad = {u: job.rows.get(u, {}).get("status", "missing") for u in decks
            if job.rows.get(u, {}).get("status") != "pass"}
     if bad:

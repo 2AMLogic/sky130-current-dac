@@ -19,8 +19,8 @@ Power: spec section 10. 100 MS/s, full-scale sine at bin 461 of 1024
 each term's own worst case, summed linearly; the corners differ between terms.
 
 Source device: W/L = 3.8 / 15.2 µm, cascode 2.0 / 0.5, switches 1.0 / 0.18
-([`sim/unit-cell/RECORD.md`](../sim/unit-cell/RECORD.md)). Issue #18 re-runs
-the sizing evidence at this size and may revise it.
+([`sim/unit-cell/RECORD.md`](../sim/unit-cell/RECORD.md)). Issue #18 re-ran
+the sizing evidence at this size and did not revise it.
 
 ## Tables
 

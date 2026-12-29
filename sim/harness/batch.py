@@ -54,12 +54,14 @@ class Job:
 
 
 def submit_decks(decks: dict[str, str], pdk: Pdk, directory: Path,
-                 timeout_s: int = 300) -> Job:
+                 timeout_s: int = 300, mem_per_worker_mb: int | None = None) -> Job:
     """Submit composed decks (id -> text) as one job from ``directory``.
 
     The directory must exist; files the decks include must already be in it.
     Nothing is submitted unless the local PDK is the pinned one, and the job is
-    refused unless its worker had that PDK and a permitted ngspice.
+    refused unless its worker had that PDK and a permitted ngspice. Give
+    ``mem_per_worker_mb`` for large decks: the worker's pool is sized from its
+    cores alone, and lowers itself to what that footprint allows.
     """
     pins = toolchain.load_pins(SIM_DIR)
     drifts = toolchain.check(pdk.version, "", "",
@@ -71,8 +73,10 @@ def submit_decks(decks: dict[str, str], pdk: Pdk, directory: Path,
         (directory / f"{unit_id}.spice").write_text(text)
         entries.append({"id": unit_id, "deck": f"{unit_id}.spice", "timeout_s": timeout_s})
     request = directory / "request.json"
-    request.write_text(json.dumps(
-        {"models": {"pdk": pdk.variant}, "decks": entries}, indent=1) + "\n")
+    body = {"models": {"pdk": pdk.variant}, "decks": entries}
+    if mem_per_worker_mb:
+        body["options"] = {"mem_per_worker_mb": mem_per_worker_mb}
+    request.write_text(json.dumps(body, indent=1) + "\n")
 
     out, report_path = directory / "out", directory / "report.json"
     command = ["klt", "sim", str(request), "--backend", "batch",
