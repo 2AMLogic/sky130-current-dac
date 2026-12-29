@@ -1,0 +1,10 @@
+{
+ "phase": "local single-corner",
+ "note": "one operating point (ff, -40 C, 1.62 V, 1.7595 uA, seed 1) with its plain-section control; not the fleet: the batch submit was refused for capacity; no replay",
+ "engine_version": "ngspice-47",
+ "pdk_version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+ "deck_sha256": {
+  "mm_ff_mm_-40_i1760": "47ee737992d31cb8b55ff91c5c822061fe6ba69245800c88b6b0fdcd50d4fa10",
+  "mm_ff_-40_i1760": "cacdd1fc101ad157e747fb9ce09f72b6d8e9e57378ec20027aee028f55b935f8"
+ }
+}

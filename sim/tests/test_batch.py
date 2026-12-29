@@ -6,16 +6,17 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import PropertyMock, patch
 
-from harness import batch, corners, runner, testbench
+from harness import batch, corners, runner, testbench, toolchain
 from harness.pdk import Pdk
 
 BENCH = Path(__file__).resolve().parents[1] / "cascode-smoke"
+PINNED_PDK = toolchain.load_pins()["pdk_version"]
 
 
 class BatchGrid(unittest.TestCase):
-    def grid(self, tmp, rows=None, version="47", stamp="unknown"):
+    def grid(self, tmp, rows=None, version="47", stamp=PINNED_PDK, local=PINNED_PDK):
         """Run a two-point grid against a stand-in for ``klt sim``."""
         calls = []
 
@@ -43,7 +44,8 @@ class BatchGrid(unittest.TestCase):
 
         pdk = Pdk("sky130", Path(tmp), "sky130A", "test", "models")
         points = [corners.PvtPoint(c, 27, 1.8) for c in corners.resolve_corners(["tt", "ff"])]
-        with (patch.dict(os.environ, {"KLT_SIM_BACKEND": "batch"}),
+        with (patch.object(Pdk, "version", new_callable=PropertyMock, return_value=local),
+              patch.dict(os.environ, {"KLT_SIM_BACKEND": "batch"}),
               patch.object(batch.subprocess, "run", side_effect=klt),
               redirect_stdout(io.StringIO())):
             results = runner.run_grid(testbench.load(BENCH), pdk, points, Path(tmp) / "work")
@@ -67,6 +69,16 @@ class BatchGrid(unittest.TestCase):
     def test_other_fleet_pdk_is_refused(self):
         with TemporaryDirectory() as tmp, self.assertRaisesRegex(batch.BatchError, "worker PDK"):
             self.grid(tmp, stamp="other")
+
+    def test_unpinned_pdk_is_not_submitted_even_if_the_worker_matches(self):
+        other = "open_pdks different-revision"
+        with TemporaryDirectory() as tmp, patch.object(batch.subprocess, "run") as klt:
+            pdk = Pdk("sky130", Path(tmp), "sky130A", "test", "models")
+            (Path(tmp) / "sky130A").mkdir()
+            with (patch.object(Pdk, "version", new_callable=PropertyMock, return_value=other),
+                  self.assertRaisesRegex(batch.BatchError, "toolchain drift")):
+                batch.submit_decks({"a": "* a\n"}, pdk, Path(tmp))
+            klt.assert_not_called()
 
     def test_old_fleet_simulator_is_refused(self):
         with TemporaryDirectory() as tmp, self.assertRaisesRegex(batch.BatchError, "ngspice"):
