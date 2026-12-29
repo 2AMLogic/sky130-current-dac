@@ -4,7 +4,9 @@
   requirements. Rows 7, 10, 11, 12 and 13 stay proposed. The marks take effect
   when the operator ratifies the PR head and it merges.
 - **Date**: 2026-12-28 (issue #1)
-- **Decision record**: [DR-0001](decision-records/0001-target-spec.md)
+- **Decision record**: [DR-0001](decision-records/0001-target-spec.md);
+  notes on rows 2, 6, 8 and 9: [DR-0003](decision-records/0003-row-scope-notes.md)
+  (proposed)
 - **PDK**: sky130A, open_pdks `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7`,
   library `libs.tech/combined/sky130.lib.spice`
 
@@ -32,14 +34,14 @@ Fallback and stretch are not graded unless a later record selects them.
 | # | Parameter | Target | Fallback | Stretch | Source and basis | Test condition and pass criterion | Corners |
 |---|---|---|---|---|---|---|---|
 | 1 **RATIFIED** | Resolution (bit) | 10 | 8 | 12, not sized | R, G. [A] | All 1024 codes, rising output from code 0 to 1023 (DNL > −1 LSB) | architecture; checked wherever row 4 is |
-| 2 **RATIFIED** | Update rate (MS/s) | 100 | 50 | 200, not sized | R, G. [A] | Setup and hold close on the routed design at a 10 ns period with the boundary model below this table; analog output meets row 5 at this rate | digital library corners (section 3); PVT for analog |
+| 2 **RATIFIED** | Update rate (MS/s) | 100 (note N2) | 50 | 200, not sized | R, G. [A] | Setup and hold close on the routed design at a 10 ns period with the boundary model below this table; analog output meets row 5 at this rate | digital library corners (section 3); PVT for analog |
 | 3 **RATIFIED** | Segmentation (bit) | 6 unary + 4 binary | 4 + 4 (8-bit) | none | R, G §3. [A]/[C] | 63 elements of 16 units and binary 1, 2, 4, 8 units; 1023 units in total | n/a |
 | 4 **RATIFIED** | INL and DNL (LSB, max absolute) | ≤ 0.5 in ≥ 99.7 % of samples | ≤ 1 | ≤ 0.25, not sized | R, G §4. [A] | Section 6, including the 50 Ω load and finite cell impedance | PVT, mismatch, gradient |
 | 5 **RATIFIED** | SFDR (dBc) | ≥ 60 | ≥ 50 | ≥ 70, not sized | R, G. [A] | Section 7 | PVT, mismatch |
-| 6 **RATIFIED** | Full-scale current per output (mA) | 2.000 nominal; 1.8 to 2.2 | — | — | R. Nominal and budget: section 8. [A]/[C] | Code 1023 (positive output), code 0 (negative output), 50 Ω to the rail, untrimmed, both extremes of every section 8 term | PVT, external resistor extremes |
+| 6 **RATIFIED** | Full-scale current per output (mA) | 2.000 nominal; 1.8 to 2.2 (note N6) | — | — | R. Nominal and budget: section 8. [A]/[C] | Code 1023 (positive output), code 0 (negative output), 50 Ω to the rail, untrimmed, both extremes of every section 8 term | PVT, external resistor extremes |
 | 7 | Supply (V) and temperature (°C) | 1.62 / 1.80 / 1.98; −40 to 125 | — | — | R. Device choice: section 4. [A] | All rows hold over the range. Every device stays inside its documented voltage limit (section 4, open item) | PVT |
-| 8 **RATIFIED** | Output compliance (V below the load rail) | 0 to 0.15 | — | — | R (OPEN), G value. Re-derived in section 5. [A]/[C] | Every stack device stays saturated with the output 0.15 V below the rail, at 1.62 V | PVT |
-| 9 **RATIFIED** | DC output impedance of one unit cell (MΩ) | ≥ 12.8 | ≥ 4.04 (50 dBc) | ≥ 40.4 (70 dBc) | R, G §5. [C] | Small-signal resistance at the output node of one selected cell, output 0 to 0.15 V below the rail | PVT |
+| 8 **RATIFIED** | Output compliance (V below the load rail) | 0 to 0.15, assumes 2 mA into 50 Ω; not a general compliance rating (note N8) | — | — | R (OPEN), G value. Re-derived in section 5. [A]/[C] | Every stack device stays saturated with the output 0.15 V below the rail, at 1.62 V | PVT |
+| 9 **RATIFIED** | DC output impedance of one unit cell (MΩ) | ≥ 12.8. **SFDR floor only:** row 4 requires at least 26.2 MΩ before mismatch and gradient, which also exceeds the fallback (note N9) | ≥ 4.04 (50 dBc) | ≥ 40.4 (70 dBc) | R, G §5. [C] | Small-signal resistance at the output node of one selected cell, output 0 to 0.15 V below the rail | PVT |
 | 10 | Unit-cell current mismatch, source device alone (% 1σ) | ≤ 0.50 | 8-bit: not derived | 12-bit: not derived | R, G §4. [A] | Seeded Monte Carlo of the source device at the unit current, ≥ 500 draws, threshold mismatch only | worst gm/Id corner, at least ff and ss at −40 °C; `_mm` sections |
 | 11 | Gate area of the source device (µm²) | **OPEN**; first estimate ≥ 40.6 | — | — | R (OPEN). [C] from [S]; section 9 | W × L such that row 10 holds at the drawn W and L | worst gm/Id corner |
 | 12 | Power at full scale, 100 MS/s (mW) | **OPEN**; analog output alone is ≤ 4.36 if the two output currents sum to ≤ 2.2 mA (not graded, section 6) | OPEN | OPEN | R (OPEN). [C]; section 10 | Section 10 | PVT; maximum is graded |
@@ -53,6 +55,29 @@ delay on each of the 10 `din` inputs and 3.0 ns output delay on each of the 67
 data outputs (63 unary, 4 binary), relative to the rising edge of `clk`, each
 applied to both the setup (max) and hold (min) analysis. A different model
 needs a superseding record.
+
+Notes to the table. They change no value. Comparable-part figures are as cited
+by the [market review of PR #8](https://github.com/2AMLogic/sky130-current-dac/pull/8)
+and were not re-checked here. That review could not reach analog.com, so its
+comparison rests mainly on the TI DAC900 datasheet, and the Renesas ISL5761 it
+also cites is obsolete.
+
+- **N2, update rate.** 100 MS/s is below the comparable parts the review cites:
+  DAC900 125 to 165 MSPS, AD9115 125 MSPS, ISL5761 130 MSPS. The figure comes
+  from R and G. No application requirement in this repository justifies it, so
+  the gap stands.
+- **N6, full-scale current.** 2.000 mA is the bottom of the 2 to 20 mA
+  adjustable range of the comparable parts. This block has one nominal current
+  and no range or trim adjustment. Adding one would be a design change.
+- **N8, output compliance.** The 0 to 0.15 V window assumes the 2 mA full scale
+  into 50 Ω (0.10 V nominal). It is not a general compliance rating: it does not
+  cover other loads or currents. The review cites −1.0 to +1.25 V for the
+  comparable parts.
+- **N9, cell impedance.** Row 9 is derived from SFDR (section 7). Row 4 sets the
+  tighter requirement: at least 26.2 MΩ per cell (section 6). That figure is
+  necessary, not sufficient. It assumes identical cells, with no mismatch or
+  gradient, so a cell that meets it is not thereby shown to meet row 4. A cell
+  at row 9's target or fallback cannot meet row 4's target.
 
 ## 3. PVT grid and exceptions
 
