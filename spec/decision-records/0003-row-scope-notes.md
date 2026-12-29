@@ -1,6 +1,7 @@
 # DR-0003: State the scope of rows 2, 6, 8 and 9
 
-- **Status**: proposed
+- **Status**: RATIFIED (the wording of spec rows 2, 6, 8 and 9; no value
+  changes). Effective when the operator ratifies the PR head and it merges.
 - **Date**: 2026-12-29
 - **Issue**: #14
 - **Supersedes**: the wording of rows 2, 6, 8 and 9 as adopted by

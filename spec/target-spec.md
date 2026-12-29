@@ -6,7 +6,6 @@
 - **Date**: 2026-12-28 (issue #1)
 - **Decision record**: [DR-0001](decision-records/0001-target-spec.md);
   notes on rows 2, 6, 8 and 9: [DR-0003](decision-records/0003-row-scope-notes.md)
-  (proposed)
 - **PDK**: sky130A, open_pdks `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7`,
   library `libs.tech/combined/sky130.lib.spice`
 
