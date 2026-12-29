@@ -15,7 +15,6 @@ import datetime
 import hashlib
 import io
 import json
-import shutil
 import sys
 import tarfile
 from pathlib import Path
@@ -40,6 +39,7 @@ def main(argv: list[str]) -> None:
         decks = {**gen.pvt_units(), **gen.mismatch_units(corners)}
     else:
         raise SystemExit(__doc__)
+    gen_source = (HERE / "gen.py").read_bytes()  # as composed, not as at job end
     pdk = pdk_mod.find_pdk()
     git = git_provenance(HERE.parents[1])
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S")
@@ -54,7 +54,7 @@ def main(argv: list[str]) -> None:
 
     bundle = HERE / "records" / record_id
     bundle.mkdir(parents=True)  # append only
-    shutil.copyfile(HERE / "gen.py", bundle / "gen.py.frozen")
+    (bundle / "gen.py.frozen").write_bytes(gen_source)
     with tarfile.open(bundle / "logs.tar.gz", "w:gz") as tar:
         for unit in sorted(decks):
             data = job.output(unit).encode()

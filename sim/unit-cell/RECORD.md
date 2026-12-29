@@ -8,6 +8,20 @@
   says row 4 needs ≥ 26.2 MΩ before mismatch and gradient. Both are reported
   below. No spec row is changed here.
 
+## Open after review: the tables predate the deck fixes
+
+`gen.py` now draws the recommended 3.8 × 15.2 µm source and gives every
+transistor the Xschem symbols' single-finger source/drain geometry (AD = AS =
+0.29 µm × W). **No committed record was run with those decks.** Two fleet
+submissions on 2026-12-29 were refused for capacity. Therefore:
+
+- headroom, resistance and capacitance below are for the 3.4 × 13.6 µm source;
+- every table below has zero junction area. The capacitances are
+  underestimates (a review spot check of one point gave 163 fF instead of
+  107 fF for the output change × 1023; that run is not a committed record);
+- the worst corner of the recommended cell is not yet identified on a grid;
+- spec row 10 stays open: there is no `ss` −40 °C mismatch draw.
+
 ## What was measured on which size
 
 The source area was raised late. **Not everything below was run on the
@@ -27,10 +41,12 @@ replay. The batch fleet refused the job that held all of these
 
 ## Why the source area was raised
 
-The floor, (A × gm/Id / 0.005)², is 41.7 µm². At 46.2 µm² the calculation
-gives 0.475 %, but 1000 drawn sources gave 0.510 %, over the 0.50 % limit. A
-separate 2000-device probe (not kept) suggested the excess is partly the
-sample, partly unexplained. 57.8 µm² was chosen for margin, which the limit on
+The floor is the area at which A × gm/Id × k / √(W L) = 0.005, where k is the
+W/L-dependent factor the `nfet_01v8` wrapper puts on the threshold draw (1.034
+at 3.4 × 13.6 µm, 1.026 at 3.8 × 15.2 µm). At W/L = 0.25 and the recorded gm/Id
+it is 44.7 µm². At 46.2 µm² the calculation gives 0.491 %, but 1000 drawn
+sources gave 0.510 %, over the 0.50 % limit. An earlier version of this record
+omitted k and gave a floor of 41.7 µm². 57.8 µm² was chosen for margin, which the limit on
 unmodeled current-factor mismatch also favors.
 
 ## Recommendation
@@ -41,7 +57,7 @@ of switches.
 
 | Device | W / L (µm) | Gate bias | State of the value |
 |---|---|---|---|
-| Current source | 3.8 / 15.2 (57.8 µm²) | from a diode-connected copy of the cell | area **derived** floor 41.7 µm², then **raised by judgement** (next section); W/L = 0.25 **assumed** |
+| Current source | 3.8 / 15.2 (57.8 µm²) | from a diode-connected copy of the cell | area **derived** floor 44.7 µm², then **raised by judgement** (next section); W/L = 0.25 **assumed** |
 | Cascode | 2.0 / 0.5 | 1.15 V above ground | size **assumed**; bias **chosen** from four simulated values |
 | Each switch (two) | 1.0 / 0.18 | rail when on, 0 V when off | size **assumed** |
 
@@ -112,10 +128,9 @@ gate voltage, which sets the source Vds at each point.
 
 ```sh
 cd sim
-python3 unit-cell/run.py pvt
 # Not yet run (fleet capacity): grid and draws as one job
 python3 unit-cell/run.py all ff:-40:1.7595 ss:-40:1.7595 ff:-40:1.955
-python3 unit-cell/analyze.py --write    # tables below, from the latest records
+python3 unit-cell/analyze.py --write    # tables below, from the records it names
 python3 unit-cell/analyze.py --check    # also run by the tests
 ```
 
@@ -197,11 +212,11 @@ Supply 1.62 V, output 1.47 V.
 | 2.1505 | fs | 6.96 | 5.64 | 4.41 |
 | 2.1505 | sf | 6.98 | 5.66 | 4.44 |
 
-### Area floor (sizes of the 45-point run)
+### Area floor (gm/Id of the 45-point run)
 
 | Device | Largest gm/Id (1/V) | At | Largest in the cell (1/V) | Area floor, 0.50 % (µm²) | Source W × L (µm²) | Calculated σ(I)/I (%) | 1023 × source gate (mm²) |
 |---|---|---|---|---|---|---|---|
-| `nfet_01v8` | 9.62 | ff, -40 °C, diode | 9.59 | 41.7 | 3.4 × 13.6 = 46.2 | 0.475 | 0.047 |
+| `nfet_01v8` | 9.62 | ff, -40 °C, diode | 9.59 | 44.7 | 3.4 × 13.6 = 46.2 | 0.491 | 0.047 |
 | `pfet_01v8` | 4.75 | ff, -40 °C, diode | 2.37 | 30.9 | 3.0 × 12.0 = 36.0 | 0.463 | 0.037 |
 | `nfet_g5v0d10v5` | 7.71 | ff, -40 °C, diode | 7.69 | 160.0 | 8.0 × 20.0 = 160.0 | 0.500 | 0.164 |
 
@@ -212,7 +227,7 @@ Supply 1.62 V, output 1.47 V.
 | ff_mm | -40 | 1.76 | source alone | 1.7453 | 0.455 | 0.472 | 0 | ≤ 0.50 |
 | ff_mm | -40 | 1.76 | whole cell | 1.7456 | 0.430 | 0.446 | 8e-12 | ≤ 0.75 |
 
-gm/Id of the first bare 3.8 × 15.2 µm source in the `ff_mm`, −40 °C draw: 9.69 /V (one drawn device). Calculated σ(I)/I from it: 0.428 %.
+gm/Id of the first bare 3.8 × 15.2 µm source in the `ff_mm`, −40 °C draw: 9.69 /V (one drawn device). Calculated σ(I)/I from it: 0.439 %.
 
 ### The smaller source tried first
 
@@ -353,7 +368,7 @@ Smallest over three currents and three output drops (MΩ):
 | sf | 125 | 1.80 | 30620 | no bias | 46160 |
 | sf | 125 | 1.98 | 34215 | 343 | 49998 |
 
-### Capacitance at 45 MHz (sizes of the 45-point run)
+### Capacitance at 45 MHz (45-point run: zero junction area)
 
 | Device | Output C, on − off (fF/cell) | × 1023 (fF) | vs 283 fF | Switch node C (fF/cell) | × 1023 (fF) | vs 283 fF |
 |---|---|---|---|---|---|---|
