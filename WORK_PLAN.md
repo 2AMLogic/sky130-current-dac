@@ -7,7 +7,7 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-29T06:06:44Z (snapshot; compare against live labels)_
+_Generated: 2026-12-30T10:41:42Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -24,9 +24,7 @@ _None._
 
 `loom:important`; taken before unlabelled work.
 
-- **#2**: Run one smoke simulation and one mismatch run on sky130 through sim/harness
-- **#3**: Size the unit current cell at its worst corner on sky130 mismatch data *(held)*
-- **#14**: spec: row 9's impedance floor is about half of what row 4 needs
+_None._
 
 ## Ready
 
@@ -44,13 +42,13 @@ _None._
 
 Issues currently being built (`loom:building`).
 
-- **#2**: Run one smoke simulation and one mismatch run on sky130 through sim/harness
+_None._
 
 ## PRs Awaiting Review
 
 PRs waiting on Judge (`loom:review-requested`).
 
-- **#12**: feat: verify sky130 corner switching and NFET mismatch
+_None._
 
 ## Approved (Awaiting Merge)
 
@@ -62,13 +60,13 @@ _None._
 
 Issues carrying `loom:curated`.
 
-- **#2**: Run one smoke simulation and one mismatch run on sky130 through sim/harness *(curated)*
-- **#3**: Size the unit current cell at its worst corner on sky130 mismatch data *(curated)* *(held)*
-- **#14**: spec: row 9's impedance floor is about half of what row 4 needs *(curated)*
+_None._
 
 ## Proposed (Architect / Hermit)
 
-- **#13**: Generate STA diagnostic requests from the timing baseline *(hermit)*
+- **#22**: Drop the unused local-only raw-evidence mode from the sim harness *(hermit)* *(held)*
+- **#29**: Remove the unused output directory binding from batch.run_units *(hermit)*
+- **#30**: Remove two unused imports and the unused REPO_ROOT in sim/harness/pdk.py *(hermit)*
 
 ## Epics
 
@@ -80,13 +78,13 @@ _None._
 |------|-------|
 | Operator merge-risk holds | 0 |
 | Very important | 0 |
-| Important | 3 |
+| Important | 0 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
-| In Progress (`loom:building`) | 1 |
+| In Progress (`loom:building`) | 0 |
 | Held, no other bucket | 1 |
-| PRs awaiting review | 1 |
+| PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 3 |
-| Architect / Hermit proposals | 1 |
+| Curated | 0 |
+| Architect / Hermit proposals | 3 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
