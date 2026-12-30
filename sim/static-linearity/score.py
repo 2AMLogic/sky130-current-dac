@@ -14,17 +14,21 @@ the next 2**b cells. The same draws serve every condition.
 
 Gradient. Element sites are those of layout/switching_sequence.json: site =
 row * 8 + col, row 0 at the bottom; x = (col - 3.5) / 3.5 and
-y = (row - 3.5) / 3.5, so the outermost element centres sit at -1 and +1.
-theta is measured from +x toward +y. The relative current error of a cell is
+y = (row - 3.5) / 3.5. theta is measured from +x toward +y. The relative
+current error of a cell is
 
-    GL/2 * (x cos theta + y sin theta) + q * GQ/2 * (x^2 + y^2 - 2/3)
+    GL * p / span(p) + q * GQ * (r2 - 2/3) / span(r2)
 
-with GL = 0.50 %, GQ = 0.20 % and q = +1 or -1. This is the normalization of
-layout/order_model.py: GL is peak to peak between outer element centres along
-x or y; at the diagonal directions the corner-to-corner span is GL * sqrt(2),
-which is the harsher reading of the spec. All 16 cells of a unary element take
-its centre's value. The binary block is the 64th site of the order; all 15 of
-its cells take that site's value.
+with p = x cos theta + y sin theta, r2 = x^2 + y^2, GL = 0.50 %, GQ = 0.20 %
+and q = +1 or -1. span() is max minus min over the 63 unary sites, so each
+component is exactly its section 6 figure peak to peak across the unary array
+at every direction. All 16 cells of a unary element take its centre's value.
+The binary block is the 64th site of the order; all 15 of its cells take the
+same expression at that site.
+
+Inputs that cannot be graded (non-finite values, a resistance that is not
+positive, an output whose endpoint span is not positive) raise; an infinite
+resistance is the ideal divider.
 """
 
 from __future__ import annotations
@@ -83,12 +87,17 @@ def gradient(order: list[int], theta: float, sign: int,
     """Relative gradient error of each of the 67 elements."""
     c, s = math.cos(math.radians(theta)), math.sin(math.radians(theta))
 
-    def field(site):
+    def parts(site):
         x, y = (site % 8 - 3.5) / 3.5, (site // 8 - 3.5) / 3.5
-        return (linear / 2 * (x * c + y * s)
-                + sign * quadratic / 2 * (x * x + y * y - 2 / 3))
+        return x * c + y * s, x * x + y * y - 2 / 3
 
-    return [field(order[k]) for k in range(63)] + [field(order[63])] * 4
+    unary = [parts(order[k]) for k in range(63)]
+    span_p, span_q = (max(v) - min(v) for v in zip(*unary))
+
+    def field(p, r):
+        return linear * p / span_p + sign * quadratic * r / span_q
+
+    return [field(*u) for u in unary] + [field(*parts(order[63]))] * 4
 
 
 def element_noise(samples: int, seed: int) -> list[list[float]]:
@@ -129,10 +138,16 @@ class Kernel:
     def score(self, elems: array.array, z_us: list[float]) -> list[list[tuple]]:
         """Per Z_u, per draw: (maxINL_p, maxDNL_p, minDNL_p, ..._n)."""
         n = len(elems) // ELEMS
+        if not all(map(math.isfinite, elems)):
+            raise ValueError("non-finite element current")
+        if not all(z > 0 for z in z_us):  # false for NaN; inf is the ideal divider
+            raise ValueError(f"cell resistance not positive: {z_us}")
         dividers = array.array("d", [d for z in z_us for d in divider(z)])
         out = array.array("d", bytes(8 * 6 * n * len(z_us)))
         ptr = lambda a: ctypes.cast(a.buffer_info()[0], ctypes.POINTER(ctypes.c_double))
-        self._score(n, ptr(elems), len(z_us), ptr(dividers), ptr(out))
+        if self._score(n, ptr(elems), len(z_us), ptr(dividers), ptr(out)):
+            raise ValueError("output with a non-finite current or a non-positive "
+                             "endpoint span")
         return [[tuple(out[(z * n + d) * 6:(z * n + d) * 6 + 6]) for d in range(n)]
                 for z in range(len(z_us))]
 
@@ -166,6 +181,12 @@ def verdict(failures: int) -> str:
     return "pass" if failures <= MAX_FAILURES else "fail"
 
 
+def positive(value: float, what: str) -> float:
+    if not (math.isfinite(value) and value > 0):
+        raise SystemExit(f"invalid measurement: {what} = {value}")
+    return value
+
+
 def inputs() -> dict:
     """Z_u per PVT point and the mismatch spread, from the archived unit-cell run."""
     bundle = analyze.RECORDS / analyze.RUN_RECORD
@@ -181,13 +202,16 @@ def inputs() -> dict:
                 for ua in gen.CELL_CURRENTS:
                     if pvt.margins("n18", p, t, v, ua, vcas) is None:
                         raise SystemExit(f"cell cannot be biased at {p} {t} {v}")
-                    values += [1 / pvt.v(p, t, v, f"g_{pvt.cell('n18', ua, vcas, d)}")
-                               for d in gen.DROPS]
+                    for d in gen.DROPS:
+                        name = f"g_{pvt.cell('n18', ua, vcas, d)}"
+                        g = positive(pvt.v(p, t, v, name), f"{name} at {p} {t} {v}")
+                        values.append(1 / g)
                 z_u.append({"process": p, "temp_c": t, "supply_v": v, "z_u_ohm": min(values)})
     spreads = {}
     mm = analyze.of_phase(units, "mm")
     for name in sorted(u for u in mm if u.startswith("mm_") and "_mm_" in u):
-        x = [mm[name][f"cell_{i:04d}"] for i in range(gen.MM_CELLS)]
+        x = [positive(mm[name][f"cell_{i:04d}"], f"{name} cell {i}")
+             for i in range(gen.MM_CELLS)]
         mean = math.fsum(x) / len(x)
         spreads[name] = math.sqrt(math.fsum((v - mean) ** 2 for v in x) / (len(x) - 1)) / mean
     cv = max(spreads.values())
@@ -297,7 +321,11 @@ def main(argv=None) -> int:
     if args.verify:
         bad = [name for name, text in (("graded", graded), ("sensitivity", sensitivity))
                if gzip.decompress((args.verify / f"{name}.csv.gz").read_bytes()).decode() != text]
-        print(f"differs: {bad}" if bad else "record reproduced")
+        recorded = json.loads((args.verify / "run.json").read_text())
+        if any(recorded.get(k) != v for k, v in json.loads(json.dumps(meta)).items()):
+            bad.append("run.json")
+        print(f"differs: {bad}" if bad else "record reproduced: both tables, and run.json "
+              "apart from git, Python and compiler provenance")
         return 1 if bad else 0
     git = git_provenance(REPO)
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S")

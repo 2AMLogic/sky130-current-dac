@@ -152,11 +152,16 @@ def analyse(logs: dict[str, str], data: dict) -> tuple[list[dict], dict]:
     rows, decks = [], {}
     for unit, text in sorted(logs.items()):
         values = parse(text)
+        invalid = sorted(k for k, v in values.items() if not math.isfinite(v))
+        if invalid:
+            raise SystemExit(f"{unit}: non-finite measurements: {invalid[:5]}")
         section, mv = unit.rsplit("_", 1)
         supply = int(mv) / 1000
         z_u = z_u_at(data, supply)
         cell_p = [values[f"alla_{i:04d}"] for i in range(CELLS)]
         cell_n = [values[f"allb_{i:04d}"] for i in range(CELLS)]
+        if not all(i > 0 for i in cell_p + cell_n):
+            raise SystemExit(f"{unit}: cell current not positive")
         mean = math.fsum(cell_p) / CELLS
         sigma = math.sqrt(math.fsum((i - mean) ** 2 for i in cell_p) / (CELLS - 1)) / mean
         # Load current is positive from the rail into the output.
@@ -164,6 +169,8 @@ def analyse(logs: dict[str, str], data: dict) -> tuple[list[dict], dict]:
                   "n": {c: values[f"in_c{c:04d}"] for c in CODE_LIST}}
         lsb = {"p": (direct["p"][1023] - direct["p"][0]) / CELLS,
                "n": (direct["n"][0] - direct["n"][1023]) / CELLS}
+        if not all(math.isfinite(v) and v > 0 for v in lsb.values()):
+            raise SystemExit(f"{unit}: endpoint span not positive: {lsb}")
         worst = None
         for code in CODE_LIST:
             for side, model in zip("pn", model_currents(cell_p, code, z_u)):
@@ -213,6 +220,17 @@ def read_logs(bundle: Path) -> dict[str, str]:
                 for m in tar.getmembers()}
 
 
+def check_decks(bundle: Path):
+    """The archived decks are those whose hashes run.json records."""
+    recorded = json.loads((bundle / "run.json").read_text())["deck_sha256"]
+    with tarfile.open(bundle / "decks.tar.gz") as tar:
+        found = {m.name.removesuffix(".spice"):
+                 hashlib.sha256(tar.extractfile(m).read()).hexdigest()
+                 for m in tar.getmembers()}
+    if found != recorded:
+        raise SystemExit("archived decks differ from the hashes in run.json")
+
+
 def add(tar, name: str, text: str):
     data = text.encode()
     info = tarfile.TarInfo(name)
@@ -260,10 +278,12 @@ def run() -> int:
 
 
 def check(bundle: Path) -> int:
+    check_decks(bundle)
     rows, summary = analyse(read_logs(bundle), score.inputs())
     ok = ((bundle / "residuals.csv").read_text() == table_text(rows)
           and json.loads((bundle / "summary.json").read_text()) == json.loads(json.dumps(summary)))
-    print("ok" if ok else "record differs from its logs")
+    print("ok: residuals.csv and summary.json recompute from the logs; decks match "
+          "run.json (simulator not re-run)" if ok else "record differs from its logs")
     return 0 if ok else 1
 
 

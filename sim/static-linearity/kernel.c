@@ -12,12 +12,18 @@
 #define ELEMS 67
 
 /* stats: max INL (signed, largest magnitude), max DNL, min DNL */
-static void grade(const double *s, const double *divider, double *stats)
+static int grade(const double *s, const double *divider, double *stats)
 {
     double j[CODES];
-    for (int k = 0; k < CODES; k++)
+    for (int k = 0; k < CODES; k++) {
         j[k] = s[k] * divider[k];
-    double per_lsb = (CODES - 1) / (j[CODES - 1] - j[0]);
+        if (!isfinite(j[k]))
+            return 1;
+    }
+    double span = j[CODES - 1] - j[0];
+    if (!(isfinite(span) && span > 0))
+        return 1;
+    double per_lsb = (CODES - 1) / span;
     double hi = 0, lo = 0, dhi = -1e300, dlo = 1e300, prev = 0;
     for (int k = 0; k < CODES; k++) {
         double y = (j[k] - j[0]) * per_lsb;
@@ -34,6 +40,7 @@ static void grade(const double *s, const double *divider, double *stats)
     stats[0] = hi >= -lo ? hi : lo;
     stats[1] = dhi;
     stats[2] = dlo;
+    return 0;
 }
 
 /* S(k) of both sides for one draw. */
@@ -57,8 +64,9 @@ static void sums(const double *e, double *sp, double *sn)
 }
 
 /* elements: n x 67. dividers: nz x 1024. out: nz x n x 6 doubles, the three
- * statistics of output p and then of output n. */
-void score(int n, const double *elements, int nz, const double *dividers,
+ * statistics of output p and then of output n. Returns nonzero, leaving out
+ * unusable, if any output cannot be graded. */
+int score(int n, const double *elements, int nz, const double *dividers,
            double *out)
 {
     double sp[CODES], sn[CODES];
@@ -66,8 +74,10 @@ void score(int n, const double *elements, int nz, const double *dividers,
         sums(elements + (long)d * ELEMS, sp, sn);
         for (int z = 0; z < nz; z++) {
             double *o = out + ((long)z * n + d) * 6;
-            grade(sp, dividers + (long)z * CODES, o);
-            grade(sn, dividers + (long)z * CODES, o + 3);
+            if (grade(sp, dividers + (long)z * CODES, o) ||
+                grade(sn, dividers + (long)z * CODES, o + 3))
+                return 1;
         }
     }
+    return 0;
 }

@@ -83,7 +83,7 @@ class Scorer(unittest.TestCase):
         controls = score.controls(KERNEL, 12977.18e6)
         raster = controls["raster_fixed_gradient"]
         self.assertFalse(raster["passes"])
-        self.assertAlmostEqual(raster["inl_p_lsb"], -0.7435, places=3)
+        self.assertAlmostEqual(raster["inl_p_lsb"], -0.7445, places=3)
         self.assertTrue(controls["committed_order_same_gradient"]["passes"])
 
     def test_draws_have_one_error_per_cell_and_are_reproducible(self):
@@ -132,6 +132,44 @@ class YieldRecord(unittest.TestCase):
                                 score.committed_order(), (worst["theta_deg"],),
                                 (int(worst["quadratic_sign"]),))
         self.assertIn(score.csv_text([row]).splitlines()[1], text.splitlines())
+
+
+class Gradient(unittest.TestCase):
+    def test_each_component_spans_its_figure_at_every_direction(self):
+        order = score.committed_order()
+        for theta in score.THETAS:
+            for sign in score.SIGNS:
+                for linear, quadratic in ((score.GRAD_LINEAR, 0.0),
+                                          (0.0, score.GRAD_QUADRATIC)):
+                    unary = score.gradient(order, theta, sign, linear, quadratic)[:63]
+                    self.assertAlmostEqual(max(unary) - min(unary), linear + quadratic,
+                                           places=12)
+
+
+class InvalidInputs(unittest.TestCase):
+    def test_scorer_rejects_what_it_cannot_grade(self):
+        for bad in (math.nan, math.inf):
+            with self.assertRaises(ValueError):
+                one(altered({5: bad}))
+        for z_u in (math.nan, 0.0, -1e6, -math.inf):
+            with self.assertRaises(ValueError):
+                one(IDEAL, z_u)
+        with self.assertRaises(ValueError):  # zero endpoint span
+            one([0.0] * score.ELEMS)
+        with self.assertRaises(ValueError):  # negative endpoint span
+            one([-w for w in IDEAL])
+
+    def test_static_analysis_rejects_a_bad_measurement(self):
+        bundle = record("spice")
+        logs, data = spice.read_logs(bundle), score.inputs()
+        for name, value in (("ip_c0511", "nan"), ("in_c0000", "inf"),
+                            ("alla_0007", "nan"), ("allb_0007", "0"),
+                            ("ip_c1023", "0")):
+            text, count = spice.re.subn(rf"(?m)^{name} = \S+", f"{name} = {value}",
+                                        logs["fs_1620"])
+            self.assertEqual(count, 1)
+            with self.subTest(name=name), self.assertRaises(SystemExit):
+                spice.analyse({**logs, "fs_1620": text}, data)
 
 
 class StaticDeck(unittest.TestCase):
