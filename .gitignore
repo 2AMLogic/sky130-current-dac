@@ -13,6 +13,9 @@ sim/*/_build/
 sim/*/_selftest/
 # synthesis / P&R scratch
 flow/build/
+# derived from flow/request-sta.json by flow/sta_variants.py
+flow/request-sta-early0.json
+flow/request-sta-arrival.json
 # local klt install, created by the setup script
 .venv/
 # this machine's PDK location (sim/pdk.py)
