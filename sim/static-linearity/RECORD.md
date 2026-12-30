@@ -7,6 +7,14 @@
   the unit-cell run
   [`20261229-160730-all-fbe760d`](../unit-cell/records/20261229-160730-all-fbe760d/).
 
+The yield numbers below are those of the run
+`20261230-024724-yield-605cb19`. It **supersedes**
+`20261230-012546-yield-87d0c10`, which is kept. The earlier run normalized the
+gradient to outer element centres along x or y, so over the 63 unary sites the
+linear term spanned 0.707 % at the diagonal directions and the quadratic term
+0.196 % instead of section 6's 0.50 % and 0.20 %. Both runs pass every
+condition; failure counts of individual conditions differ.
+
 There are two kinds of evidence here. They are not interchangeable.
 
 | Evidence | What it is | What it is not |
@@ -25,8 +33,8 @@ quadratic sign −1.
 | Conditions failing | 0 of 720 | 0 of 720 |
 | Failures per condition, least and most | 5 and 9 | 0 and 0 |
 | Largest 99.7th percentile of a draw's max \|INL\| (LSB) | 0.458 | 0.289 |
-| Largest max \|INL\| of any draw (LSB) | 0.632 | 0.399 |
-| DNL over all draws (LSB) | −0.271 to +0.273 | −0.202 to +0.202 |
+| Largest max \|INL\| of any draw (LSB) | 0.632 | 0.400 |
+| DNL over all draws (LSB) | −0.271 to +0.273 | −0.193 to +0.197 |
 
 All failures are INL failures; no draw fails DNL or monotonicity.
 
@@ -56,13 +64,15 @@ and every DNL > −1 LSB.
 - **Coordinates**: site = row × 8 + col, row 0 at the bottom;
   x = (col − 3.5) / 3.5, y = (row − 3.5) / 3.5. θ runs from +x toward +y.
 - **Gradient**: relative cell error
-  `0.0025 (x cos θ + y sin θ) + q × 0.001 (x² + y² − 2/3)`, q = ±1.
-- **Normalization**: that of `layout/order_model.py`. The 0.50 % linear figure
-  is peak to peak between outer element centres along x or y. At the diagonal
-  directions the corner-to-corner span is 0.707 %, which is the harsher reading
-  of "peak to peak across the unary array". The other reading was not run.
-- **Binary block**: the 64th site of the order. All 15 binary cells take that
-  site's centre value, as all 16 cells of a unary element take theirs. Gradient
+  `0.0050 p / span(p) + q × 0.002 (r² − 2/3) / span(r²)`, with
+  p = x cos θ + y sin θ, r² = x² + y², q = ±1.
+- **Normalization**: span is max minus min over the 63 unary sites, so each
+  component is exactly its section 6 figure peak to peak across the unary array
+  at every direction and sign. `layout/order_model.py`, which chose the order,
+  still uses the outer-centre normalization; its numbers are not comparable
+  with these.
+- **Binary block**: the 64th site of the order. All 15 binary cells take the
+  same expression at that site's centre, as all 16 cells of a unary element take theirs. Gradient
   inside an element is not modeled.
 - **Excluded**: ground and bias IR drop, extracted gradients, any layout effect,
   switching transients.
@@ -72,8 +82,16 @@ and every DNL > −1 LSB.
 | Case (no mismatch) | Peak INL, p / n (LSB) | Result |
 |---|---|---|
 | Identical cells, no gradient, Z_u = 12.8 MΩ | +1.020 / +1.020 | fails row 4 |
-| **Raster order**, θ = 90°, q = +1, Z_u = 12 977 MΩ | −0.744 / +0.745 | **fails** |
+| **Raster order**, θ = 90°, q = +1, Z_u = 12 977 MΩ | −0.745 / +0.746 | **fails** |
 | Committed order, same condition | +0.063 / −0.061 | passes |
+
+### Invalid inputs
+
+The scorer and the static analysis stop, without a verdict, on a non-finite
+measurement or model input, a resistance or cell current that is not positive,
+or an output whose endpoint span is not positive. An infinite resistance is
+accepted as the ideal divider. The static record was made before this check; it
+passes it unchanged.
 
 ## Verdict 2: the schematic check
 
@@ -136,7 +154,7 @@ python3 layout/order_model.py --check                       # repository root
 cd sim
 python3 -m unittest discover -s tests -v                    # no PDK; needs cc
 python3 static-linearity/score.py                           # new yield record, about 3 min
-python3 static-linearity/score.py --verify static-linearity/records/20261230-012546-yield-87d0c10
+python3 static-linearity/score.py --verify static-linearity/records/20261230-024724-yield-605cb19
 python3 static-linearity/spice.py run                       # batch fleet; new record
 python3 static-linearity/spice.py check static-linearity/records/20261230-021944-spice-01a4e6c
 ```
@@ -145,7 +163,8 @@ python3 static-linearity/spice.py check static-linearity/records/20261230-021944
 
 | Record | Holds |
 |---|---|
-| [`records/20261230-012546-yield-87d0c10/`](records/20261230-012546-yield-87d0c10/) | `run.json` (inputs, `Z_u` per point, seed, draw digest, controls, verdicts), `graded.csv.gz` and `sensitivity.csv.gz` (720 rows each: `Z_u`, spread, failure counts, verdict) |
+| [`records/20261230-024724-yield-605cb19/`](records/20261230-024724-yield-605cb19/) | `run.json` (inputs, `Z_u` per point, seed, draw digest, controls, verdicts), `graded.csv.gz` and `sensitivity.csv.gz` (720 rows each: `Z_u`, spread, failure counts, verdict) |
+| [`records/20261230-012546-yield-87d0c10/`](records/20261230-012546-yield-87d0c10/) | superseded: gradient spans differed from section 6 (above) |
 | [`records/20261230-021944-spice-01a4e6c/`](records/20261230-021944-spice-01a4e6c/) | batch job `klt-sim-ac8597ab8674`, ngspice-47: `run.json` (pins, seed, bias, deck hashes, unit-cell record), `decks.tar.gz`, `logs.tar.gz` (every cell current and load current), `residuals.csv`, `summary.json` |
 
 - PDK: sky130A, open_pdks `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7`
