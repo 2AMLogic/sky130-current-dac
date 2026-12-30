@@ -42,9 +42,17 @@ Nothing has been taped out or measured.
 **Analog bring-up.** The harness runs a cascoded-source smoke bench across
 sky130 process, temperature and supply corners. A separate seeded NFET
 experiment measures how instance multiplicity affects current mismatch.
-Unit-cell sizing and block layout are still pending. `layout/` holds a small
-placeholder array piece used to try the tools. [Simulation records and
-reproduction commands](sim/README.md)
+The unit cell is sized in schematic simulation
+([record](sim/unit-cell/RECORD.md)); block layout is still pending. `layout/`
+holds a small placeholder array piece used to try the tools. [Simulation
+records and reproduction commands](sim/README.md)
+
+**Static linearity (10-bit, 6 + 4).**
+[Qualification record](sim/static-linearity/RECORD.md). A **model** with
+independent cell mismatch and an **assumed** gradient meets the section 6 yield
+rule in all 720 conditions (at most 9 failures in 10 000; limit 20). It is not
+a circuit simulation of the array and includes no layout effects. The record
+reports the separate schematic check of the model's static transfer.
 
 **Not being built yet, and what it waits on:**
 
@@ -55,9 +63,9 @@ reproduction commands](sim/README.md)
   its current state, taking `VREF` as an input. This repo does not design a
   second one of either. Full scale within ± 10 % is
   [not shown](spec/bias-interface.md).
-- **The full array.** It waits for a unit cell sized on sky130 data (issue #3).
-- **Any linearity or spectrum claim.** The sibling has none from simulation
-  yet; its numbers come from a sizing model.
+- **The full array layout.** No 1023-cell layout exists, so no linearity number
+  includes extracted gradients or IR drop.
+- **Any spectrum claim.** No SFDR has been simulated.
 - **An output filter or an output buffer.** Not this block.
 
 ## Built agent-native

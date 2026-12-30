@@ -77,7 +77,57 @@ and every DNL > −1 LSB.
 
 ## Verdict 2: the schematic check
 
-<!-- SPICE -->
+**The direct schematic currents agree with the model within 0.01 LSB at every
+checked code, on both outputs, in all four decks.** The largest residual is
+**0.00822 LSB (16.1 nA)**: output n, code 0, 1.62 V, plain section. This checks
+the transfer at the listed codes only.
+
+| Deck (`fs`, 125 °C) | Supply (V) | `Z_u` in model (MΩ) | Cell σ/mean | Largest residual (LSB / nA) | at code, output |
+|---|---|---|---|---|---|
+| `fs_mm`, seed 24 | 1.62 | 12 977 | 0.285 % | 0.00814 / 16.0 | 1023, p |
+| `fs`, control | 1.62 | 12 977 | 6 × 10⁻¹³ | 0.00822 / 16.1 | 0, n |
+| `fs_mm`, seed 24 | 1.80 | 16 621 | 0.285 % | 0.00784 / 15.4 | 1023, p |
+| `fs`, control | 1.80 | 16 621 | 4 × 10⁻¹³ | 0.00791 / 15.5 | 0, n |
+
+Every code, both outputs, with modeled and direct current and the residual in
+amperes and LSB, is in `residuals.csv`.
+
+**What the residual is.** It is mostly a constant offset. An output with no
+cells selected carries 13.49 nA (0.0069 LSB) of switch-off and junction leakage
+from the 1023 unselected switches; the model puts zero there. The endpoint fit
+removes an offset. Across the checked codes the residual moves by at most
+0.0013 LSB.
+
+**The tolerance has little room.** The leakage term alone is 69 % of it. The
+comment beside the tolerance in `spice.py` expected the unmodeled terms to be
+smaller than they are. The limit was not changed after seeing this.
+
+### What was run
+
+- 1023 cells, each its own source (3.8 / 15.2), cascode (2.0 / 0.5) and two
+  switches (1.0 / 0.18), with the source/drain geometry of the unit-cell decks.
+  63 unary signals drive 16 cells each; 4 binary signals drive 1, 2, 4 and 8.
+- Bias: a diode-connected copy of the cell fed by an ideal 1.955 µA source, an
+  ideal 1.15 V cascode gate. Loads: 50 Ω from each output to the positive rail.
+- Codes 0 to 16, 31, 32, 511, 512, 1022 and 1023.
+- `fs` 125 °C is the point of the smallest archived `Z_u`, so the divider term
+  is largest there. Its cell spread is smaller than the cold-corner spread that
+  sets the yield model's inputs.
+- One ngspice process per deck, so one mismatch realization holds through every
+  code. The control deck differs from the seeded one only in the `.lib` section.
+- **Same cell currents on both sides.** With the loads at 1 mΩ, the deck first
+  puts every cell on output p and reads all 1023 switch currents, then does the
+  same on output n. The model sums the p readings for both outputs. The two
+  readings of a cell differ by at most 4.8 × 10⁻⁵ (seeded) and 2 × 10⁻¹²
+  (plain).
+- Controls, both met: the plain deck's per-cell relative range is at most
+  4 × 10⁻¹² (limit 10⁻⁶); the seeded deck's cell σ/mean is 0.285 % (must be at
+  least 0.1 %).
+- **Tolerance**: |direct − model| ≤ 0.01 LSB, 1/50 of the row 4 limit, written
+  in `spice.py` and committed (`87d0c10`) before the first recorded run. A
+  31-cell local run to check the deck's syntax came between writing it and
+  committing it; the value was not changed.
+- Solver: `reltol=1e-6 abstol=1e-15 vntol=1e-10 gmin=1e-15`.
 
 ## Reproduce
 
@@ -88,7 +138,7 @@ python3 -m unittest discover -s tests -v                    # no PDK; needs cc
 python3 static-linearity/score.py                           # new yield record, about 3 min
 python3 static-linearity/score.py --verify static-linearity/records/20261230-012546-yield-87d0c10
 python3 static-linearity/spice.py run                       # batch fleet; new record
-python3 static-linearity/spice.py check static-linearity/records/<spice record>
+python3 static-linearity/spice.py check static-linearity/records/20261230-021944-spice-01a4e6c
 ```
 
 ## Records and pins
@@ -96,6 +146,7 @@ python3 static-linearity/spice.py check static-linearity/records/<spice record>
 | Record | Holds |
 |---|---|
 | [`records/20261230-012546-yield-87d0c10/`](records/20261230-012546-yield-87d0c10/) | `run.json` (inputs, `Z_u` per point, seed, draw digest, controls, verdicts), `graded.csv.gz` and `sensitivity.csv.gz` (720 rows each: `Z_u`, spread, failure counts, verdict) |
+| [`records/20261230-021944-spice-01a4e6c/`](records/20261230-021944-spice-01a4e6c/) | batch job `klt-sim-ac8597ab8674`, ngspice-47: `run.json` (pins, seed, bias, deck hashes, unit-cell record), `decks.tar.gz`, `logs.tar.gz` (every cell current and load current), `residuals.csv`, `summary.json` |
 
 - PDK: sky130A, open_pdks `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7`
   ([`../toolchain.json`](../toolchain.json)). The yield model reads no PDK file;

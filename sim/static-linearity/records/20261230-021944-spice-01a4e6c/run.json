@@ -1,0 +1,52 @@
+{
+ "job_id": "klt-sim-ac8597ab8674",
+ "engine_version": "ngspice-47",
+ "pdk_version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+ "git": {
+  "commit": "01a4e6c9aa5f8296d36d01bf791dd9c8393117c6",
+  "short": "01a4e6c",
+  "branch": "feature/issue-24",
+  "dirty": false
+ },
+ "seed": 24,
+ "process": "fs",
+ "temp_c": 125,
+ "supplies_v": [
+  1.62,
+  1.8
+ ],
+ "unit_current_ua": 1.955,
+ "cascode_gate_v": 1.15,
+ "codes": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  31,
+  32,
+  511,
+  512,
+  1022,
+  1023
+ ],
+ "unit_cell_record": "20261229-160730-all-fbe760d",
+ "deck_sha256": {
+  "fs_1620": "053db7720a01cb7a566433e8a39acec70ee1a8ad52c21922f9714325d3708aa9",
+  "fs_1800": "1afedf2e7eeedbb6b948e9211ce1a4e06cf807607b66436e87a8945370b35015",
+  "fs_mm_1620": "6a813081efc7a98c928067065c2f87b4975a63879b380427580c2e964b43e02d",
+  "fs_mm_1800": "1779597e22664cad16b89403dde3bababaaa60c1bc52b136ae2012c500bd2c7f"
+ }
+}
