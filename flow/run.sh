@@ -26,6 +26,9 @@ cp flow/build/par/dac_digital.def flow/build/par/dac_digital.gds $res/
 cp flow/build/par/dac_digital.v $res/dac_digital.asbuilt.v
 cp flow/build/par/dac_digital_route.spef $res/dac_digital.spef
 
+# The two diagnostic requests exist only for this run (see flow/README.md).
+trap 'rm -f flow/request-sta-early0.json flow/request-sta-arrival.json' EXIT
+python3 -I flow/sta_variants.py
 klt sta flow/request-sta.json --pdk sky130A --work-dir flow/build/sta "${json[@]}" > $res/sta.report.json
 klt sta flow/request-sta-early0.json --pdk sky130A --work-dir flow/build/sta-early0 "${json[@]}" > $res/sta-early0.report.json
 klt sta flow/request-sta-arrival.json --pdk sky130A --work-dir flow/build/sta-arrival "${json[@]}" > flow/build/sta-arrival.report.json

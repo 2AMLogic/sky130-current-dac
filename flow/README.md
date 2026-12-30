@@ -45,6 +45,23 @@ python3 -I flow/check.py     # gate the committed reports only
 [`../layout/toolchain.json`](../layout/toolchain.json). A rerun rewrites the
 records in place: commit changed results only together with the reason.
 
+`request-sta.json` is the only tracked timing request. `run.sh` derives
+`request-sta-early0.json` and `request-sta-arrival.json` from it with
+[`sta_variants.py`](sta_variants.py) and deletes them on exit. To replay one
+timing run on its own, generate them (they are gitignored and go stale when the
+baseline changes, so regenerate before each use):
+
+```sh
+python3 -I flow/sta_variants.py
+pin="$(python3 -I -c 'import json;print(json.load(open("layout/toolchain.json"))["klt_install"])')"
+uvx --python 3.13 --from "$pin" --with klayout==0.30.14 \
+  klt sta flow/request-sta-early0.json --pdk sky130A \
+  --work-dir flow/build/sta-early0 --format json > flow/build/sta-early0.report.json
+```
+
+Use `sta-arrival` in place of `sta-early0` for the per-pin run, then
+`python3 -I flow/arrivals.py flow/build/sta-arrival.report.json flow/build/arrivals.csv`.
+
 Recorded with: PDK sky130A, open_pdks
 `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7`; library `sky130_fd_sc_hd`; Yosys
 0.67+post; OpenROAD `26Q3-1510-g6cb3f2b704`; Icarus 13.0; cocotb 2.0.1;
