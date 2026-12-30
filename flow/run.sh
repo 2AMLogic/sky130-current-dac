@@ -9,9 +9,7 @@ cd "$(dirname "$0")/.."
 
 pin="$(python3 -I -c 'import json;print(json.load(open("layout/toolchain.json"))["klt_install"])')"
 klt() { uvx --python 3.13 --from "$pin" --with klayout==0.30.14 --with cocotb==2.0.1 klt "$@"; }
-for c in synthesize place-and-route sta functional-verification extract lvs erc; do
-  klt --help | grep -qw -- "$c" || { echo "pinned klt lacks '$c'" >&2; exit 1; }
-done
+klt --help | python3 -I layout/toolchain_pin.py
 
 rm -rf flow/build
 mkdir -p flow/build flow/results verification/lvs verification/erc

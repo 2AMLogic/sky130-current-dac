@@ -61,18 +61,23 @@
     "Merge of issues #4 and #6: the issue #6 paragraph above was written before",
     "the issue #4 bump was on its branch. Issue #4 had already moved the pin to",
     "a14b44f; issue #6 changes no commit. The required commands are the union",
-    "of both."
+    "of both.",
+    "",
+    "Issue #16: klt_required_commands lists the commands shared by the digital",
+    "and layout preflights. Layout also requires klt_layout_only_commands."
   ],
   "klt_install": "git+https://github.com/2AMLogic/klayout-tools@a14b44f112950352b0c3ee8b27615917e21b952c",
   "klt_required_commands": [
-    "drc",
     "synthesize",
     "place-and-route",
     "sta",
     "functional-verification",
     "extract",
     "lvs",
-    "erc",
+    "erc"
+  ],
+  "klt_layout_only_commands": [
+    "drc",
     "version"
   ],
   "klt_last_verified_commit": "a14b44f112950352b0c3ee8b27615917e21b952c",
