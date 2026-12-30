@@ -42,6 +42,19 @@ cell (issue #3): gm/Id, headroom, output resistance, capacitance and mismatch.
 `gen.py` composes the decks, `run.py` submits them and `analyze.py` builds the
 record's tables from the committed logs.
 
+## Static linearity
+
+[`static-linearity/RECORD.md`](static-linearity/RECORD.md) holds the section 6
+INL/DNL qualification (issue #24). `score.py` is a yield **model** with an
+assumed gradient (standard library plus `cc`, about 3 minutes). `spice.py`
+checks the model's static transfer against a 1023-cell schematic on the batch
+fleet.
+
+```sh
+python3 static-linearity/score.py
+python3 static-linearity/spice.py run
+```
+
 ## Batch fleet
 
 With `KLT_SIM_BACKEND=batch`, every grid of more than one point (the PVT
