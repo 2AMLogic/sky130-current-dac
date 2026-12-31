@@ -101,13 +101,13 @@ transient, one assumed array and one resistance value. What remains:
 
 ## Scoring a transient
 
-`spectrum.py` takes "time differential-voltage" lines at native times and the
-settled record start:
+Supply "time differential-voltage" pairs at native times, the settled record
+start, and the bin of the applied tone (461 or 103).
 
 ```sh
 python3 sfdr/spectrum.py WAVE.txt --start 100e-9 --bin 461
 ```
 
-It rejects a record that is not 1024 updates long and input that does not cover
-it. It is plain Python, so its run time grows with the number of points times
-512.
+The input must cover both ends of the 1024-update record. A stronger harmonic
+gives a negative SFDR. A constant output has zero fundamental amplitude, so
+the command reports an error. Run time grows with the number of points times 512.

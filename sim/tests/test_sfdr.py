@@ -3,6 +3,7 @@
 import math
 import random
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -73,6 +74,25 @@ class Analyzer(unittest.TestCase):
         self.assertEqual(r["spur_bin"], 309)
         self.assertLess(abs(r["sfdr_dbc"] - db(levels[103], levels[309])), 0.01)
 
+    def test_cli_scores_the_stimulus_even_when_a_harmonic_is_larger(self):
+        tones = {103: 10e-6, 309: 0.1}
+        levels = analytic(tones)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "wave.txt"
+            path.write_text("".join(f"{t} {v}\n" for t, v in zip(*pwl(tones))))
+            command = [sys.executable, str(HERE / "spectrum.py"), str(path), "--start", "0"]
+            run = subprocess.run(command + ["--bin", "103"], capture_output=True,
+                                 text=True, check=True)
+            self.assertIn("fundamental: bin 103,", run.stdout)
+            self.assertIn("largest other line: bin 309,", run.stdout)
+            self.assertIn(f"SFDR: {db(levels[103], levels[309]):.3f} dBc", run.stdout)
+            for args in ([], ["--bin", "0"], ["--bin", "309"]):
+                with self.subTest(args=args):
+                    run = subprocess.run(command + args, capture_output=True, text=True)
+                    self.assertNotEqual(run.returncode, 0)
+                    self.assertIn("--bin", run.stderr)
+                    self.assertNotIn("SFDR:", run.stdout)
+
     def test_non_uniform_times_and_a_boundary_between_samples(self):
         tones = {103: 0.1, 309: 0.001}
         times, volts = pwl(tones, extra=2)
@@ -90,6 +110,16 @@ class Analyzer(unittest.TestCase):
         self.assertAlmostEqual(v[0], 1.0)
         self.assertAlmostEqual(v[-1], 6.0)
 
+    def test_edges_just_inside_either_boundary(self):
+        width = 5e-15
+        for times, volts in (([0.0, width, T], [0.0, 0.1, 0.1]),
+                             ([0.0, T - width, T], [0.1, 0.1, 0.0])):
+            with self.subTest(knot=times[1]):
+                self.assertEqual(spectrum.record(times, volts, 0.0), (times, volts))
+                # The missing triangle is so short that bin 1 sees its area.
+                line = spectrum.amplitudes(times, volts, 0.0)[1]
+                self.assertAlmostEqual(line, 0.1 * width / T, delta=1e-15)
+
     def test_record_is_1024_updates_whatever_the_sample_count(self):
         two = ([0.0, T], [0.0, 1.0])
         self.assertEqual(len(spectrum.record(*two, 0.0)[0]), 2)
@@ -102,16 +132,34 @@ class Analyzer(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "covers"):
             spectrum.record([i * 5e-9 for i in range(1024)], [0.0] * 1024, 0.0)
 
+    def test_explicit_stop_allows_only_timestamp_roundoff(self):
+        # Decimal endpoints exactly 1024 updates apart can round independently.
+        start, stop = 5e-9, 10.245e-6
+        t, _ = spectrum.record([start, stop], [0.0, 1.0], start, stop)
+        self.assertEqual(t, [0.0, stop - start])
+        for end in (stop - 5e-15, stop + 5e-15):
+            with self.subTest(end=end), self.assertRaisesRegex(ValueError, "updates"):
+                spectrum.record([start, end], [0.0, 1.0], start, end)
+
     def test_uncovered_and_unusable_input_is_rejected(self):
         for times, start in (([0.0, T - 10e-9], 0.0), ([1e-9, T + 1e-9], 0.0),
-                             ([0.0, T], 1e-9)):
-            with self.assertRaisesRegex(ValueError, "covers"):
+                             ([0.0, T], 1e-9), ([5e-15, T], 0.0), ([0.0, T - 5e-15], 0.0)):
+            with self.subTest(times=times), self.assertRaisesRegex(ValueError, "covers"):
                 spectrum.record(times, [0.0, 1.0], start)
         for times, volts, message in (([0.0, 0.0, T], [0.0] * 3, "increasing"),
                                       ([0.0, T], [0.0, math.nan], "non-finite"),
                                       ([0.0, T], [0.0], "equally many")):
             with self.assertRaisesRegex(ValueError, message):
                 spectrum.record(times, volts, 0.0)
+
+    def test_dc_only_record_has_no_fundamental(self):
+        for intervals in (1, 1024):
+            with self.subTest(intervals=intervals):
+                times = [i * T / intervals for i in range(intervals + 1)]
+                lines = spectrum.amplitudes(times, [0.1] * len(times), 0.0)
+                self.assertEqual(max(lines), 0.0)
+                with self.assertRaisesRegex(ValueError, "fundamental"):
+                    spectrum.sfdr(lines, 103)
 
     def test_file_input(self):
         with tempfile.TemporaryDirectory() as tmp:

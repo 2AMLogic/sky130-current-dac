@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Section 7 spectrum analyzer: exact Fourier lines of a PWL waveform.
 
-    python3 sfdr/spectrum.py FILE --start T0      # from sim/
+    python3 sfdr/spectrum.py FILE --start T0 --bin 461      # from sim/
 
 FILE holds one "time_s differential_volt" pair per line, at the simulator's
 native time points; blank lines and lines starting with # are skipped. The
@@ -26,7 +26,8 @@ UPDATE_PERIOD = 10e-9
 UPDATES = 1024
 DURATION = UPDATES * UPDATE_PERIOD
 BINS = 512  # lines 1..512, up to 50 MHz; DC is not a line
-TOLERANCE = 1e-6 * UPDATE_PERIOD  # rounding of times given in seconds
+STIMULUS_BINS = (461, 103)  # section 7
+DURATION_TOLERANCE = 1e-6 * UPDATE_PERIOD  # maximum duration uncertainty
 
 
 def record(times, volts, start: float, stop: float | None = None):
@@ -43,32 +44,43 @@ def record(times, volts, start: float, stop: float | None = None):
         raise ValueError("non-finite time or voltage")
     if any(b <= a for a, b in zip(times, times[1:])):
         raise ValueError("times are not strictly increasing")
-    if abs(stop - start - DURATION) > TOLERANCE:
-        raise ValueError(f"record lasts {(stop - start) / UPDATE_PERIOD:.6f} updates, "
+    duration = stop - start
+    # Decimal timestamps can round independently when read as floats.
+    roundoff = max(math.ulp(start), math.ulp(stop), math.ulp(DURATION))
+    if abs(duration - DURATION) > min(roundoff, DURATION_TOLERANCE):
+        raise ValueError(f"record lasts {duration / UPDATE_PERIOD:.16g} updates, "
                          f"not {UPDATES}")
-    if times[0] > start + TOLERANCE or times[-1] < stop - TOLERANCE:
+    if times[0] > start or times[-1] < stop:
         raise ValueError(f"input covers {times[0]} to {times[-1]} s, "
                          f"not {start} to {stop} s")
 
     def at(t):
-        i = min(max(bisect.bisect_right(times, t), 1), len(times) - 1)
-        return volts[i - 1] + (volts[i] - volts[i - 1]) * (t - times[i - 1]) / (times[i] - times[i - 1])
+        i = bisect.bisect_left(times, t)
+        if times[i] == t:
+            return volts[i]
+        fraction = (t - times[i - 1]) / (times[i] - times[i - 1])
+        return volts[i - 1] + fraction * (volts[i] - volts[i - 1])
 
-    lo = bisect.bisect_right(times, start + TOLERANCE)
-    hi = bisect.bisect_left(times, stop - TOLERANCE)
-    return ([0.0, *(t - start for t in times[lo:hi]), DURATION],
+    lo = bisect.bisect_right(times, start)
+    hi = bisect.bisect_left(times, stop)
+    return ([0.0, *(t - start for t in times[lo:hi]), duration],
             [at(start), *volts[lo:hi], at(stop)])
 
 
 def amplitudes(times, volts, start: float, stop: float | None = None) -> list[float]:
     """Peak amplitude of lines 0..512 in volts; entry 0 (DC) is left at zero."""
     t, v = record(times, volts, start, stop)
+    duration = t[-1]
+    # A constant integrates to zero at every non-DC bin over the record.
+    # Remove a reference level so a flat trace has exactly zero AC amplitude.
+    reference = v[0]
+    v = [value - reference for value in v]
     # Per segment: length h, midpoint, mean level and rise.
     segments = [(b - a, (a + b) / 2, (va + vb) / 2, vb - va)
                 for a, b, va, vb in zip(t, t[1:], v, v[1:])]
     out = [0.0]
     for m in range(1, BINS + 1):
-        w = 2 * math.pi * m / DURATION
+        w = 2 * math.pi * m / duration
         total = 0j
         for h, mid, mean, rise in segments:
             # With x = w h / 2 the segment integral is h exp(-j w mid)
@@ -80,7 +92,7 @@ def amplitudes(times, volts, start: float, stop: float | None = None) -> list[fl
                 s = math.sin(x)
                 even, odd = s / x, (s - x * math.cos(x)) / (x * x)
             total += h * cmath.exp(-1j * w * mid) * complex(mean * even, -rise / 2 * odd)
-        out.append(2 / DURATION * abs(total))
+        out.append(2 / duration * abs(total))
     return out
 
 
@@ -88,9 +100,11 @@ def sfdr(lines: list[float], fundamental: int) -> dict:
     """Fundamental over the largest other line of 1..512, in dB."""
     if not 1 <= fundamental <= BINS:
         raise ValueError(f"fundamental bin {fundamental} is outside 1..{BINS}")
+    if not lines[fundamental] > 0:
+        raise ValueError(f"fundamental bin {fundamental} has no amplitude")
     spur = max((m for m in range(1, BINS + 1) if m != fundamental), key=lines.__getitem__)
-    if not (lines[fundamental] > 0 and lines[spur] > 0):
-        raise ValueError("fundamental or largest other line is zero")
+    if not lines[spur] > 0:
+        raise ValueError("largest other line has no amplitude")
     return {"fundamental_bin": fundamental, "fundamental_v": lines[fundamental],
             "spur_bin": spur, "spur_v": lines[spur],
             "sfdr_dbc": 20 * math.log10(lines[fundamental] / lines[spur])}
@@ -109,12 +123,15 @@ def main(argv=None) -> int:
     ap.add_argument("file", type=Path)
     ap.add_argument("--start", type=float, required=True, help="settled record start, s")
     ap.add_argument("--stop", type=float, help="record end, s; must be start + 10.24 us")
-    ap.add_argument("--bin", type=int, help="fundamental bin; default: the largest line")
+    ap.add_argument("--bin", type=int, required=True, choices=STIMULUS_BINS,
+                    help="bin of the applied section 7 stimulus")
     args = ap.parse_args(argv)
-    lines = amplitudes(*read(args.file), args.start, args.stop)
-    tone = args.bin or max(range(1, BINS + 1), key=lines.__getitem__)
-    r = sfdr(lines, tone)
-    print(f"fundamental: bin {tone}, {r['fundamental_v']:.6g} V peak")
+    try:
+        lines = amplitudes(*read(args.file), args.start, args.stop)
+        r = sfdr(lines, args.bin)
+    except ValueError as exc:
+        ap.error(str(exc))
+    print(f"fundamental: bin {args.bin}, {r['fundamental_v']:.6g} V peak")
     print(f"largest other line: bin {r['spur_bin']}, {r['spur_v']:.6g} V peak")
     print(f"SFDR: {r['sfdr_dbc']:.3f} dBc")
     return 0

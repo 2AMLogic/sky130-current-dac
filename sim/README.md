@@ -62,7 +62,7 @@ model-level SFDR (issue #34), not a circuit transient. Standard library only.
 
 ```sh
 python3 sfdr/model.py                               # the recorded model results
-python3 sfdr/spectrum.py WAVE.txt --start 100e-9    # score a transient
+python3 sfdr/spectrum.py WAVE.txt --start 100e-9 --bin 461  # applied tone at bin 461
 ```
 
 ## Batch fleet

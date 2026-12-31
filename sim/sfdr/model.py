@@ -26,7 +26,7 @@ SIGMA = score.SIGMA_FLOOR
 THETA, SIGN = 270, -1  # direction of the worst static-linearity yield condition
 EDGE = 100e-12  # assumed duration of one code update
 UNIT_CURRENT = 2.0e-3 / score.CELLS
-BINS = (461, 103)
+BINS = spectrum.STIMULUS_BINS
 LEVELS_DBFS = (0, -6)
 
 
