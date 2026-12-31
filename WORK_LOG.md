@@ -4,6 +4,11 @@ Merged pull requests and closed issues, maintained by the Guide role.
 
 ## Entries
 
+### 2026-12-31
+
+- **PR #35**: Add the section 7 SFDR analyzer and a first model-level SFDR
+- **Issue #34** (closed): Build the section 7 SFDR analyzer and record a first model-level SFDR
+
 ### 2026-12-30
 
 - **PR #31**: flow: derive STA diagnostic requests from the timing baseline
