@@ -55,6 +55,16 @@ python3 static-linearity/score.py
 python3 static-linearity/spice.py run
 ```
 
+## SFDR
+
+[`sfdr/RECORD.md`](sfdr/RECORD.md) holds the section 7 analyzer and a first
+model-level SFDR (issue #34), not a circuit transient. Standard library only.
+
+```sh
+python3 sfdr/model.py                               # the recorded model results
+python3 sfdr/spectrum.py WAVE.txt --start 100e-9 --bin 461  # applied tone at bin 461
+```
+
 ## Batch fleet
 
 With `KLT_SIM_BACKEND=batch`, every grid of more than one point (the PVT

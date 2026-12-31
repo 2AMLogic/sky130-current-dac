@@ -54,6 +54,20 @@ rule in all 720 conditions (at most 9 failures in 10 000; limit 20). It is not
 a circuit simulation of the array and includes no layout effects. The record
 reports the separate schematic check of the model's static transfer.
 
+**SFDR (first model result, not row 5 compliance).**
+[Record](sim/sfdr/RECORD.md). A **model** of static code levels with 100 ps
+edges, one seeded array, an assumed gradient and the simulated one-cell DC
+resistance gives:
+
+| Tone bin | 0 dBFS | −6 dBFS |
+|---|---|---|
+| 461 (45.02 MHz) | 73.9 dBc | 66.9 dBc |
+| 103 (10.06 MHz) | 78.3 dBc | 69.1 dBc |
+
+These are set mainly by 10-bit quantization. The model omits switching
+glitches, circuit settling and layout effects, so it does not show that the
+ratified 60 dBc is met.
+
 **Not being built yet, and what it waits on:**
 
 - **The reference voltage and the bias amplifier.** The proposed
@@ -65,7 +79,8 @@ reports the separate schematic check of the model's static transfer.
   [not shown](spec/bias-interface.md).
 - **The full array layout.** No 1023-cell layout exists, so no linearity number
   includes extracted gradients or IR drop.
-- **Any spectrum claim.** No SFDR has been simulated.
+- **A row 5 SFDR result.** It needs a circuit transient over PVT and mismatch,
+  with the section 7 convergence check. None has been run.
 - **An output filter or an output buffer.** Not this block.
 
 ## Built agent-native
