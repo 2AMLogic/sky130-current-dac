@@ -14,7 +14,6 @@ pitch at their W and L, a proxy for devices nobody has drawn.
 """
 
 import json
-import shutil
 import subprocess
 import sys
 import tempfile
