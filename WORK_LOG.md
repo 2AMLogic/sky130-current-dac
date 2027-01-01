@@ -4,6 +4,17 @@ Merged pull requests and closed issues, maintained by the Guide role.
 
 ## Entries
 
+### 2027-01-01
+
+- **PR #39**: Remove the unused live argument from layout make_cell
+- **PR #41**: refactor: remove unused imports and PDK root constant
+- **PR #40**: Skip SPICE deck generation when checking static-linearity log coverage
+- **PR #38**: Remove the unused output directory binding from batch.run_units
+- **Issue #33** (closed): Remove the unused live argument from layout make_cell
+- **Issue #30** (closed): Remove two unused imports and the unused REPO_ROOT in sim/harness/pdk.py
+- **Issue #36** (closed): Skip SPICE deck generation when checking static-linearity log coverage
+- **Issue #29** (closed): Remove the unused output directory binding from batch.run_units
+
 ### 2026-12-31
 
 - **PR #35**: Add the section 7 SFDR analyzer and a first model-level SFDR
