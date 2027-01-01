@@ -130,11 +130,10 @@ def run_units(units: list[Unit], pdk: Pdk, directory: Path, timeout_s: int = 300
         decks[unit.id] = compose_deck(unit.tb, pdk, unit.point, extra_subckts=extra_subckts,
                                       model_lib_ref=model_lib, include_ref=fragment.name)
     job = submit_decks(decks, pdk, directory, timeout_s)
-    rows, out, version = job.rows, job.out, job.engine_version
 
     results = []
     for unit in units:
-        row = rows.get(unit.id, {})
+        row = job.rows.get(unit.id, {})
         output = job.output(unit.id)
         log_dir = unit.log_dir or unit.workdir
         log_dir.mkdir(parents=True, exist_ok=True)
@@ -152,6 +151,6 @@ def run_units(units: list[Unit], pdk: Pdk, directory: Path, timeout_s: int = 300
             codes = ", ".join(d.get("code", "?") for d in row.get("diagnostics", []))
             result.status = "error"
             result.message = f"batch unit {row.get('status', 'missing')}: {codes}"
-        result.engine = f"ngspice-{version} (batch fleet, job {job.id})"
+        result.engine = f"ngspice-{job.engine_version} (batch fleet, job {job.id})"
         results.append(result)
     return results
