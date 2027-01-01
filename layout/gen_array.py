@@ -142,7 +142,7 @@ class Geom:
                       "outn": round(2 * self.w / 3 / 0.005) * 0.005}
 
 
-def make_cell(ly, pen, g: Geom, name: str, d: str, gate: str, live: bool) -> db.Cell:
+def make_cell(ly, pen, g: Geom, name: str, d: str, gate: str) -> db.Cell:
     """One unit cell: device, contacts and local straps. Rails are drawn by the array."""
     c = ly.create_cell(name)
     pen.box(c, "diff", 0, 0, g.dl, g.w)
@@ -215,7 +215,7 @@ def build(p: dict, fault: str | None = None) -> db.Layout:
             name = f"unit_{c['d']}" if c["live"] else "dummy"
             if not c["live"] and c["g"] == "vbn":
                 name = "dummy_fault"
-            made[key] = make_cell(ly, pen, g, name, c["d"], c["g"], c["live"])
+            made[key] = make_cell(ly, pen, g, name, c["d"], c["g"])
         top.insert(db.DCellInstArray(made[key].cell_index(),
                                      db.DTrans(c["gc"] * g.px, c["gr"] * g.py)))
 
