@@ -11,6 +11,7 @@ import math
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parents[1] / "static-linearity"
 sys.path.insert(0, str(HERE))
@@ -196,7 +197,8 @@ class StaticDeck(unittest.TestCase):
 
 class StaticRecord(unittest.TestCase):
     def test_table_and_verdict_recompute_from_the_logs(self):
-        self.assertEqual(spice.check(record("spice")), 0)
+        with patch.object(spice, "deck", side_effect=AssertionError("replay rendered a deck")):
+            self.assertEqual(spice.check(record("spice")), 0)
 
 
 if __name__ == "__main__":

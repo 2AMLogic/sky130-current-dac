@@ -58,6 +58,10 @@ DETECT_SIGMA = 0.001  # the seeded arm must spread at least this much (relative)
 SEED = 24
 PROCESS, TEMP = "fs", 125  # the PVT of the smallest archived Z_u
 SUPPLIES = (1.62, 1.80)
+UNIT_POINTS = {
+    f"{section}_{round(supply * 1000)}": (section, supply)
+    for supply in SUPPLIES for section in (f"{PROCESS}_mm", PROCESS)
+}
 UNIT_UA, VCAS = gen.I_NOM, gen.CHOSEN_VCAS
 CODE_LIST = (*range(17), 31, 32, 511, 512, 1022, 1023)
 UNARY, BINARY, CELLS = 63, 4, 1023
@@ -125,8 +129,7 @@ def deck(section: str, supply: float, seed: int = SEED, unary: int = UNARY,
 
 
 def units() -> dict[str, str]:
-    return {f"{section}_{round(v * 1000)}": deck(section, v)
-            for v in SUPPLIES for section in (f"{PROCESS}_mm", PROCESS)}
+    return {unit: deck(section, supply) for unit, (section, supply) in UNIT_POINTS.items()}
 
 
 def parse(text: str) -> dict[str, float]:
@@ -197,7 +200,7 @@ def analyse(logs: dict[str, str], data: dict) -> tuple[list[dict], dict]:
             d["control_ok"] = sigma >= DETECT_SIGMA
         else:
             d["control_ok"] = d["cell_range_rel"] <= PLAIN_RANGE_LIMIT
-    if set(decks) != set(units()):
+    if decks.keys() != UNIT_POINTS.keys():
         raise SystemExit("record does not hold exactly the declared decks")
     summary = {"tolerance_lsb": TOLERANCE_LSB, "plain_range_limit": PLAIN_RANGE_LIMIT,
                "detect_sigma": DETECT_SIGMA, "solver_options": OPTIONS,
