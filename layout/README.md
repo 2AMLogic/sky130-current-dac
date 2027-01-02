@@ -6,9 +6,16 @@ Physical verification (DRC/LVS) and its tooling.
 
 A 4 x 4 block of unit cells with a one-cell dummy ring, one NFET per cell,
 drawn to find out whether the tools can draw, check and extract the array.
-The cell is a 25 um^2 placeholder; the sized cell is issue #3. The full
-1023-cell array is not drawn. **A clean small piece says nothing about
-linearity.**
+The cell is the sized current source, 3.8 x 15.2 um
+([`sim/unit-cell/RECORD.md`](../sim/unit-cell/RECORD.md)). The piece has **no
+cascode and no switches**, and the full 1023-cell array is not drawn. **A clean
+small piece says nothing about linearity.**
+
+Latest record:
+[`20270102-151640-piece`](records/20270102-151640-piece/record.md)
+(DRC, LVS, extracted W/L, cell pitch and area). The earlier
+[`20261228-210333-piece`](records/20261228-210333-piece/record.md) is for a
+5 x 5 um cell drawn before the source was sized.
 
 | file | what it is |
 |---|---|

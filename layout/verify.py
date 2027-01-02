@@ -36,6 +36,8 @@ WORK = ROOT / ".verify-build"
 FAILED: list[str] = []
 LIVE_FULL = 1023
 C_BOUND_FF = 283.0
+AREA_BUDGET_UM2 = 0.35e6        # proposed, not ratified: spec/power-area.md, DR-0003
+AREA_RECT = ROOT / "spec/power-area-check/array.json"
 
 
 def check(name: str, ok: bool, detail: str = "") -> bool:
@@ -115,27 +117,75 @@ def lvs(gds: Path, spice: Path, out: Path, top: str) -> dict:
             "categories": d["category_counts"], "devices": d["counts"]["devices"]}
 
 
-def misplaced_cells(gds: Path, params: dict, out: Path) -> list[str]:
-    """Compare each extracted device's nets with the cell at its position.
+def extracted_cells(gds: Path, params: dict, out: Path) -> dict:
+    """Extract the devices and compare each with the cell at its position.
 
     LVS cannot tell parallel cells apart, so swapping two cells' outputs
-    passes it. This check uses the device coordinates instead.
+    passes it. This check uses the device coordinates instead. `wrong_size`
+    lists the cells whose extracted W/L is not the one in `params`.
     """
     netlist = out / "extracted.spice"
     klt(["extract", rel(gds), "--deck", "sky130", "-o", rel(netlist)], out / "extract.json")
     found = {}
     pattern = re.compile(r"^\* device instance \S+ \S+ \S+ ([-\d.]+),([-\d.]+) nfet\n"
-                         r"M\S+ (\S+) (\S+) (\S+) (\S+) nfet", re.M)
+                         r"M\S+ (\S+) (\S+) (\S+) (\S+) nfet L=([\d.]+)U W=([\d.]+)U ", re.M)
     g = ga.Geom(params)
-    for x, y, d, gate, s, b in pattern.findall(netlist.read_text()):
+    sizes = {}
+    for x, y, d, gate, s, b, l, w in pattern.findall(netlist.read_text()):
         key = (round((float(y) - g.w / 2) / g.py), round((float(x) - g.gx) / g.px))
         # source and drain are interchangeable in an extracted MOS
         found[key] = (gate, sorted((d, s)), b)
-    bad = [c["name"] for c in ga.cells_of(params)
+        sizes[key] = (float(w), float(l))
+    cells = ga.cells_of(params)
+    bad = [c["name"] for c in cells
            if found.get((c["gr"], c["gc"])) != (c["g"], sorted((c["d"], c["s"])), "vss")]
-    if len(found) != len(ga.cells_of(params)):
-        bad.append(f"{len(found)} device positions, expected {len(ga.cells_of(params))}")
-    return bad
+    if len(found) != len(cells):
+        bad.append(f"{len(found)} device positions, expected {len(cells)}")
+    want = (params["w_um"], params["l_um"])
+    counts = {}
+    for c in cells:
+        size = sizes.get((c["gr"], c["gc"]))
+        kind = "live" if c["live"] else "dummy"
+        label = f"{size[0]:g} x {size[1]:g}" if size else "not extracted"
+        counts.setdefault(kind, {}).setdefault(label, 0)
+        counts[kind][label] += 1
+    return {"misplaced": bad, "sizes_w_x_l_um": counts,
+            "wrong_size": [c["name"] for c in cells if sizes.get((c["gr"], c["gc"])) != want]}
+
+
+# ------------------------------------------------------------------ area
+
+def area(gds: Path, params: dict) -> dict:
+    """Measure the drawn GDS, then scale it to 1023 cells (an estimate)."""
+    ly = db.Layout()
+    ly.read(str(gds))
+    top = ly.cell(params["top"])
+    at = [(i.dtrans.disp.x, i.dtrans.disp.y) for i in top.each_inst()]
+    pitch = []
+    for axis in zip(*at):
+        v = sorted({round(a, 3) for a in axis})
+        gaps = {round(b - a, 3) for a, b in zip(v, v[1:])}
+        if len(gaps) != 1:
+            raise SystemExit(f"cell pitch is not uniform: {sorted(gaps)}")
+        pitch.append(gaps.pop())
+    box = top.dbbox()
+    live = params["rows"] * params["cols"]
+    cell = pitch[0] * pitch[1]
+    bbox = box.width() * box.height()
+    rect = json.loads(AREA_RECT.read_text())
+    if (rect["w_um"], rect["l_um"]) != (params["w_um"], params["l_um"]):
+        raise SystemExit(f"{rel(AREA_RECT)} is for another cell size")
+    um2 = {f"pitch area x {LIVE_FULL} live cells, no dummies": cell * LIVE_FULL,
+           f"pitch area x {rect['cells_drawn']} cells, dummies and spares included":
+               cell * rect["cells_drawn"],
+           f"piece bounding box x {LIVE_FULL} / {live}": bbox / live * LIVE_FULL}
+    return {"cell_pitch_um": pitch, "bbox_um": [round(box.width(), 3), round(box.height(), 3)],
+            "bbox_area_um2": round(bbox, 1), "cells_drawn": len(at), "live_cells": live,
+            "per_cell_um2": {"pitch": round(cell, 3),
+                             "pitch_with_dummies": round(cell * len(at) / live, 1),
+                             "bbox_per_live_cell": round(bbox / live, 1)},
+            "recorded_rectangle": {k: rect[k] for k in ("cells_drawn", "bbox_um", "area_um2")},
+            "full_array_estimate_um2": {k: round(v) for k, v in um2.items()}}
 
 
 # ------------------------------------------------------------------ parasitics
@@ -233,7 +283,7 @@ def geometry_checks(params_path: Path, gds: Path, spice: Path, out: Path,
     """DRC, npc coverage, LVS and per-cell connectivity for one layout."""
     p = ga.load_params(params_path)
     r = {"drc": drc(gds, out, lydrc), "npc_uncovered_um2": npc_uncovered_um2(gds, p["top"]),
-         "lvs": lvs(gds, spice, out, p["top"]), "misplaced": misplaced_cells(gds, p, out)}
+         "lvs": lvs(gds, spice, out, p["top"]), **extracted_cells(gds, p, out)}
     n = (p["rows"] + 2 * p["dummy_ring"]) * (p["cols"] + 2 * p["dummy_ring"])
     check(f"{label}: DRC zero violations on all decks",
           all(v["violations"] == 0 for v in r["drc"].values()))
@@ -242,6 +292,8 @@ def geometry_checks(params_path: Path, gds: Path, spice: Path, out: Path,
           r["lvs"]["status"] == "match" and r["lvs"]["devices"]["matched"] == n
           and r["lvs"]["devices"]["layout"] == n)
     check(f"{label}: every device has the nets of its cell", not r["misplaced"])
+    check(f"{label}: every device extracts at W={p['w_um']:g} L={p['l_um']:g}",
+          not r["wrong_size"])
     return r
 
 
@@ -258,13 +310,22 @@ def negative_controls(lydrc: Path) -> dict:
             check("negative npc-offset: lydrc(FEOL) and the coverage check flag it",
                   r["drc"]["pdk_lydrc_feol"]["violations"] > 0 and r["npc_uncovered_um2"] > 0)
         else:
-            r = {"lvs": lvs(gds, spice, d, p["top"]), "misplaced": misplaced_cells(gds, p, d)}
+            r = {"lvs": lvs(gds, spice, d, p["top"]), **extracted_cells(gds, p, d)}
             if fault == "swap-live":
                 check("negative swap-live: position check flags what LVS cannot",
                       r["lvs"]["status"] == "match" and len(r["misplaced"]) == 2)
             else:
                 check(f"negative {fault}: LVS fails", r["lvs"]["status"] == "mismatch")
         result[fault] = r
+    # a layout drawn 0.1 um too wide, judged against the committed parameters
+    p = ga.load_params(ga.PARAMS)
+    path = WORK / "params_wrong_size.json"
+    path.write_text(json.dumps(dict(p, w_um=round(p["w_um"] + 0.1, 2))))
+    d, gds, _ = build(path, "fault-wrong-size")
+    r = {"lvs": lvs(gds, HERE / f"{p['top']}.spice", d, p["top"]), **extracted_cells(gds, p, d)}
+    check("negative wrong-size: LVS fails and every device is flagged",
+          r["lvs"]["status"] == "mismatch" and len(r["wrong_size"]) == len(ga.cells_of(p)))
+    result["wrong-size"] = r
     return result
 
 
@@ -306,11 +367,16 @@ def stale_check() -> dict:
 
 
 def record_text(s: dict) -> str:
-    cap, lr = s["capacitance"], s["rails"]
+    cap, lr, ar, p = s["capacitance"], s["rails"], s["area"], s["params"]
+    size = f"{p['w_um']:g} x {p['l_um']:g} um"
+    devices, per = s["piece"]["lvs"]["devices"], ar["per_cell_um2"]
+    rect, budget = ar["recorded_rectangle"], AREA_BUDGET_UM2
+    cell_sum = per["pitch"] * rect["cells_drawn"]
     lines = [
         f"# Array piece check, {s['stamp']}", "",
         "Written by `layout/verify.py`. A 4 x 4 piece with a one-cell dummy ring,",
-        "placeholder 5 x 5 um NFET cell. The sized cell is issue #3.", "",
+        f"one NFET per cell, W x L = {size}: the current source sized in",
+        "`sim/unit-cell/RECORD.md`.", "",
         "## What this is not", "",
         "- A clean small piece gives **no evidence about linearity**: not for this",
         "  piece and not for the full array.",
@@ -318,9 +384,9 @@ def record_text(s: dict) -> str:
         "  come from the sizing model in `layout/order_model.py`, with an **assumed**",
         "  gradient and random direction per sample. Not a circuit simulation, not",
         "  process data, not silicon.",
-        "- The target-spec section 6 yield run (8 fixed gradient directions, both",
-        "  signs, at most 20 failures) is **outstanding**: that spec (PR #8) was not",
-        "  merged when this was built.",
+        "- The target-spec section 6 yield run is a separate **model** result,",
+        "  `sim/static-linearity/RECORD.md` (issue #24). It uses nothing from this",
+        "  layout.",
         "- No SPICE was run. The cell has no cascode and no switches; the split of",
         "  cells between `outp` and `outn` is static.", "",
         "## Results", "",
@@ -329,13 +395,18 @@ def record_text(s: dict) -> str:
         f"- klt {s['toolchain']['klt']['version']}, KLayout module "
         f"{s['toolchain']['klt']['klayout_version']}; PDK decks ran on {s['klayout_app']}.",
         f"- open_pdks: {s['pdk_version']}",
-        "- LVS: match, 36 of 36 devices, `combine_devices` off, no `m=`.",
+        f"- LVS: {s['piece']['lvs']['status']}, {devices['matched']} of {devices['layout']} "
+        "devices, `combine_devices` off, no `m=`.",
+        "- Extracted W x L [um] (`extracted.spice`): "
+        + "; ".join(f"{n} {kind} at {z}" for kind, c in s["piece"]["sizes_w_x_l_um"].items()
+                    for z, n in c.items()) + ".",
         "- Negative controls: a narrow met1 shape, npc under-enclosure, one miswired",
         "  live cell, one miswired dummy and two swapped live cells were each caught",
         "  by the check named in `summary.json`. LVS alone **passes** the swap.",
+        "  A piece drawn 0.1 um too wide fails LVS and the extracted-size check.",
         "- `--check`: 0 on the committed files, non-zero after a parameter or layout change.",
-        "- W/L changed to 10 x 2.5 and 3 x 0.15 um with no code edit: DRC, LVS and",
-        "  position check pass.", "",
+        "- W/L changed to 10 x 2.5 and 3 x 0.15 um with no code edit: DRC, LVS,",
+        "  position and extracted-size checks pass.", "",
         "## DRC coverage", "",
         "| deck | status | violations | what it covers |",
         "|---|---|---|---|"]
@@ -355,6 +426,35 @@ def record_text(s: dict) -> str:
         "`areaid:core`. `pdk_lydrc_feol` flags an under-enclosed npc but **reports",
         "nothing when npc is missing entirely** (an enclosure rule with no outer",
         "shape), so `verify.py` also checks the coverage geometrically.", "",
+        "## Area", "",
+        "Measured on the committed GDS. Source device and wiring of the piece only.", "",
+        "| quantity | value |", "|---|---|",
+        f"| cell pitch, x by y | {ar['cell_pitch_um'][0]:g} x {ar['cell_pitch_um'][1]:g} um |",
+        f"| piece bounding box, dummies and trunks included | {ar['bbox_um'][0]:g} x "
+        f"{ar['bbox_um'][1]:g} um = {ar['bbox_area_um2']:,.1f} um^2 |",
+        f"| one cell: pitch x by pitch y | {per['pitch']:g} um^2 |",
+        f"| per live cell including dummies: pitch area x {ar['cells_drawn']} / "
+        f"{ar['live_cells']} | {per['pitch_with_dummies']:g} um^2 |",
+        f"| per live cell, bounding box / {ar['live_cells']} | {per['bbox_per_live_cell']:g} um^2 |",
+        "", "**Full-array projection: an estimate by arithmetic, not a measurement.** No",
+        f"{LIVE_FULL}-cell layout exists. The budget is the proposed 0.35 mm^2 of",
+        "`spec/power-area.md` (not ratified), which covers the whole block.", "",
+        "| estimate for the source array | um^2 | share of 0.35 mm^2 |", "|---|---|---|"]
+    lines += [f"| {name} | {v:,} | {100 * v / budget:.1f} % |"
+              for name, v in ar["full_array_estimate_um2"].items()]
+    lines += [
+        "", f"`spec/power-area-check/array.json` already records a drawn rectangle of "
+        f"{rect['cells_drawn']}", f"cells at this size: {rect['bbox_um'][0]:g} x "
+        f"{rect['bbox_um'][1]:g} um = {rect['area_um2']:,.1f} um^2 "
+        f"({100 * rect['area_um2'] / budget:.1f} % of the budget).",
+        "`spec/power-area.md` uses that rectangle as its source-array term. The pitch",
+        "estimate for the same cell count leaves out the trunks and the row and column",
+        f"ends, and is {100 * (1 - cell_sum / rect['area_um2']):.1f} % below it, so this piece gives "
+        "no reason to change that",
+        "term. The bounding-box scaling is high because this small piece has",
+        f"{ar['cells_drawn'] - ar['live_cells']} dummies for {ar['live_cells']} live cells. "
+        "None of these figures includes cascodes,",
+        "switches, the switching order's routing or a guard ring.", "",
         "## Wiring capacitance per output", "",
         "`klt extract --parasitics` (curated coefficients). Wiring only.", "",
         "| net | to ground [fF] | coupling [fF] | piece total [fF] | full-array estimate [fF] | / 283 fF |",
@@ -430,6 +530,7 @@ def main() -> int:
     version = PDK / "SOURCES"
     summary = {
         "stamp": stamp, "failed": FAILED, "toolchain": toolchain, "klayout_app": app,
+        "params": {k: v for k, v in p.items() if not k.startswith("_")},
         "pdk_version": " ".join(version.read_text().split()) if version.exists()
                        else PDK.resolve().parts[-2],
         "lydrc_source_sha256": lydrc_sha,
@@ -437,6 +538,7 @@ def main() -> int:
                          for f in (ga.PARAMS, gds, spice)},
         "piece": piece, "negative_controls": negatives, "resized": sizes,
         "stale_check": stale, "capacitance": cap,
+        "area": area(gds, p),
         "curated_rules_checked": len(curated["rules_checked"]),
         "curated_unmodeled": unmodeled, "rails": rail,
     }
@@ -451,7 +553,7 @@ def main() -> int:
         dest.mkdir(parents=True)
         keep = ["record.md", "summary.json", "rails.json", "curated_unmodeled_rules.txt",
                 "drc_curated.json", "drc_pdk_mr.json", "drc_pdk_lydrc_feol.json",
-                "lvs.json", "parasitics.spice"]
+                "lvs.json", "extracted.spice", "parasitics.spice"]
         for name in keep:
             shutil.copy(out / name, dest / name)
         print(f"record: {rel(dest)}")

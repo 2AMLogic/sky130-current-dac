@@ -44,7 +44,9 @@ sky130 process, temperature and supply corners. A separate seeded NFET
 experiment measures how instance multiplicity affects current mismatch.
 The unit cell is sized in schematic simulation
 ([record](sim/unit-cell/RECORD.md)); block layout is still pending. `layout/`
-holds a small placeholder array piece used to try the tools. [Simulation
+holds a 4 × 4 piece of the sized current source, without cascode or switches,
+that passes DRC and LVS ([layout notes](layout/README.md)). It supports no
+linearity claim. [Simulation
 records and reproduction commands](sim/README.md)
 
 **Static linearity (10-bit, 6 + 4).**
