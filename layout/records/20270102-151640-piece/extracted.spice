@@ -1,0 +1,81 @@
+* extracted by klt extract --deck sky130
+
+* cell array_piece
+* pin outn
+* pin outp
+* pin vbn
+* pin vss
+.SUBCKT array_piece outn outp vbn vss
+* device instance $1 r0 *1 8.1,1.9 nfet
+M$1 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $2 r0 *1 25.1,1.9 nfet
+M$2 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $3 r0 *1 42.1,1.9 nfet
+M$3 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $4 r0 *1 59.1,1.9 nfet
+M$4 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $5 r0 *1 76.1,1.9 nfet
+M$5 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $6 r0 *1 93.1,1.9 nfet
+M$6 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $7 r0 *1 8.1,7.555 nfet
+M$7 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $8 r0 *1 25.1,7.555 nfet
+M$8 outp vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $9 r0 *1 42.1,7.555 nfet
+M$9 outn vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $10 r0 *1 59.1,7.555 nfet
+M$10 outn vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $11 r0 *1 76.1,7.555 nfet
+M$11 outp vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $12 r0 *1 93.1,7.555 nfet
+M$12 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $13 r0 *1 8.1,13.21 nfet
+M$13 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $14 r0 *1 25.1,13.21 nfet
+M$14 outn vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $15 r0 *1 42.1,13.21 nfet
+M$15 outp vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $16 r0 *1 59.1,13.21 nfet
+M$16 outp vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $17 r0 *1 76.1,13.21 nfet
+M$17 outn vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $18 r0 *1 93.1,13.21 nfet
+M$18 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $19 r0 *1 8.1,18.865 nfet
+M$19 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $20 r0 *1 25.1,18.865 nfet
+M$20 outn vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $21 r0 *1 42.1,18.865 nfet
+M$21 outp vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $22 r0 *1 59.1,18.865 nfet
+M$22 outp vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $23 r0 *1 76.1,18.865 nfet
+M$23 outn vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $24 r0 *1 93.1,18.865 nfet
+M$24 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $25 r0 *1 8.1,24.52 nfet
+M$25 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $26 r0 *1 25.1,24.52 nfet
+M$26 outp vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $27 r0 *1 42.1,24.52 nfet
+M$27 outn vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $28 r0 *1 59.1,24.52 nfet
+M$28 outn vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $29 r0 *1 76.1,24.52 nfet
+M$29 outp vbn vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $30 r0 *1 93.1,24.52 nfet
+M$30 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $31 r0 *1 8.1,30.175 nfet
+M$31 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $32 r0 *1 25.1,30.175 nfet
+M$32 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $33 r0 *1 42.1,30.175 nfet
+M$33 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $34 r0 *1 59.1,30.175 nfet
+M$34 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $35 r0 *1 76.1,30.175 nfet
+M$35 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+* device instance $36 r0 *1 93.1,30.175 nfet
+M$36 vss vss vss vss nfet L=15.2U W=3.8U AS=1.9P AD=1.9P PS=8.6U PD=8.6U
+.ENDS array_piece

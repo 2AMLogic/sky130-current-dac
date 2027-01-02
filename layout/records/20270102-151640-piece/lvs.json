@@ -1,0 +1,2005 @@
+{
+  "schema_version": 3,
+  "engine": "klayout",
+  "layout": {
+    "path": "layout/array_piece.gds",
+    "scope": "repo"
+  },
+  "reference": {
+    "path": "layout/array_piece.spice",
+    "scope": "repo"
+  },
+  "top": "array_piece",
+  "reference_top": "ARRAY_PIECE",
+  "parameter_tolerance": null,
+  "options": {
+    "combine_devices": false,
+    "combine_devices_per_circuit": null,
+    "combine_devices_max_attempts": 25,
+    "flatten_layout": false,
+    "flatten_reference": false,
+    "netgen_setup": null,
+    "parameter_tolerance": null,
+    "compare_parameters": null,
+    "power_connectivity": null,
+    "anchor_top_level_pins": null,
+    "strict_top_level_pin_count": false,
+    "compare_mos_flavour": false,
+    "ignore_mos_bulk": false,
+    "supply_nets": [
+      "GND",
+      "VCC",
+      "VDD",
+      "VGND",
+      "VPWR",
+      "VSS"
+    ],
+    "finfet_bulk": null,
+    "normalize_stacks": false
+  },
+  "hints_applied": null,
+  "constant_nets_applied": null,
+  "status": "match",
+  "power_connectivity": {
+    "status": "unchecked",
+    "reason": "reference.form is 'plain-element', whose reference netlist carries its own power/ground pins and nets -- they take part in the ordinary compare, so this check (which exists to cover the signal-only 'gate-level-verilog' form) does not apply",
+    "power_pins": [],
+    "power_pins_derivation": null,
+    "instance_count": 0,
+    "expected_nets": null,
+    "unchecked_expected_pins": [],
+    "excluded_pins": [],
+    "well_pin_method": null,
+    "substrate_pin_method": null,
+    "findings": [],
+    "finding_count": 0
+  },
+  "body_verification": {
+    "status": "verified",
+    "reason": null,
+    "device_classes": [],
+    "device_count": 0,
+    "inspected_count": 36,
+    "findings": [],
+    "finding_count": 0
+  },
+  "top_level_pin_anchoring": {
+    "enabled": false,
+    "anchored_pin_count": 0
+  },
+  "device_parameter_coverage": [
+    {
+      "class": "nfet",
+      "device_kind": "mos",
+      "layout_devices": 36,
+      "reference_devices": 36,
+      "compared": [
+        "L",
+        "W"
+      ],
+      "not_compared": [
+        {
+          "parameter": "AS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "AD",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PD",
+          "reason": "secondary"
+        }
+      ],
+      "warning_absent_reason": "The ['AD', 'AS', 'PD', 'PS'] parameter(s) of this mos class are *secondary* -- KLayout declares them non-primary and kdb.NetlistComparer compares primary parameters only -- so none of them took part in this compare and each is NOT verified: they could differ between the two sides by any amount and this run would still report 'match'. No device.geometry_not_compared entry is raised for them. That warning is reserved for resistor and capacitor classes, whose whole geometry sits outside a default compare; a MOS class's L/W are primary and compared by default, so a warning here would land on essentially every klt lvs run. The compared parameter(s) in this run were ['L', 'W']. Only this block names these secondary parameters: mismatches[] and category_counts carry nothing about them, so a gate that must reject an unverified parameter has to read not_compared (see docs/cli/lvs.md, 'device.geometry_not_compared')."
+    }
+  ],
+  "mismatches_omitted": false,
+  "mismatch_count": 2,
+  "error_count": 0,
+  "category_counts": {
+    "topology": 2
+  },
+  "category_error_counts": {},
+  "counts": {
+    "nets": {
+      "layout": 4,
+      "reference": 4,
+      "matched": 4
+    },
+    "devices": {
+      "layout": 36,
+      "reference": 36,
+      "matched": 36
+    },
+    "pins": {
+      "layout": 4,
+      "reference": 4,
+      "matched": 4
+    }
+  },
+  "pin_set_difference": {
+    "deck_synthesized_layout_pins": [],
+    "layout_only_pins": [],
+    "layout_only_pins_count": 0,
+    "layout_only_pins_truncated": false,
+    "reference_only_pins": [],
+    "reference_only_pins_count": 0,
+    "reference_only_pins_truncated": false
+  },
+  "ignored_layers": [
+    {
+      "layer": 95,
+      "datatype": 20,
+      "shapes": 3
+    }
+  ],
+  "warnings": [],
+  "device_classes": [
+    "nfet",
+    "pfet",
+    "pnp",
+    "sky130_fd_pr__model__cap_mim",
+    "sky130_fd_pr__model__cap_mim_m4",
+    "resistor",
+    "diode_pw2nd_05v5",
+    "diode_pw2nd_05v5_lvt",
+    "diode_pw2nd_05v5_nvt",
+    "diode_pw2nd_11v0",
+    "diode_pd2nw_05v5",
+    "diode_pd2nw_05v5_lvt",
+    "diode_pd2nw_05v5_hvt",
+    "diode_pd2nw_11v0",
+    "inductor",
+    "inductor3"
+  ],
+  "environment": {
+    "engine": "klayout",
+    "engine_version": "0.30.14",
+    "netgen_binary": null,
+    "layout_sha256": "cc18d162ef6d36204cc6a885798a93a793e6eca06e2b0a6a98f623745485e700",
+    "reference_sha256": "288cdc64e52a8aa07905ccae57cfb9109dff096424490c9792fefbedf30a6fa2",
+    "reference_netlist_closure": [
+      {
+        "path": "layout/array_piece.spice",
+        "scope": "repo",
+        "sha256": "288cdc64e52a8aa07905ccae57cfb9109dff096424490c9792fefbedf30a6fa2"
+      }
+    ],
+    "extracted_netlist": null
+  },
+  "provenance": {
+    "klt_version": "0.10.15.dev615+ga14b44f11295",
+    "klt_git_commit": "a14b44f112950352b0c3ee8b27615917e21b952c",
+    "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@a14b44f112950352b0c3ee8b27615917e21b952c",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": {
+      "name": "sky130",
+      "content_hash": "sha256:8c4ab05074e371839a6da2cf27cd78ab43511638f1451c0c3862630f4cdeea1f",
+      "released": false
+    },
+    "input": {
+      "content_hash": "sha256:cc18d162ef6d36204cc6a885798a93a793e6eca06e2b0a6a98f623745485e700",
+      "role": "layout"
+    },
+    "klayout_version_mismatch": false
+  },
+  "mismatches": [
+    {
+      "category": "topology",
+      "severity": "warning",
+      "description": "device class has no counterpart on the other side, but no devices of this class were extracted either -- not a real topology mismatch: 'pfet'",
+      "side": "layout",
+      "net": null,
+      "device": {
+        "layout": null,
+        "reference": null,
+        "class": "pfet"
+      },
+      "property": null,
+      "details": null,
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology",
+      "severity": "warning",
+      "description": "device class has no counterpart on the other side, but no devices of this class were extracted either -- not a real topology mismatch: 'pnp'",
+      "side": "layout",
+      "net": null,
+      "device": {
+        "layout": null,
+        "reference": null,
+        "class": "pnp"
+      },
+      "property": null,
+      "details": null,
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    }
+  ],
+  "net_correspondence": [
+    {
+      "layout": "outn",
+      "layout_id": 2,
+      "layout_structural_id": "$10.d,$14.d,$17.d,$20.d,$23.d,$27.d,$28.d,$9.d",
+      "layout_circuit": "array_piece",
+      "layout_anchor": {
+        "cell": "array_piece",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 32.915,
+          "bottom": 11.525,
+          "right": 33.085,
+          "top": 11.695
+        }
+      },
+      "reference": "OUTN",
+      "reference_id": 3,
+      "reference_structural_id": "U08.d,U09.d,U10.d,U11.d,U12.d,U13.d,U14.d,U15.d",
+      "reference_circuit": "ARRAY_PIECE",
+      "reference_anchor": null,
+      "pin": true
+    },
+    {
+      "layout": "outp",
+      "layout_id": 1,
+      "layout_structural_id": "$11.d,$15.d,$16.d,$21.d,$22.d,$26.d,$29.d,$8.d",
+      "layout_circuit": "array_piece",
+      "layout_anchor": {
+        "cell": "array_piece",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 32.915,
+          "bottom": 5.87,
+          "right": 33.085,
+          "top": 6.04
+        }
+      },
+      "reference": "OUTP",
+      "reference_id": 2,
+      "reference_structural_id": "U00.d,U01.d,U02.d,U03.d,U04.d,U05.d,U06.d,U07.d",
+      "reference_circuit": "ARRAY_PIECE",
+      "reference_anchor": null,
+      "pin": true
+    },
+    {
+      "layout": "vbn",
+      "layout_id": 0,
+      "layout_structural_id": "$10.g,$11.g,$14.g,$15.g,$16.g,$17.g,$20.g,$21.g,$22.g,$23.g,$26.g,$27.g,$28.g,$29.g,$8.g,$9.g",
+      "layout_circuit": "array_piece",
+      "layout_anchor": {
+        "cell": "array_piece",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 17.5,
+          "bottom": 5.525,
+          "right": 32.7,
+          "top": 9.975
+        }
+      },
+      "reference": "VBN",
+      "reference_id": 1,
+      "reference_structural_id": "U00.g,U01.g,U02.g,U03.g,U04.g,U05.g,U06.g,U07.g,U08.g,U09.g,U10.g,U11.g,U12.g,U13.g,U14.g,U15.g",
+      "reference_circuit": "ARRAY_PIECE",
+      "reference_anchor": null,
+      "pin": true
+    },
+    {
+      "layout": "vss",
+      "layout_id": 3,
+      "layout_structural_id": "$1.b,$1.d,$1.g,$1.s,$10.b,$10.s,$11.b,$11.s,$12.b,$12.d,$12.g,$12.s,$13.b,$13.d,$13.g,$13.s,$14.b,$14.s,$15.b,$15.s,$16.b,$16.s,$17.b,$17.s,$18.b,$18.d,$18.g,$18.s,$19.b,$19.d,$19.g,$19.s,$2.b,$2.d,$2.g,$2.s,$20.b,$20.s,$21.b,$21.s,$22.b,$22.s,$23.b,$23.s,$24.b,$24.d,$24.g,$24.s,$25.b,$25.d,$25.g,$25.s,$26.b,$26.s,$27.b,$27.s,$28.b,$28.s,$29.b,$29.s,$3.b,$3.d,$3.g,$3.s,$30.b,$30.d,$30.g,$30.s,$31.b,$31.d,$31.g,$31.s,$32.b,$32.d,$32.g,$32.s,$33.b,$33.d,$33.g,$33.s,$34.b,$34.d,$34.g,$34.s,$35.b,$35.d,$35.g,$35.s,$36.b,$36.d,$36.g,$36.s,$4.b,$4.d,$4.g,$4.s,$5.b,$5.d,$5.g,$5.s,$6.b,$6.d,$6.g,$6.s,$7.b,$7.d,$7.g,$7.s,$8.b,$8.s,$9.b,$9.s",
+      "layout_circuit": "array_piece",
+      "layout_anchor": {
+        "cell": "array_piece",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 0.5,
+          "bottom": -0.13,
+          "right": 15.7,
+          "top": 4.32
+        }
+      },
+      "reference": "VSS",
+      "reference_id": 0,
+      "reference_structural_id": "DUM_R0C0.b,DUM_R0C0.d,DUM_R0C0.g,DUM_R0C0.s,DUM_R0C1.b,DUM_R0C1.d,DUM_R0C1.g,DUM_R0C1.s,DUM_R0C2.b,DUM_R0C2.d,DUM_R0C2.g,DUM_R0C2.s,DUM_R0C3.b,DUM_R0C3.d,DUM_R0C3.g,DUM_R0C3.s,DUM_R0C4.b,DUM_R0C4.d,DUM_R0C4.g,DUM_R0C4.s,DUM_R0C5.b,DUM_R0C5.d,DUM_R0C5.g,DUM_R0C5.s,DUM_R1C0.b,DUM_R1C0.d,DUM_R1C0.g,DUM_R1C0.s,DUM_R1C5.b,DUM_R1C5.d,DUM_R1C5.g,DUM_R1C5.s,DUM_R2C0.b,DUM_R2C0.d,DUM_R2C0.g,DUM_R2C0.s,DUM_R2C5.b,DUM_R2C5.d,DUM_R2C5.g,DUM_R2C5.s,DUM_R3C0.b,DUM_R3C0.d,DUM_R3C0.g,DUM_R3C0.s,DUM_R3C5.b,DUM_R3C5.d,DUM_R3C5.g,DUM_R3C5.s,DUM_R4C0.b,DUM_R4C0.d,DUM_R4C0.g,DUM_R4C0.s,DUM_R4C5.b,DUM_R4C5.d,DUM_R4C5.g,DUM_R4C5.s,DUM_R5C0.b,DUM_R5C0.d,DUM_R5C0.g,DUM_R5C0.s,DUM_R5C1.b,DUM_R5C1.d,DUM_R5C1.g,DUM_R5C1.s,DUM_R5C2.b,DUM_R5C2.d,DUM_R5C2.g,DUM_R5C2.s,DUM_R5C3.b,DUM_R5C3.d,DUM_R5C3.g,DUM_R5C3.s,DUM_R5C4.b,DUM_R5C4.d,DUM_R5C4.g,DUM_R5C4.s,DUM_R5C5.b,DUM_R5C5.d,DUM_R5C5.g,DUM_R5C5.s,U00.b,U00.s,U01.b,U01.s,U02.b,U02.s,U03.b,U03.s,U04.b,U04.s,U05.b,U05.s,U06.b,U06.s,U07.b,U07.s,U08.b,U08.s,U09.b,U09.s,U10.b,U10.s,U11.b,U11.s,U12.b,U12.s,U13.b,U13.s,U14.b,U14.s,U15.b,U15.s",
+      "reference_circuit": "ARRAY_PIECE",
+      "reference_anchor": null,
+      "pin": true
+    }
+  ],
+  "device_correspondence": [
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R0C0",
+        "members": [
+          {
+            "name": "DUM_R0C0",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R0C0",
+              "instance": "MDUM_R0C0"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$1",
+        "members": [
+          {
+            "name": "$1",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 8.1,
+              "y_um": 1.9
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$1",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R0C1",
+        "members": [
+          {
+            "name": "DUM_R0C1",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R0C1",
+              "instance": "MDUM_R0C1"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$2",
+        "members": [
+          {
+            "name": "$2",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 25.1,
+              "y_um": 1.9
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$2",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R0C2",
+        "members": [
+          {
+            "name": "DUM_R0C2",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R0C2",
+              "instance": "MDUM_R0C2"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$3",
+        "members": [
+          {
+            "name": "$3",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 42.1,
+              "y_um": 1.9
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$3",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R0C3",
+        "members": [
+          {
+            "name": "DUM_R0C3",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R0C3",
+              "instance": "MDUM_R0C3"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$4",
+        "members": [
+          {
+            "name": "$4",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 59.1,
+              "y_um": 1.9
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$4",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R0C4",
+        "members": [
+          {
+            "name": "DUM_R0C4",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R0C4",
+              "instance": "MDUM_R0C4"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$5",
+        "members": [
+          {
+            "name": "$5",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 76.1,
+              "y_um": 1.9
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$5",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R0C5",
+        "members": [
+          {
+            "name": "DUM_R0C5",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R0C5",
+              "instance": "MDUM_R0C5"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$6",
+        "members": [
+          {
+            "name": "$6",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 93.1,
+              "y_um": 1.9
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$6",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R1C0",
+        "members": [
+          {
+            "name": "DUM_R1C0",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R1C0",
+              "instance": "MDUM_R1C0"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$7",
+        "members": [
+          {
+            "name": "$7",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 8.1,
+              "y_um": 7.555
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$7",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R1C5",
+        "members": [
+          {
+            "name": "DUM_R1C5",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R1C5",
+              "instance": "MDUM_R1C5"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$12",
+        "members": [
+          {
+            "name": "$12",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 93.1,
+              "y_um": 7.555
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$12",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R2C0",
+        "members": [
+          {
+            "name": "DUM_R2C0",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R2C0",
+              "instance": "MDUM_R2C0"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$13",
+        "members": [
+          {
+            "name": "$13",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 8.1,
+              "y_um": 13.21
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$13",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R2C5",
+        "members": [
+          {
+            "name": "DUM_R2C5",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R2C5",
+              "instance": "MDUM_R2C5"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$18",
+        "members": [
+          {
+            "name": "$18",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 93.1,
+              "y_um": 13.21
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$18",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R3C0",
+        "members": [
+          {
+            "name": "DUM_R3C0",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R3C0",
+              "instance": "MDUM_R3C0"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$19",
+        "members": [
+          {
+            "name": "$19",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 8.1,
+              "y_um": 18.865
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$19",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R3C5",
+        "members": [
+          {
+            "name": "DUM_R3C5",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R3C5",
+              "instance": "MDUM_R3C5"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$24",
+        "members": [
+          {
+            "name": "$24",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 93.1,
+              "y_um": 18.865
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$24",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R4C0",
+        "members": [
+          {
+            "name": "DUM_R4C0",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R4C0",
+              "instance": "MDUM_R4C0"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$25",
+        "members": [
+          {
+            "name": "$25",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 8.1,
+              "y_um": 24.52
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$25",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R4C5",
+        "members": [
+          {
+            "name": "DUM_R4C5",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R4C5",
+              "instance": "MDUM_R4C5"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$30",
+        "members": [
+          {
+            "name": "$30",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 93.1,
+              "y_um": 24.52
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$30",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R5C0",
+        "members": [
+          {
+            "name": "DUM_R5C0",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R5C0",
+              "instance": "MDUM_R5C0"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$31",
+        "members": [
+          {
+            "name": "$31",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 8.1,
+              "y_um": 30.175
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$31",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R5C1",
+        "members": [
+          {
+            "name": "DUM_R5C1",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R5C1",
+              "instance": "MDUM_R5C1"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$32",
+        "members": [
+          {
+            "name": "$32",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 25.1,
+              "y_um": 30.175
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$32",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R5C2",
+        "members": [
+          {
+            "name": "DUM_R5C2",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R5C2",
+              "instance": "MDUM_R5C2"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$33",
+        "members": [
+          {
+            "name": "$33",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 42.1,
+              "y_um": 30.175
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$33",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R5C3",
+        "members": [
+          {
+            "name": "DUM_R5C3",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R5C3",
+              "instance": "MDUM_R5C3"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$34",
+        "members": [
+          {
+            "name": "$34",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 59.1,
+              "y_um": 30.175
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$34",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R5C4",
+        "members": [
+          {
+            "name": "DUM_R5C4",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R5C4",
+              "instance": "MDUM_R5C4"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$35",
+        "members": [
+          {
+            "name": "$35",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 76.1,
+              "y_um": 30.175
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$35",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "DUM_R5C5",
+        "members": [
+          {
+            "name": "DUM_R5C5",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "DUM_R5C5",
+              "instance": "MDUM_R5C5"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$36",
+        "members": [
+          {
+            "name": "$36",
+            "class": "nfet",
+            "placement": {
+              "cell": "dummy",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "dummy"
+                }
+              ],
+              "x_um": 93.1,
+              "y_um": 30.175
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$36",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U00",
+        "members": [
+          {
+            "name": "U00",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U00",
+              "instance": "MU00"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$15",
+        "members": [
+          {
+            "name": "$15",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outp",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outp"
+                }
+              ],
+              "x_um": 42.1,
+              "y_um": 13.21
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$15",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U01",
+        "members": [
+          {
+            "name": "U01",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U01",
+              "instance": "MU01"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$22",
+        "members": [
+          {
+            "name": "$22",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outp",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outp"
+                }
+              ],
+              "x_um": 59.1,
+              "y_um": 18.865
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$22",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U02",
+        "members": [
+          {
+            "name": "U02",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U02",
+              "instance": "MU02"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$11",
+        "members": [
+          {
+            "name": "$11",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outp",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outp"
+                }
+              ],
+              "x_um": 76.1,
+              "y_um": 7.555
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$11",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U03",
+        "members": [
+          {
+            "name": "U03",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U03",
+              "instance": "MU03"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$26",
+        "members": [
+          {
+            "name": "$26",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outp",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outp"
+                }
+              ],
+              "x_um": 25.1,
+              "y_um": 24.52
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$26",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U04",
+        "members": [
+          {
+            "name": "U04",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U04",
+              "instance": "MU04"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$16",
+        "members": [
+          {
+            "name": "$16",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outp",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outp"
+                }
+              ],
+              "x_um": 59.1,
+              "y_um": 13.21
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$16",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U05",
+        "members": [
+          {
+            "name": "U05",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U05",
+              "instance": "MU05"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$21",
+        "members": [
+          {
+            "name": "$21",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outp",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outp"
+                }
+              ],
+              "x_um": 42.1,
+              "y_um": 18.865
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$21",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U06",
+        "members": [
+          {
+            "name": "U06",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U06",
+              "instance": "MU06"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$8",
+        "members": [
+          {
+            "name": "$8",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outp",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outp"
+                }
+              ],
+              "x_um": 25.1,
+              "y_um": 7.555
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$8",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U07",
+        "members": [
+          {
+            "name": "U07",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U07",
+              "instance": "MU07"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$29",
+        "members": [
+          {
+            "name": "$29",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outp",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outp"
+                }
+              ],
+              "x_um": 76.1,
+              "y_um": 24.52
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$29",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U08",
+        "members": [
+          {
+            "name": "U08",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U08",
+              "instance": "MU08"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$9",
+        "members": [
+          {
+            "name": "$9",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outn",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outn"
+                }
+              ],
+              "x_um": 42.1,
+              "y_um": 7.555
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$9",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U09",
+        "members": [
+          {
+            "name": "U09",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U09",
+              "instance": "MU09"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$28",
+        "members": [
+          {
+            "name": "$28",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outn",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outn"
+                }
+              ],
+              "x_um": 59.1,
+              "y_um": 24.52
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$28",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U10",
+        "members": [
+          {
+            "name": "U10",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U10",
+              "instance": "MU10"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$17",
+        "members": [
+          {
+            "name": "$17",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outn",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outn"
+                }
+              ],
+              "x_um": 76.1,
+              "y_um": 13.21
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$17",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U11",
+        "members": [
+          {
+            "name": "U11",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U11",
+              "instance": "MU11"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$20",
+        "members": [
+          {
+            "name": "$20",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outn",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outn"
+                }
+              ],
+              "x_um": 25.1,
+              "y_um": 18.865
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$20",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U12",
+        "members": [
+          {
+            "name": "U12",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U12",
+              "instance": "MU12"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$10",
+        "members": [
+          {
+            "name": "$10",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outn",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outn"
+                }
+              ],
+              "x_um": 59.1,
+              "y_um": 7.555
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$10",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U13",
+        "members": [
+          {
+            "name": "U13",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U13",
+              "instance": "MU13"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$27",
+        "members": [
+          {
+            "name": "$27",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outn",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outn"
+                }
+              ],
+              "x_um": 42.1,
+              "y_um": 24.52
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$27",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U14",
+        "members": [
+          {
+            "name": "U14",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U14",
+              "instance": "MU14"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$14",
+        "members": [
+          {
+            "name": "$14",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outn",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outn"
+                }
+              ],
+              "x_um": 25.1,
+              "y_um": 13.21
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$14",
+              "instance": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "circuit": "ARRAY_PIECE",
+        "class": "NFET",
+        "name": "U15",
+        "members": [
+          {
+            "name": "U15",
+            "class": "NFET",
+            "placement": null,
+            "source": {
+              "circuit": "ARRAY_PIECE",
+              "device": "U15",
+              "instance": "MU15"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "circuit": "array_piece",
+        "class": "nfet",
+        "name": "$23",
+        "members": [
+          {
+            "name": "$23",
+            "class": "nfet",
+            "placement": {
+              "cell": "unit_outn",
+              "instance_path": [
+                {
+                  "array_index": null,
+                  "cell": "unit_outn"
+                }
+              ],
+              "x_um": 76.1,
+              "y_um": 18.865
+            },
+            "source": {
+              "circuit": "array_piece",
+              "device": "$23",
+              "instance": null
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "timing": {
+    "stages": {
+      "extract_layout": 0.082,
+      "reference_preparation": 0.005,
+      "netlist_preparation": 0.0,
+      "compare": 0.006
+    },
+    "total_seconds": 0.148,
+    "unattributed_seconds": 0.055,
+    "extract_layout": {
+      "stages": {
+        "read_layout": 0.003,
+        "l2n_extract_netlist": 0.051,
+        "region_preparation": 0.021,
+        "netlist_postprocess": 0.005,
+        "device_extraction": 0.0,
+        "diagnostics": 0.0,
+        "unsupported_devices": 0.0,
+        "unmodeled_marker_diagnostic": 0.0,
+        "extract_layout": 0.002
+      },
+      "total_seconds": 0.082,
+      "unattributed_seconds": 0.0
+    }
+  }
+}

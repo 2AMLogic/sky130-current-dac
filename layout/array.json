@@ -1,8 +1,8 @@
 {
-  "_comment": "The one parameter file of layout/gen_array.py. Placeholder cell of 25 um^2 gate area; the sized cell comes from issue #3. Lengths in um.",
+  "_comment": "The one parameter file of layout/gen_array.py. W and L are the current source sized in sim/unit-cell/RECORD.md (57.8 um^2 gate area). Lengths in um.",
   "top": "array_piece",
-  "w_um": 5.0,
-  "l_um": 5.0,
+  "w_um": 3.8,
+  "l_um": 15.2,
   "rows": 4,
   "cols": 4,
   "dummy_ring": 1,
